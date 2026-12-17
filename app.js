@@ -1,0 +1,227 @@
+const translations = {
+  ar: {
+    brand_sub: "بواسطة WPR NEXORA — سعيد القحطاني",
+    nav_features: "المحتويات",
+    nav_pricing: "الباقات",
+    nav_credentials: "الموثوقية",
+    nav_cta: "اطلب للشركة",
+    hero_pill: "حل مؤسسي B2B لمقاولي EPC وفرق السلامة الصناعية في السعودية والخليج",
+    hero_title: "أنهِ رفض تصاريح العمل وتوقف المواقع بحزمة جاهزية ثنائية اللغة (عربي / إنجليزي)",
+    hero_lead: "WPR ReadyPack منظومة قوالب وقوائم تدقيق ميدانية لتصاريح العمل (PTW)، فحص الغازات وغاز H2S، والأماكن المغلقة، مدعومة بمسار مراجعة ذكي بالذكاء الاصطناعي — مصممة من واقع الميدان الصناعي السعودي لرفع سرعة الاعتماد وتقليل أخطاء الامتثال.",
+    hero_btn_pricing: "استعراض الباقات المؤسسية",
+    hero_btn_inquire: "طلب عرض / فاتورة رسمية",
+    ethics_note: "التزام السلامة المؤسسي: هذا النظام مموّل بنسبة 100% من الشركات والمقاولين (B2B) فقط — لا يتم تحميل العمال أي رسوم مقابل أنظمة السلامة والوقاية الأساسية مطلقاً.",
+    preview_badge: "نموذج معايير التدقيق الميداني (AR / EN)",
+    chk1_t: "التحقق المسبق لتصاريح العمل البارد والساخن",
+    chk1_d: "فحص العزل (LOTO)، الصلاحيات، والتوقيعات قبل التقديم لتفادي الرفض.",
+    chk2_t: "مصفوفة فحص الغازات والأماكن المغلقة",
+    chk2_d: "توثيق قراءات O2 / LEL / H2S / CO ومعايرة الأجهزة وخطة الإنقاذ.",
+    chk3_t: "مسار المراجعة التمهيدية بالذكاء الاصطناعي",
+    chk3_d: "توحيد صياغة تحليل مخاطر العمل (JSA) وكشف الفجوات قبل التدقيق.",
+    delivery_sla: "التسليم الرقمي السريع: خلال 24 إلى 48 ساعة حسب الباقة",
+    feat_title: "لماذا تختار فرق HSE والمقاولون WPR ReadyPack؟",
+    feat_sub: "مبني من خبرة ميدانية حقيقية في قطاع النفط والغاز والمقاولات الصناعية — وليس قوالب نظرية مترجمة آلياً.",
+    f1_t: "قوالب PTW و JSA ثنائية اللغة",
+    f1_d: "نماذج جاهزة للتعديل باللغتين العربية والإنجليزية لتوحيد الفهم بين مشرفي المواقع، مستلمي التصاريح، وإدارات السلامة.",
+    f2_t: "قوائم تحقق H2S والأماكن المغلقة",
+    f2_d: "قوائم تدقيق عملية لفحص الغازات، العزل الآمن، ومراقبة الحريق والأماكن المغلقة تقلل الأخطاء التشغيلية قبل التوقيع.",
+    f3_t: "تدفق عمل ذكي للفرق الصناعية",
+    f3_d: "مسار أولي لمراجعة التصاريح بالذكاء الاصطناعي قابل للتخصيص حسب إجراءات موقع الشركة دون تعقيد تقني أو اشتراكات باهظة.",
+    price_title: "الباقات المؤسسية (B2B فقط)",
+    price_sub: "أسعار شفافة لمرة واحدة لكل حزمة — فواتير PayPal بالدولار الأمريكي متاحة فوراً، والفواتير المحلية بالريال السعودي عبر أمر شراء مؤسسي (PO).",
+    t1_label: "الباقة التأسيسية",
+    t2_label: "باقة المقاولين الاحترافية",
+    t3_label: "تطبيق مؤسسي متكامل",
+    most_popular: "الأنسب لمقاولي EPC",
+    sar: "ر.س",
+    t1_desc: "للمقاولين الصغار ومشرفي السلامة الباحثين عن جاهزية فورية لتصاريح العمل.",
+    t1_i1: "قائمة تدقيق PTW & JSA ثنائية اللغة (PDF + نسخة قابلة للتعديل)",
+    t1_i2: "مصفوفة جاهزية فحص الغازات وغاز H2S",
+    t1_i3: "دليل معالجة أبرز 15 سبباً لرفض تصاريح العمل",
+    t1_i4: "التسليم الرقمي خلال 24 ساعة",
+    t2_desc: "للشركات الصناعية ومقاولي الباطن (10 إلى 100 موظف) لتوحيد الامتثال في جميع المواقع.",
+    t2_i1: "كل ما في باقة Starter Pack",
+    t2_i2: "حزمة 30 يوماً من محادثات السلامة اليومية (Toolbox Talks AR/EN)",
+    t2_i3: "قوالب إجراءات العمل القياسية للتصاريح الباردة والساخنة والأماكن المغلقة",
+    t2_i4: "جلسة تخصيص ومراجعة جودة لمدة 30 دقيقة + تسليم خلال 48 ساعة",
+    t3_desc: "لإدارات السلامة وشركات المقاولات المتوسطة الراغبة في أتمتة الفحص المسبق للتصاريح.",
+    t3_i1: "كل ما في باقة Pro Contractor Pack",
+    t3_i2: "إعداد مسار فحص تمهيدي مخصص بالذكاء الاصطناعي وفق إجراءات موقع الشركة",
+    t3_i3: "تهيئة نموذج استقبال وتدقيق رقمي لفرق الموقع والمشرفين",
+    t3_i4: "دعم فني وتعديلات لمدة 14 يوماً + تسليم خلال 5 أيام عمل",
+    order_btn: "طلب هذه الباقة",
+    billing_title: "آلية الدفع والفوترة المؤسسية:",
+    billing_text: "فواتير PayPal بالدولار الأمريكي (USD) مفعّلة فوراً للعملاء الدوليين وشركات الخليج، بينما يتم توفير الفوترة المحلية بالريال السعودي (SAR) والتحويل البنكي حسب أمر الشراء المؤسسي (Corporate PO).",
+    cred_title: "عن المؤسس والاعتمادات الموثّقة",
+    cred_sub: "بيانات واعتمادات حقيقية قابلة للتحقق — بدون شعارات وهمية أو أرقام عملاء مختلقة.",
+    cred_founder: "سعيد سعود القحطاني — مؤسس WPR NEXORA",
+    cred_bio: "مستلم تصاريح عمل وفاحص غازات معتمد (Work Permit Receiver & Gas Tester) بخبرة ميدانية وإدارية في القطاع الصناعي والنفط والغاز بالمنطقة الشرقية في المملكة العربية السعودية، يجمع بين الامتثال الميداني وتطوير حلول الذكاء الاصطناعي.",
+    c1: "مستلم تصاريح عمل وفاحص غازات معتمد (H2S، مكافحة الحرائق، الإسعافات الأولية).",
+    c2: "التصنيف الذهبي (Gold Winner) في هاكاثون كنز للذكاء الاصطناعي (يوليو 2026) عن مساعد تصاريح العمل الذكي.",
+    c3: "الميدالية البرونزية (Bronze Medalist) لمشروع WPR NEXORA في معرض الأمن والابتكار SAIF 2026 بالرياض (نوفمبر 2026).",
+    c4: "مقر التشغيل: الدمام، المنطقة الشرقية — المملكة العربية السعودية.",
+    footer_sub: "حلول امتثال وجاهزية تصاريح العمل الصناعية (B2B فقط — لا رسوم على العمال).",
+    modal_title: "طلب باقة مؤسسية / استفسار B2B",
+    lbl_tier: "الباقة المطلوبة",
+    lbl_company: "اسم الشركة / المقاول",
+    lbl_contact: "اسم مسؤول التواصل",
+    lbl_team: "حجم الفريق / عدد المواقع",
+    lbl_billing: "طريقة الفوترة المفضلة",
+    lbl_notes: "ملاحظات إضافية (اختياري)",
+    modal_note: "ملاحظة: فواتير PayPal بالدولار الأمريكي متاحة فوراً، والفوترة المحلية بالريال السعودي تتم عبر أمر شراء مؤسسي. جميع الباقات مخصصة للشركات والمقاولين فقط.",
+    btn_email: "إرسال عبر البريد الإلكتروني",
+    btn_whatsapp: "إرسال عبر WhatsApp Business"
+  },
+  en: {
+    brand_sub: "by WPR NEXORA — Saeed Al-Qahtani",
+    nav_features: "Features",
+    nav_pricing: "Pricing",
+    nav_credentials: "Credentials",
+    nav_cta: "Request for Team",
+    hero_pill: "B2B Institutional Solution for Saudi & GCC EPC Contractors and HSE Teams",
+    hero_title: "Eliminate Work-Permit Rejections & Site Delays with Bilingual (AR/EN) PTW Readiness",
+    hero_lead: "WPR ReadyPack delivers field-grade Permit-to-Work (PTW) templates, H2S/gas-testing & confined-space verification checklists, and an AI permit pre-check starter workflow — engineered from real Saudi industrial operations.",
+    hero_btn_pricing: "View B2B Packages",
+    hero_btn_inquire: "Request Quote / Invoice",
+    ethics_note: "Institutional Safety Commitment: 100% B2B employer/contractor-funded. Individual site workers are NEVER charged for essential safety or protection systems.",
+    preview_badge: "Field Verification Scope (AR / EN)",
+    chk1_t: "Cold & Hot Work Permit Pre-Check",
+    chk1_d: "Verify LOTO isolation, certificates, and authorization sign-offs before submission.",
+    chk2_t: "H2S, Gas-Testing & Confined-Space Matrix",
+    chk2_d: "Structured O2 / LEL / H2S / CO logging, meter calibration, and standby rescue checks.",
+    chk3_t: "AI Permit-Review Starter Workflow",
+    chk3_d: "Standardize Job Safety Analysis (JSA) and flag missing controls prior to audit.",
+    delivery_sla: "Fast Digital Delivery: 24h–48h depending on selected tier",
+    feat_title: "Why Saudi EPC Contractors & HSE Teams Choose WPR ReadyPack",
+    feat_sub: "Built from verified oilfield and industrial site operations — not generic machine-translated templates.",
+    f1_t: "Bilingual AR/EN PTW & JSA Templates",
+    f1_d: "Editable Arabic and English checklists that align site supervisors, Work Permit Receivers, and HSE auditors.",
+    f2_t: "H2S & Confined-Space Verification",
+    f2_d: "Practical gas-testing, isolation, fire-watch, and confined-space entry checklists that prevent field errors.",
+    f3_t: "AI Permit Pre-Check Workflow",
+    f3_d: "Lightweight AI permit-review starter workflow adaptable to your site procedures with zero enterprise software lock-in.",
+    price_title: "Transparent B2B Packages (Employer-Funded Only)",
+    price_sub: "One-time institutional pricing — PayPal USD invoicing is active immediately; local SAR bank/electronic invoicing is provisioned per corporate PO.",
+    t1_label: "Foundation Tier",
+    t2_label: "Core Contractor Tier",
+    t3_label: "Full Department Rollout",
+    most_popular: "Best for EPC Subcontractors",
+    sar: "SAR",
+    t1_desc: "For small contractors and HSE supervisors needing immediate PTW audit readiness.",
+    t1_i1: "Bilingual PTW & JSA Pre-Submission Audit Checklist (PDF + editable)",
+    t1_i2: "H2S & Gas-Testing Readiness Matrix",
+    t1_i3: "15-Item Common Permit Rejection Fixes Guide",
+    t1_i4: "24-hour digital delivery",
+    t2_desc: "For industrial SMEs and EPC subcontractors (10–100 staff) standardizing compliance across sites.",
+    t2_i1: "Everything in Starter Pack",
+    t2_i2: "30-Day Bilingual Toolbox Talk Pack (AR/EN)",
+    t2_i3: "Standardized Cold, Hot & Confined-Space Permit SOP Templates",
+    t2_i4: "30-minute customization & QA call + 48-hour delivery",
+    t3_desc: "For mid-size contractors and HSE departments modernizing permit pre-checks with AI.",
+    t3_i1: "Everything in Pro Contractor Pack",
+    t3_i2: "Custom AI Work-Permit Pre-Check workflow tailored to your site procedures",
+    t3_i3: "Digital intake & supervisor pre-audit form setup",
+    t3_i4: "14-day adjustment support + 5-business-day delivery",
+    order_btn: "Select This Package",
+    billing_title: "Institutional Billing & Payment Rails:",
+    billing_text: "PayPal USD invoicing is active immediately for GCC and international contractors. Local SAR bank/electronic invoicing is provisioned per corporate Purchase Order (PO).",
+    cred_title: "Founder & Verified Credentials",
+    cred_sub: "Authentic, verifiable field & AI credentials — zero fabricated logos, zero fake client counts, zero invented testimonials.",
+    cred_founder: "Saeed Saud Al-Qahtani — Founder, WPR NEXORA",
+    cred_bio: "Certified Work Permit Receiver & Gas Tester with industrial and oilfield operational experience in Saudi Arabia's Eastern Province, bridging field HSE compliance with practical AI systems.",
+    c1: "Certified Work Permit Receiver & Gas Tester (H2S, Fire Fighting, First Aid).",
+    c2: "Gold Rating Winner — Kanz AI Hackathon (July 2026) for AI Work-Permit Assistant.",
+    c3: "Bronze Medalist — Security & Innovation Fair (SAIF 2026, Riyadh, Nov 2026) for WPR NEXORA.",
+    c4: "Based in Dammam, Eastern Province, Kingdom of Saudi Arabia.",
+    footer_sub: "Bilingual Industrial Permit-to-Work Readiness Kits (100% B2B — Workers Never Charged).",
+    modal_title: "B2B Package Request / Corporate Inquiry",
+    lbl_tier: "Selected Package",
+    lbl_company: "Company / Contractor Name",
+    lbl_contact: "Contact Person & Role",
+    lbl_team: "Team Size / Active Sites",
+    lbl_billing: "Preferred Billing Rail",
+    lbl_notes: "Additional Notes (Optional)",
+    modal_note: "Note: PayPal USD invoicing is active immediately; local SAR bank/electronic invoicing is provisioned per corporate PO. B2B institutional orders only.",
+    btn_email: "Send via Email",
+    btn_whatsapp: "Send via WhatsApp Business"
+  }
+};
+
+let currentLang = "ar";
+
+const htmlEl = document.documentElement;
+const langToggleBtn = document.getElementById("langToggle");
+const modal = document.getElementById("orderModal");
+const closeModalBtn = document.getElementById("closeModal");
+const tierSelect = document.getElementById("tierSelect");
+const orderForm = document.getElementById("orderForm");
+const sendWhatsAppBtn = document.getElementById("sendWhatsAppBtn");
+
+function applyLanguage(lang) {
+  currentLang = lang;
+  htmlEl.lang = lang;
+  htmlEl.dir = lang === "ar" ? "rtl" : "ltr";
+  langToggleBtn.textContent = lang === "ar" ? "English" : "العربية";
+
+  const dict = translations[lang];
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (dict[key]) {
+      el.textContent = dict[key];
+    }
+  });
+}
+
+langToggleBtn.addEventListener("click", () => {
+  applyLanguage(currentLang === "ar" ? "en" : "ar");
+});
+
+document.querySelectorAll(".open-order-btn").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    const tier = btn.getAttribute("data-tier");
+    if (tier) tierSelect.value = tier;
+    modal.classList.add("open");
+    modal.setAttribute("aria-hidden", "false");
+  });
+});
+
+function closeOrderModal() {
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+closeModalBtn.addEventListener("click", closeOrderModal);
+modal.addEventListener("click", (e) => {
+  if (e.target === modal) closeOrderModal();
+});
+
+function buildInquiryText() {
+  const tier = tierSelect.value;
+  const company = document.getElementById("companyInput").value.trim() || "N/A";
+  const contact = document.getElementById("contactInput").value.trim() || "N/A";
+  const team = document.getElementById("teamSizeInput").value.trim() || "N/A";
+  const billing = document.getElementById("billingSelect").value;
+  const notes = document.getElementById("notesInput").value.trim() || "None";
+
+  return [
+    "WPR ReadyPack — B2B Order / Inquiry",
+    `Selected Tier: ${tier}`,
+    `Company / Contractor: ${company}`,
+    `Contact Person: ${contact}`,
+    `Team Size / Sites: ${team}`,
+    `Preferred Billing Rail: ${billing}`,
+    `Notes: ${notes}`
+  ].join("\n");
+}
+
+orderForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  const subject = encodeURIComponent(`WPR ReadyPack B2B Request — ${tierSelect.value}`);
+  const body = encodeURIComponent(buildInquiryText());
+  window.location.href = `mailto:saeedalqhtani15@gmail.com?subject=${subject}&body=${body}`;
+});
+
+sendWhatsAppBtn.addEventListener("click", () => {
+  const text = encodeURIComponent(buildInquiryText());
+  window.open(`https://wa.me/966592005155?text=${text}`, "_blank", "noopener,noreferrer");
+});
