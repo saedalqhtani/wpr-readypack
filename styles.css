@@ -398,42 +398,106 @@ html[lang="en"] body {
   padding: 0.65rem 0.75rem;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--text);
-  font-family: inherit;
-  font-size: 0.92rem;
+
+/* v1.1-dev: Verified Institutional Proof Bar, Founding Site Pilot & Safety Disclaimer */
+.proof-bar {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: rgba(15, 23, 42, 0.72);
 }
-.form-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.8rem;
-}
-.modal-note {
-  margin: 0;
+.proof-bar-head {
   font-size: 0.82rem;
-  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  font-weight: 700;
+  margin-bottom: 0.9rem;
 }
-.modal-actions {
+.proof-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin-top: 0.3rem;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
 }
+.proof-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+}
+.proof-item strong {
+  display: block;
+  font-size: 0.92rem;
+  margin-bottom: 0.2rem;
+}
+.proof-item p {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.proof-badge {
+  flex-shrink: 0;
+  padding: 0.25rem 0.55rem;
+  border-radius: 8px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  background: rgba(245, 158, 11, 0.16);
+  color: var(--accent);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+}
+.proof-gold {
+  background: rgba(250, 204, 21, 0.18);
+  color: #fde047;
+  border-color: rgba(250, 204, 21, 0.45);
+}
+.proof-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.proof-link:hover { color: #fde047; }
+
+.pilot-banner {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.12), rgba(20, 184, 166, 0.1));
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+.pilot-copy { max-width: 680px; }
+.pilot-tag {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+}
+.pilot-copy h3 { margin: 0 0 0.4rem; font-size: 1.18rem; }
+.pilot-copy p { margin: 0; font-size: 0.9rem; color: var(--muted); line-height: 1.6; }
+.pilot-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+
+.safety-disclaimer {
+  margin-top: 1.75rem;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(15, 23, 42, 0.65);
+  font-size: 0.86rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.safety-disclaimer strong { color: var(--accent); }
 
 @media (max-width: 900px) {
-  .hero-grid, .grid-3, .pricing-grid, .cred-grid, .form-row, .modal-actions {
-    grid-template-columns: 1fr;
-  }
+  .proof-grid { grid-template-columns: 1fr; }
 }
-
-/* PayPal USD checkout buttons (Phase 4) */
-.btn-paypal { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
-.btn-paypal-primary {
-  background: #ffc439;
-  color: #003087;
-  border: 1px solid #f0b429;
-  font-weight: 700;
-}
-.btn-paypal-primary:hover { background: #f2b92e; color: #001f5c; }
-.tier-actions { display: flex; flex-direction: column; gap: 0.6rem; margin-top: auto; }
-.billing-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.9rem; }
