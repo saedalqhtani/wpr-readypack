@@ -169,4 +169,34 @@ check("heat_stress_helper", () => {
   assert.equal(V.assessHeatStress("٤٥", "٥٠").level, "EXTREME");
 });
 
+
+check("ambient_heat_dignity_banner_helper", () => {
+  const h50 = V.evaluateAmbientHeatBanner("50");
+  assert.equal(h50.active, true);
+  assert.equal(h50.level, "EXTREME_50C");
+  assert.equal(h50.employerFunded, true);
+  assert.equal(h50.zeroTracking, true);
+
+  const hAr50 = V.evaluateAmbientHeatBanner("٥٠");
+  assert.equal(hAr50.active, true);
+  assert.equal(hAr50.level, "EXTREME_50C");
+  assert.equal(hAr50.tempC, 50);
+
+  const hAr46 = V.evaluateAmbientHeatBanner("٤٦٫٥");
+  assert.equal(hAr46.active, true);
+  assert.equal(hAr46.level, "HIGH_45C");
+
+  const h38 = V.evaluateAmbientHeatBanner("38");
+  assert.equal(h38.active, false);
+  assert.equal(h38.level, "NORMAL");
+
+  const hEmpty = V.evaluateAmbientHeatBanner("");
+  assert.equal(hEmpty.active, false);
+  assert.equal(hEmpty.level, "NONE");
+
+  const hBad = V.evaluateAmbientHeatBanner("hot");
+  assert.equal(hBad.active, false);
+  assert.equal(hBad.level, "INVALID");
+});
+
 console.log("ALL JS VALIDATOR TESTS PASSED (" + passedCount + "/" + passedCount + " = 100%)");

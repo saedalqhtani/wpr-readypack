@@ -331,10 +331,43 @@
     };
   }
 
+
+  function evaluateAmbientHeatBanner(tempRaw) {
+    if (tempRaw === null || tempRaw === undefined || String(tempRaw).trim() === "") {
+      return { active: false, level: "NONE", tempC: null, workRest: null, employerFunded: true, zeroTracking: true };
+    }
+    const t = parseStrictNumber(tempRaw);
+    if (t === null || t < -10 || t > 70) {
+      return { active: false, level: "INVALID", tempC: null, workRest: null, employerFunded: true, zeroTracking: true };
+    }
+    if (t >= 50) {
+      return {
+        active: true,
+        level: "EXTREME_50C",
+        tempC: t,
+        workRest: "20 min work / 40 min shaded rest (or pause non-essential sun exposure)",
+        employerFunded: true,
+        zeroTracking: true
+      };
+    }
+    if (t >= 45) {
+      return {
+        active: true,
+        level: "HIGH_45C",
+        tempC: t,
+        workRest: "30 min work / 30 min shaded rest + mandatory buddy rotation",
+        employerFunded: true,
+        zeroTracking: true
+      };
+    }
+    return { active: false, level: "NORMAL", tempC: t, workRest: "Routine shaded breaks", employerFunded: true, zeroTracking: true };
+  }
+
   return {
     validateGasReading,
     validatePermit,
     assessHeatStress,
+    evaluateAmbientHeatBanner,
     parseStrictBool,
     parseStrictNumber,
     parseDateIso,

@@ -3,13 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WPR NEXORA — Offline Field Readiness App v1.1</title>
+  <meta name="theme-color" content="#070b12">
+  <title>WPR NEXORA — 50°C Offline Field Readiness App v1.2</title>
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M19 3L33 8.5V19.2C33 27.1 26.9 33.1 19 35.5C11.1 33.1 5 27.1 5 19.2V8.5L19 3Z' fill='%23070B12' stroke='%23C6A15B' stroke-width='2'/%3E%3Cpath d='M19 13L24 18L19 23L14 18Z' fill='%23C6A15B'/%3E%3C/svg%3E">
-  <meta name="description" content="Zero-install offline mobile Permit-to-Work (PTW) pre-check wizard, gas-test threshold sanity checker, and heat-stress worker relief tool by WPR NEXORA.">
+  <meta name="description" content="Zero-install offline 50°C Permit-to-Work (PTW) pre-check wizard, fail-closed gas-test checker, 5-language instant field UI, and employer-funded heat-stress worker relief tool by WPR NEXORA.">
   <link rel="canonical" href="https://saedalqhtani.github.io/wpr-readypack/field-app.html">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="WPR NEXORA — Offline Field Readiness App v1.1">
-  <meta property="og:description" content="Zero-install offline mobile Permit-to-Work (PTW) pre-check wizard, fail-closed gas-test threshold checker, and heat-stress worker relief tool.">
+  <meta property="og:title" content="WPR NEXORA — 50°C Offline Field Readiness App v1.2">
+  <meta property="og:description" content="50°C Sunlight Mode, 5-language instant field UI (AR/EN/UR/HI/TL), fail-closed O2/LEL/H2S/CO pre-permit gate, and employer-funded worker heat-relief protocol.">
   <style>
     :root {
       color-scheme: dark;
@@ -17,20 +19,57 @@
       --bg-elevated: #0d1422;
       --card: #111928;
       --card-alt: #182338;
+      --input-bg: #0a101d;
       --text: #f8fafc;
       --muted: #cbd5e1;
       --soft: #94a3b8;
-      --border: #23324d;
+      --border: #263654;
       --gold: #c6a15b;
-      --gold-bright: #e0c180;
-      --gold-border: rgba(198, 161, 91, 0.35);
+      --gold-bright: #e6cb8e;
+      --gold-border: rgba(198, 161, 91, 0.4);
       --pass: #10b981;
+      --pass-ink: #a7f3d0;
       --pass-bg: #05261a;
-      --stop: #dc2626;
+      --stop: #ef4444;
+      --stop-ink: #fecaca;
       --stop-bg: #3b0a0a;
-      --warn: #d97706;
+      --warn: #f59e0b;
+      --warn-ink: #fde68a;
       --warn-bg: #2a1804;
+      --btn-primary-bg: #c6a15b;
+      --btn-primary-ink: #070b12;
+      --touch-min: 52px;
     }
+
+    /* 50°C SUNLIGHT HIGH-CONTRAST FIELD MODE (AAA >= 7:1 Contrast, Gloved-Hand Targets) */
+    html.sunlight-mode {
+      color-scheme: light;
+      --bg: #ffffff;
+      --bg-elevated: #f8fafc;
+      --card: #ffffff;
+      --card-alt: #f1f5f9;
+      --input-bg: #ffffff;
+      --text: #0b1220;
+      --muted: #1e293b;
+      --soft: #334155;
+      --border: #0f172a;
+      --gold: #92400e;
+      --gold-bright: #78350f;
+      --gold-border: #0f172a;
+      --pass: #047857;
+      --pass-ink: #064e3b;
+      --pass-bg: #ecfdf5;
+      --stop: #b91c1c;
+      --stop-ink: #7f1d1d;
+      --stop-bg: #fef2f2;
+      --warn: #b45309;
+      --warn-ink: #78350f;
+      --warn-bg: #fffbeb;
+      --btn-primary-bg: #0b1220;
+      --btn-primary-ink: #ffffff;
+      --touch-min: 54px;
+    }
+
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
@@ -39,18 +78,21 @@
       background-image: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(198, 161, 91, 0.08), transparent 65%);
       color: var(--text);
       font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      line-height: 1.6;
+      line-height: 1.55;
       overflow-x: clip;
     }
+    html.sunlight-mode body {
+      background-image: none;
+    }
     :focus-visible {
-      outline: 2px solid var(--gold);
+      outline: 3px solid var(--gold);
       outline-offset: 2px;
     }
     .wrap {
       width: 100%;
-      max-width: 880px;
+      max-width: 920px;
       margin: 0 auto;
-      padding: 0.9rem clamp(0.9rem, 3vw, 1.5rem) 3rem;
+      padding: 0.85rem clamp(0.85rem, 3vw, 1.5rem) 3rem;
     }
     .topbar {
       display: flex;
@@ -58,8 +100,8 @@
       align-items: center;
       justify-content: space-between;
       gap: 0.75rem;
-      padding: 0.85rem 0 1rem;
-      border-bottom: 1px solid var(--gold-border);
+      padding: 0.75rem 0 0.9rem;
+      border-bottom: 2px solid var(--gold-border);
     }
     .brand {
       display: flex;
@@ -68,8 +110,8 @@
       min-width: 0;
     }
     .brand-emblem {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       flex-shrink: 0;
       display: grid;
       place-items: center;
@@ -77,178 +119,299 @@
     .brand-title {
       display: block;
       font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: 0.02em;
-      color: #ffffff;
+      font-size: 1.05rem;
+      letter-spacing: 0.01em;
+      color: var(--text);
     }
     .brand-sub {
       display: block;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--gold-bright);
+      font-weight: 600;
     }
     .top-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 0.5rem;
+    }
+    .status-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+      padding: 0.65rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+    }
+    html.sunlight-mode .status-strip {
+      border-width: 2px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.7rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+    }
+    .pill-offline {
+      border-color: var(--pass);
+      background: var(--pass-bg);
+      color: var(--pass-ink);
+    }
+    .pill-win {
+      border-color: var(--gold-border);
+      color: var(--gold-bright);
+    }
+    .pill-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--pass);
+      display: inline-block;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      align-items: center;
+    }
+    .lang-btn {
+      min-height: 44px;
+      min-width: 58px;
+      padding: 0.4rem 0.7rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    html.sunlight-mode .lang-btn {
+      border-width: 2px;
+    }
+    .lang-btn[aria-pressed="true"] {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
+      border-color: var(--btn-primary-bg);
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 48px;
-      padding: 0.65rem 1.05rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
+      min-height: var(--touch-min);
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      border: 2px solid var(--border);
       background: var(--card-alt);
       color: var(--text);
       font-family: inherit;
-      font-weight: 600;
-      font-size: 0.92rem;
+      font-weight: 700;
+      font-size: 0.94rem;
       cursor: pointer;
       text-decoration: none;
       text-align: center;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+      transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
     }
     .btn:hover {
       border-color: var(--gold);
-      color: var(--gold-bright);
     }
     .btn-primary {
-      background: var(--gold);
-      color: #070b12;
-      border-color: var(--gold);
-      font-weight: 700;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
+      border-color: var(--btn-primary-bg);
     }
-    .btn-primary:hover {
-      background: var(--gold-bright);
-      border-color: var(--gold-bright);
-      color: #070b12;
+    .btn-sun {
+      border-color: var(--warn);
+      background: var(--warn-bg);
+      color: var(--warn-ink);
     }
-    .btn-danger {
-      background: var(--stop-bg);
-      color: #fecaca;
-      border-color: var(--stop);
-    }
-    .btn-danger:hover {
-      background: #521010;
+    html.sunlight-mode .btn-sun {
+      background: #0b1220;
       color: #ffffff;
-      border-color: #ef4444;
+      border-color: #0b1220;
     }
     .disclaimer {
-      margin: 1rem 0 1.1rem;
-      padding: 0.9rem 1.05rem;
-      border-radius: 6px;
+      margin-top: 0.85rem;
+      padding: 0.85rem 1rem;
+      border-radius: 8px;
+      border: 2px solid var(--warn);
       background: var(--warn-bg);
-      border: 1px solid rgba(217, 119, 6, 0.5);
-      border-inline-start: 3px solid #f59e0b;
-      color: #fde68a;
-      font-size: 0.86rem;
-      font-weight: 500;
-      line-height: 1.65;
+      color: var(--warn-ink);
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .heat-dignity-banner {
+      margin-top: 0.85rem;
+      padding: 1rem 1.1rem;
+      border-radius: 10px;
+      border: 2px solid var(--warn);
+      background: var(--warn-bg);
+      color: var(--warn-ink);
+    }
+    .heat-dignity-banner.extreme {
+      border-color: var(--stop);
+      background: var(--stop-bg);
+      color: var(--stop-ink);
+    }
+    .heat-dignity-head {
+      font-weight: 700;
+      font-size: 1rem;
+      margin: 0 0 0.35rem;
+    }
+    .heat-dignity-body {
+      margin: 0 0 0.35rem;
+      font-size: 0.9rem;
+    }
+    .heat-dignity-dignity {
+      margin: 0;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0.95;
+    }
+    .demo-bar {
+      margin-top: 0.9rem;
+      padding: 0.95rem 1rem;
+      border-radius: 10px;
+      border: 2px solid var(--gold-border);
+      background: var(--card);
+    }
+    .demo-bar-head {
+      margin-bottom: 0.7rem;
+    }
+    .demo-bar-title {
+      display: block;
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: var(--gold-bright);
+    }
+    .demo-bar-sub {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+    .demo-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.55rem;
+    }
+    .btn-demo-hazard {
+      background: var(--stop-bg);
+      border-color: var(--stop);
+      color: var(--stop-ink);
+    }
+    .btn-demo-cert {
+      background: var(--warn-bg);
+      border-color: var(--warn);
+      color: var(--warn-ink);
+    }
+    .btn-demo-safe {
+      background: var(--pass-bg);
+      border-color: var(--pass);
+      color: var(--pass-ink);
     }
     .tabs {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.55rem;
-      margin: 1.1rem 0;
-    }
-    @media (min-width: 640px) {
-      .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 0.5rem;
+      margin-top: 1rem;
     }
     .tab-btn {
-      min-height: 50px;
+      min-height: var(--touch-min);
       padding: 0.65rem 0.75rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
+      border-radius: 8px;
+      border: 2px solid var(--border);
       background: var(--card);
-      color: var(--muted);
+      color: var(--text);
       font-family: inherit;
-      font-weight: 600;
-      font-size: 0.88rem;
+      font-weight: 700;
+      font-size: 0.9rem;
       cursor: pointer;
-      transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
-    }
-    .tab-btn:hover {
-      border-color: var(--gold-border);
-      color: #ffffff;
     }
     .tab-btn.active {
-      background: var(--gold);
-      border-color: var(--gold);
-      color: #070b12;
-      font-weight: 700;
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
+      border-color: var(--btn-primary-bg);
     }
     .panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-top: 2px solid var(--gold);
+      margin-top: 1rem;
+      padding: 1.15rem;
       border-radius: 10px;
-      padding: 1.25rem 1.15rem;
-      margin-bottom: 1.1rem;
+      border: 2px solid var(--border);
+      background: var(--card);
     }
-    .panel[hidden] { display: none; }
     .panel h2 {
-      margin: 0 0 1rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid var(--border);
-      font-size: 1.12rem;
-      font-weight: 700;
+      margin: 0 0 0.9rem;
+      font-size: 1.15rem;
       color: var(--gold-bright);
     }
     .grid-2 {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
       gap: 0.85rem;
-    }
-    @media (min-width: 600px) {
-      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      margin-bottom: 0.9rem;
     }
     .field {
       display: flex;
       flex-direction: column;
       gap: 0.35rem;
-      margin-bottom: 0.8rem;
-      min-width: 0;
     }
-    .field label, .field-label {
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--muted);
+    .field label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text);
     }
-    input[type="text"],
-    input[type="number"],
-    input[type="date"],
-    input[type="datetime-local"],
-    select {
-      width: 100%;
-      min-height: 48px;
-      padding: 0.65rem 0.8rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      background: var(--bg);
+    .field input,
+    .field select {
+      min-height: var(--touch-min);
+      padding: 0.6rem 0.75rem;
+      border-radius: 8px;
+      border: 2px solid var(--border);
+      background: var(--input-bg);
       color: var(--text);
       font-family: inherit;
       font-size: 1rem;
-      font-variant-numeric: tabular-nums;
+      font-weight: 600;
+      width: 100%;
     }
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--gold);
+    .field-hint {
+      font-size: 0.78rem;
+      color: var(--soft);
     }
     .check-row {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
-      min-height: 50px;
-      padding: 0.65rem 0.85rem;
-      border-radius: 6px;
-      background: var(--bg-elevated);
+      gap: 0.7rem;
+      min-height: var(--touch-min);
+      padding: 0.55rem 0.75rem;
+      margin-bottom: 0.45rem;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      margin-bottom: 0.55rem;
+      background: var(--bg-elevated);
       cursor: pointer;
+      font-size: 0.93rem;
+      font-weight: 600;
+      color: var(--text);
     }
-    .check-row:hover {
-      border-color: var(--gold-border);
+    html.sunlight-mode .check-row {
+      border-width: 2px;
     }
     .check-row input[type="checkbox"] {
       width: 24px;
@@ -256,137 +419,54 @@
       flex-shrink: 0;
       accent-color: var(--gold);
     }
-    .result-box {
-      margin-top: 1.1rem;
-      padding: 1.1rem;
-      border-radius: 8px;
-      border: 1.5px solid var(--border);
-      background: var(--bg-elevated);
-      font-variant-numeric: tabular-nums;
-    }
-    .result-box.pass {
-      background: var(--pass-bg);
-      border-color: var(--pass);
-      border-inline-start: 4px solid var(--pass);
-    }
-    .result-box.stop {
-      background: var(--stop-bg);
-      border-color: var(--stop);
-      border-inline-start: 4px solid var(--stop);
-    }
-    .result-box.warn {
-      background: var(--warn-bg);
-      border-color: var(--warn);
-      border-inline-start: 4px solid var(--warn);
-    }
-    .result-title {
-      font-size: 1.1rem;
-      font-weight: 700;
-      margin: 0 0 0.45rem;
-      color: #ffffff;
-    }
-    .vio-list {
-      margin: 0.55rem 0 0;
-      padding-inline-start: 1.25rem;
-    }
-    .vio-list li {
-      margin-bottom: 0.4rem;
-      font-size: 0.92rem;
-      line-height: 1.55;
-    }
     .actions-row {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.65rem;
-      margin-top: 0.95rem;
+      gap: 0.6rem;
+      margin-top: 1rem;
     }
-    .log-entry {
-      padding: 0.85rem 0.95rem;
-      border-radius: 6px;
-      border: 1px solid var(--border);
-      border-inline-start: 3px solid var(--gold);
+    .actions-row .btn {
+      flex: 1 1 200px;
+    }
+    .result-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: 8px;
+      border: 2px solid var(--border);
       background: var(--bg-elevated);
-      margin-bottom: 0.65rem;
-      font-size: 0.88rem;
-      overflow-wrap: anywhere;
-      font-variant-numeric: tabular-nums;
     }
-    .footer-note {
-      margin-top: 1.5rem;
-      padding-top: 1rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.82rem;
-      color: var(--soft);
-      text-align: center;
+    .result-box.pass {
+      border-color: var(--pass);
+      background: var(--pass-bg);
+      color: var(--pass-ink);
     }
-    .footer-note a { color: var(--gold-bright); }
-    @media print {
-      .topbar .top-actions, .tabs, .actions-row { display: none; }
-      body { background: #ffffff; color: #000000; }
-      .panel, .result-box, .log-entry, .disclaimer { background: #ffffff; color: #000000; border-color: #333333; }
+    .result-box.stop {
+      border-color: var(--stop);
+      background: var(--stop-bg);
+      color: var(--stop-ink);
     }
-
-    .demo-bar {
-      margin: 1rem 0 1.15rem;
-      padding: 0.9rem 1rem;
-      border-radius: 10px;
-      background: linear-gradient(135deg, rgba(198, 161, 91, 0.12), rgba(13, 20, 34, 0.95));
-      border: 1px solid var(--gold-border);
-    }
-    .demo-bar-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      margin-bottom: 0.7rem;
-    }
-    .demo-bar-title {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--gold-bright);
-      letter-spacing: 0.02em;
-    }
-    .demo-bar-sub {
-      font-size: 0.78rem;
-      color: var(--muted);
-    }
-    .demo-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.55rem;
-    }
-    .btn-demo-hazard {
-      background: rgba(220, 38, 38, 0.18);
-      border-color: rgba(239, 68, 68, 0.65);
-      color: #fecaca;
-      font-weight: 700;
-    }
-    .btn-demo-hazard:hover {
-      background: rgba(220, 38, 38, 0.32);
-    }
-    .btn-demo-safe {
-      background: rgba(16, 185, 129, 0.18);
-      border-color: rgba(16, 185, 129, 0.65);
-      color: #a7f3d0;
-      font-weight: 700;
-    }
-    .btn-demo-safe:hover {
-      background: rgba(16, 185, 129, 0.32);
-    }
-
-    .btn-demo-cert {
-      background: rgba(217, 119, 6, 0.2);
+    .result-box.warn {
       border-color: var(--warn);
-      color: #fde68a;
+      background: var(--warn-bg);
+      color: var(--warn-ink);
     }
-    .btn-demo-cert:hover {
-      background: rgba(217, 119, 6, 0.34);
+    .result-title {
+      margin: 0 0 0.45rem;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+    .vio-list {
+      margin: 0.4rem 0 0;
+      padding-inline-start: 1.25rem;
+    }
+    .vio-list li {
+      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
     }
     .iap-payload-box {
       margin-top: 1rem;
-      background: #05080f;
-      border: 1px solid var(--gold-border);
+      background: var(--bg-elevated);
+      border: 2px solid var(--gold-border);
       border-radius: 8px;
       padding: 0.9rem 1rem;
     }
@@ -397,25 +477,45 @@
       justify-content: space-between;
       gap: 0.5rem;
       margin-bottom: 0.5rem;
-      font-size: 0.82rem;
-      font-weight: 600;
+      font-size: 0.84rem;
+      font-weight: 700;
       color: var(--gold-bright);
     }
     .iap-payload-pre {
       margin: 0;
-      padding: 0.75rem;
-      background: #0a101d;
+      padding: 0.8rem;
+      background: var(--input-bg);
       border: 1px solid var(--border);
       border-radius: 6px;
-      color: #cbd5e1;
+      color: var(--text);
       font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       line-height: 1.45;
       overflow-x: auto;
       white-space: pre-wrap;
       word-break: break-word;
       direction: ltr;
       text-align: left;
+    }
+    .log-entry {
+      padding: 0.75rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      margin-bottom: 0.55rem;
+      font-size: 0.88rem;
+    }
+    .muted-note {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-top: 0;
+    }
+    .summary-list {
+      margin-top: 1rem;
+    }
+    @media print {
+      .topbar, .status-strip, .demo-bar, .tabs, .actions-row { display: none; }
+      body, .panel { background: #ffffff; color: #000000; border-color: #000000; }
     }
   </style>
 </head>
@@ -431,38 +531,61 @@
           </svg>
         </span>
         <div>
-          <span class="brand-title">WPR NEXORA — Field App v1.1</span>
-          <span class="brand-sub" data-i18n="app_sub">تطبيق جاهزية ميداني بدون إنترنت (محلي 100%)</span>
+          <span class="brand-title">WPR NEXORA — 50°C Field App v1.2</span>
+          <span class="brand-sub" data-i18n="app_sub">راحة وأمان وكرامة العامل الميداني · محلي 100% بدون إنترنت</span>
         </div>
       </div>
       <div class="top-actions">
-        <button id="langToggle" class="btn" type="button">English</button>
-        <a href="aramco-digital.html" class="btn" data-i18n="back_home">بوابة أرامكو ديجتال</a>
+        <button id="sunModeToggle" class="btn btn-sun" type="button" aria-pressed="false" data-i18n="btn_sun_on">وضع شمس الميدان 50°C</button>
+        <a href="index.html" class="btn" data-i18n="back_home">الرئيسية</a>
+        <a href="aramco-digital.html" class="btn" data-i18n="nav_ad">أرامكو ديجتال</a>
       </div>
     </header>
 
-    <div class="disclaimer" role="alert" data-i18n="safety_disclaimer">
-      تنبيه حوكمة وسلامة إلزامي: هذه الأداة للمساعدة الإدارية في الجاهزية قبل التصريح فقط. لا تمنح اعتماد WPR/AGT الرسمي، ولا تغني أبداً عن أجهزة كشف الغاز المعايرة، أو الفحص الميداني الفعلي، أو إجراءات تصاريح العمل المعتمدة في موقع العميل. ممولة 100% من المنشأة — بدون أي تكلفة على العامل أو مراقبة عقابية.
-    </div>
-
-    <section class="demo-bar" aria-label="90-Second Executive Live Demo">
-      <div class="demo-bar-head">
-        <span class="demo-bar-title" data-i18n="demo_title">العرض التنفيذي الموحّد في 90 ثانية (90-Second Executive Demo — IAP Pre-PTW Copilot)</span>
-        <span class="demo-bar-sub" data-i18n="demo_sub">3 خطوات متسلسلة للجان أرامكو ديجتال: إيقاف خطر الغاز ← الأرقام العربية وانتهاء الشهادات ← قبول متوافق + معاينة JSON لمنصة IAP</span>
+    <section class="status-strip" aria-label="Offline Status and 5-Language Switcher">
+      <div class="pill-row">
+        <span id="offlinePill" class="pill pill-offline">
+          <span class="pill-dot" aria-hidden="true"></span>
+          <span id="offlinePillText" data-i18n="offline_ready">يعمل بدون إنترنت · Offline-Ready</span>
+        </span>
+        <span class="pill pill-win" data-i18n="win_pill">فوز 2/2: ذهبية Kanz AI + برونزية SAIF 2026</span>
       </div>
-      <div class="demo-actions">
-        <button id="demoHazardBtn" class="btn btn-demo-hazard" type="button" data-i18n="btn_demo_hazard">1. (0–30ث) خطر H2S / LEL — إيقاف فوري</button>
-        <button id="demoCertBtn" class="btn btn-demo-cert" type="button" data-i18n="btn_demo_cert">2. (30–60ث) أرقام عربية (٠-٩) + شهادة منتهية</button>
-        <button id="demoSafeBtn" class="btn btn-demo-safe" type="button" data-i18n="btn_demo_safe">3. (60–90ث) قبول متوافق + JSON لـ IAP</button>
-        <button id="demoResetBtn" class="btn" type="button" data-i18n="btn_demo_reset">مسح النموذج</button>
+      <div class="lang-bar" role="group" aria-label="Field Language Selector">
+        <button class="lang-btn" type="button" data-lang="ar" aria-pressed="true">العربية</button>
+        <button class="lang-btn" type="button" data-lang="en" aria-pressed="false">English</button>
+        <button class="lang-btn" type="button" data-lang="ur" aria-pressed="false">اردو</button>
+        <button class="lang-btn" type="button" data-lang="hi" aria-pressed="false">हिन्दी</button>
+        <button class="lang-btn" type="button" data-lang="tl" aria-pressed="false">Tagalog</button>
       </div>
     </section>
 
-    <nav class="tabs" aria-label="Field App Modules">
-      <button class="tab-btn active" type="button" data-tab="wizard" data-i18n="tab_wizard">1. معالج التصريح</button>
+    <div class="disclaimer" role="alert" data-i18n="safety_disclaimer">
+      تنبيه حوكمة وسلامة إلزامي: هذه الأداة للمساعدة الإدارية في الجاهزية قبل التصريح فقط. لا تمنح اعتماد WPR/AGT الرسمي، ولا تغني أبداً عن أجهزة كشف الغاز المعايرة، أو الفحص الميداني الفعلي، أو إجراءات تصاريح العمل المعتمدة في موقع العميل. ممولة 100% من المنشأة — 0 ريال عبء على العامل و0 مراقبة عقابية.
+    </div>
+
+    <section id="heatDignityBanner" class="heat-dignity-banner" role="status" aria-live="polite" hidden>
+      <p id="heatDignityTitle" class="heat-dignity-head"></p>
+      <p id="heatDignityBody" class="heat-dignity-body"></p>
+      <p id="heatDignityGuarantee" class="heat-dignity-dignity"></p>
+    </section>
+
+    <section class="demo-bar" aria-label="90-Second Executive Live Demo">
+      <div class="demo-bar-head">
+        <span class="demo-bar-title" data-i18n="demo_title">العرض التنفيذي والميداني الموحّد في 90 ثانية (IAP Pre-PTW Copilot)</span>
+        <span class="demo-bar-sub" data-i18n="demo_sub">3 خطوات متسلسلة: إيقاف فوري لخطر الغاز + حرارة 50°C ← الأرقام العربية وانتهاء الشهادات ← قبول متوافق + حمولة JSON قرائية لمنصة IAP</span>
+      </div>
+      <div class="demo-actions">
+        <button id="demoHazardBtn" class="btn btn-demo-hazard" type="button" data-i18n="btn_demo_hazard">1. (0–30ث) خطر H2S 15ppm + حرارة 50°C</button>
+        <button id="demoCertBtn" class="btn btn-demo-cert" type="button" data-i18n="btn_demo_cert">2. (30–60ث) أرقام عربية + انتهاء شهادة</button>
+        <button id="demoSafeBtn" class="btn btn-demo-safe" type="button" data-i18n="btn_demo_safe">3. (60–90ث) قبول متوافق + IAP JSON</button>
+      </div>
+    </section>
+
+    <nav class="tabs" aria-label="Field Modules">
+      <button class="tab-btn active" type="button" data-tab="wizard" data-i18n="tab_wizard">1. معالج الجاهزية</button>
       <button class="tab-btn" type="button" data-tab="gas" data-i18n="tab_gas">2. فحص الغازات</button>
-      <button class="tab-btn" type="button" data-tab="heat" data-i18n="tab_heat">3. الإجهاد الحراري</button>
-      <button class="tab-btn" type="button" data-tab="summary" data-i18n="tab_summary">4. سجل الوردية المحلي</button>
+      <button class="tab-btn" type="button" data-tab="heat" data-i18n="tab_heat">3. إجهاد الحرارة</button>
+      <button class="tab-btn" type="button" data-tab="summary" data-i18n="tab_summary">4. سجل الوردية</button>
     </nav>
 
     <!-- PANEL 1: PRE-PERMIT READINESS WIZARD -->
@@ -498,6 +621,11 @@
         <div class="field">
           <label for="wizAgtCert" data-i18n="lbl_agt_cert">انتهاء شهادة فاحص الغاز / AGT Cert Expiry</label>
           <input id="wizAgtCert" type="date">
+        </div>
+        <div class="field">
+          <label for="wizAmbientTemp" data-i18n="lbl_ambient">درجة حرارة الموقع (اختياري °C — يدعم ٠-٩) / Ambient Temp</label>
+          <input id="wizAmbientTemp" type="text" inputmode="decimal" placeholder="50 / ٥٠">
+          <span class="field-hint" data-i18n="hint_ambient">عند 45°C فأعلى يظهر بروتوكول راحة وترطيب العامل فوراً (بدون أي تتبع)</span>
         </div>
       </div>
 
@@ -545,108 +673,118 @@
           <input id="gasCalDue" type="date" value="2027-06-30">
         </div>
         <div class="field">
-          <label for="gasO2">O2 (%) [19.5 - 23.5]</label>
-          <input id="gasO2" type="number" step="0.1" value="20.9">
+          <label for="gasO2" data-i18n="lbl_o2">الأكسجين O2 (%) [19.5 – 23.5]</label>
+          <input id="gasO2" type="text" inputmode="decimal" value="20.9">
         </div>
         <div class="field">
-          <label for="gasLel">LEL (%) [0.0% HW/CSE]</label>
-          <input id="gasLel" type="number" step="0.1" value="0.0">
+          <label for="gasLel" data-i18n="lbl_lel">الغاز القابل للاشتعال LEL (%)</label>
+          <input id="gasLel" type="text" inputmode="decimal" value="0.0">
         </div>
         <div class="field">
-          <label for="gasH2s">H2S (ppm) [&lt; 10.0]</label>
-          <input id="gasH2s" type="number" step="0.1" value="0.0">
+          <label for="gasH2s" data-i18n="lbl_h2s">كبريتيد الهيدروجين H2S (ppm) [&lt; 10]</label>
+          <input id="gasH2s" type="text" inputmode="decimal" value="0.0">
         </div>
         <div class="field">
-          <label for="gasCo">CO (ppm) [&lt; 25.0]</label>
-          <input id="gasCo" type="number" step="0.1" value="0.0">
+          <label for="gasCo" data-i18n="lbl_co">أول أكسيد الكربون CO (ppm) [&lt; 25]</label>
+          <input id="gasCo" type="text" inputmode="decimal" value="0.0">
         </div>
       </div>
-      <label class="check-row"><input id="gasBump" type="checkbox" checked> <span data-i18n="chk_bump">تم اجتياز اختبار الصدمة اليومي (Daily Bump Test PASSED)</span></label>
+      <label class="check-row"><input id="gasBump" type="checkbox" checked> <span data-i18n="chk_bump">اجتياز الفحص اليومي للجهاز (Daily Gas Detector Bump Test Passed)</span></label>
       <div class="actions-row">
-        <button id="runGasBtn" class="btn btn-primary" type="button" data-i18n="btn_run_gas">تحقق من قراءات الغاز</button>
+        <button id="runGasBtn" class="btn btn-primary" type="button" data-i18n="btn_run_gas">فحص حدود الغازات</button>
         <button id="saveGasBtn" class="btn" type="button" data-i18n="btn_save_local">حفظ في سجل الوردية المحلي</button>
       </div>
       <div id="gasResult" class="result-box" aria-live="polite">
-        <p class="result-title" data-i18n="res_waiting">جاهز للفحص — أدخل القراءات واضغط التحقق.</p>
+        <p class="result-title" data-i18n="res_waiting">جاهز للفحص — أدخل البيانات واضغط زر الفحص.</p>
       </div>
     </section>
 
-    <!-- PANEL 3: HEAT-STRESS & WORKER RELIEF CHECK -->
+    <!-- PANEL 3: HEAT-STRESS & WORKER RELIEF -->
     <section id="panel-heat" class="panel" hidden>
-      <h2 data-i18n="heat_title">فحص الإجهاد الحراري وراحة العمال (ممولة 100% من المنشأة)</h2>
+      <h2 data-i18n="heat_title">تقييم إجهاد الحرارة وراحة العامل (ممولة 100% من المنشأة)</h2>
       <div class="grid-2">
         <div class="field">
-          <label for="heatTemp" data-i18n="lbl_temp">درجة الحرارة المحيطة (°C) / Ambient Temp</label>
-          <input id="heatTemp" type="number" step="0.5" value="42">
+          <label for="heatTemp" data-i18n="lbl_temp">درجة الحرارة المحيطة (°C)</label>
+          <input id="heatTemp" type="text" inputmode="decimal" value="46">
         </div>
         <div class="field">
-          <label for="heatRh" data-i18n="lbl_rh">الرطوبة النسبية (%) / Relative Humidity</label>
-          <input id="heatRh" type="number" step="1" value="45">
+          <label for="heatRh" data-i18n="lbl_rh">الرطوبة النسبية (%)</label>
+          <input id="heatRh" type="text" inputmode="decimal" value="45">
         </div>
       </div>
       <div class="actions-row">
-        <button id="runHeatBtn" class="btn btn-primary" type="button" data-i18n="btn_run_heat">احسب مؤشر الحرارة ودورة الراحة</button>
+        <button id="runHeatBtn" class="btn btn-primary" type="button" data-i18n="btn_run_heat">حساب مؤشر الحرارة ودورة الراحة</button>
         <a href="worker-relief-cards.html" class="btn" data-i18n="btn_cards">بطاقات راحة العمال (5 لغات)</a>
       </div>
       <div id="heatResult" class="result-box" aria-live="polite">
-        <p class="result-title" data-i18n="res_waiting">أدخل الحرارة والرطوبة لحساب دورة العمل/الراحة والترطيب.</p>
+        <p class="result-title" data-i18n="res_waiting">جاهز للفحص — أدخل البيانات واضغط زر الفحص.</p>
       </div>
     </section>
 
-    <!-- PANEL 4: LOCAL SHIFT SUMMARY -->
+    <!-- PANEL 4: LOCAL SHIFT LOG -->
     <section id="panel-summary" class="panel" hidden>
-      <h2 data-i18n="sum_title">سجل جاهزية الوردية المحلي (محفوظ على جهازك فقط — بدون خادم)</h2>
-      <p class="brand-sub" data-i18n="sum_privacy">لا يتم إرسال أي بيانات لأي خادم خارجي. السجل محفوظ محلياً في المتصفح فقط دون أي تتبع أو مراقبة للعمال.</p>
+      <h2 data-i18n="sum_title">سجل جاهزية الوردية المحلي (على جهازك فقط — 0 سيرفر)</h2>
+      <p class="muted-note" data-i18n="sum_privacy">لا تغادر أي بيانات هذا الجهاز. السجلات تُحفظ محلياً في المتصفح فقط بدون أي تتبع أو مراقبة للعامل.</p>
       <div class="actions-row">
         <button id="exportSummaryBtn" class="btn btn-primary" type="button" data-i18n="btn_export">تصدير ملخص الوردية (.txt)</button>
         <button id="printSummaryBtn" class="btn" type="button" data-i18n="btn_print">طباعة / حفظ PDF</button>
-        <button id="clearSummaryBtn" class="btn btn-danger" type="button" data-i18n="btn_clear">مسح السجل المحلي</button>
+        <button id="clearSummaryBtn" class="btn" type="button" data-i18n="btn_clear">مسح السجل المحلي</button>
       </div>
-      <div id="summaryList" class="result-box"></div>
+      <div id="summaryList" class="summary-list"></div>
     </section>
-
-    <footer class="footer-note">
-      <strong>WPR NEXORA</strong> — WPR ReadyPack v1.1 Offline Field Readiness App |
-      <a href="gcc-forms.html">GCC Field Forms</a> ·
-      <a href="worker-relief-cards.html">Worker Relief Cards (AR/EN/UR/HI/TL)</a> ·
-      <a href="index.html">Storefront</a>
-    </footer>
   </div>
 
   <script src="toolkit/ptw_validator.js"></script>
   <script>
     (function () {
       "use strict";
-      const STORAGE_KEY = "wpr_nexora_shift_log_v1_1";
+      const STORAGE_KEY = "wpr_nexora_shift_log_v12";
       let lang = "ar";
+      let lastWizResult = null;
+      let lastGasResult = null;
+
+      const RTL_LANGS = new Set(["ar", "ur"]);
 
       const I18N = {
         ar: {
-          app_sub: "تطبيق جاهزية ميداني بدون إنترنت (محلي 100%)",
-          back_home: "بوابة أرامكو ديجتال",
-          safety_disclaimer: "تنبيه حوكمة وسلامة إلزامي: هذه الأداة للمساعدة الإدارية في الجاهزية قبل التصريح فقط. لا تمنح اعتماد WPR/AGT الرسمي، ولا تغني أبداً عن أجهزة كشف الغاز المعايرة، أو الفحص الميداني الفعلي، أو إجراءات تصاريح العمل المعتمدة في موقع العميل. ممولة 100% من المنشأة — بدون أي تكلفة على العامل أو مراقبة عقابية.",
-          demo_title: "العرض التنفيذي الموحّد في 90 ثانية (90-Second Executive Demo — IAP Pre-PTW Copilot)",
-          demo_sub: "3 خطوات متسلسلة للجان أرامكو ديجتال: إيقاف خطر الغاز ← الأرقام العربية وانتهاء الشهادات ← قبول متوافق + معاينة JSON لمنصة IAP",
-          btn_demo_hazard: "1. (0–30ث) خطر H2S / LEL — إيقاف فوري",
-          btn_demo_cert: "2. (30–60ث) أرقام عربية (٠-٩) + شهادة منتهية",
-          lbl_wpr_cert: "انتهاء شهادة مستلم التصريح / WPR Cert Expiry",
-          lbl_agt_cert: "انتهاء شهادة فاحص الغاز / AGT Cert Expiry",
-          iap_head: "معاينة حمولة الربط القرائي (Read-Only API Contract — POST /api/v1/pre-ptw/validate → IAP / e-PTW / SAP)",
-          btn_demo_safe: "3. (60–90ث) قبول متوافق + JSON لـ IAP",
-          btn_demo_reset: "مسح النموذج",
-          tab_wizard: "1. معالج التصريح",
+          app_sub: "راحة وأمان وكرامة العامل الميداني · محلي 100% بدون إنترنت",
+          btn_sun_on: "وضع شمس الميدان 50°C",
+          btn_sun_off: "الوضع الليلي الداكن",
+          back_home: "الرئيسية",
+          nav_ad: "أرامكو ديجتال",
+          offline_ready: "يعمل بدون إنترنت · Offline-Ready",
+          offline_active: "وضع بدون إنترنت نشط · Local Only",
+          win_pill: "فوز 2/2: ذهبية Kanz AI + برونزية SAIF 2026",
+          safety_disclaimer: "تنبيه حوكمة وسلامة إلزامي: هذه الأداة للمساعدة الإدارية في الجاهزية قبل التصريح فقط. لا تمنح اعتماد WPR/AGT الرسمي، ولا تغني أبداً عن أجهزة كشف الغاز المعايرة، أو الفحص الميداني الفعلي، أو إجراءات تصاريح العمل المعتمدة في موقع العميل. ممولة 100% من المنشأة — 0 ريال عبء على العامل و0 مراقبة عقابية.",
+          demo_title: "العرض التنفيذي والميداني الموحّد في 90 ثانية (IAP Pre-PTW Copilot)",
+          demo_sub: "3 خطوات متسلسلة: إيقاف فوري لخطر الغاز + حرارة 50°C ← الأرقام العربية وانتهاء الشهادات ← قبول متوافق + حمولة JSON قرائية لمنصة IAP",
+          btn_demo_hazard: "1. (0–30ث) خطر H2S 15ppm + حرارة 50°C",
+          btn_demo_cert: "2. (30–60ث) أرقام عربية + انتهاء شهادة",
+          btn_demo_safe: "3. (60–90ث) قبول متوافق + IAP JSON",
+          tab_wizard: "1. معالج الجاهزية",
           tab_gas: "2. فحص الغازات",
-          tab_heat: "3. الإجهاد الحراري",
-          tab_summary: "4. سجل الوردية المحلي",
+          tab_heat: "3. إجهاد الحرارة",
+          tab_summary: "4. سجل الوردية",
           wiz_title: "معالج الجاهزية قبل تصريح العمل (Fail-Closed)",
           gas_title: "مدقّق حدود الغازات (Fail-Closed O2 / LEL / H2S / CO)",
-          heat_title: "فحص الإجهاد الحراري وراحة العمال (ممولة 100% من المنشأة)",
-          sum_title: "سجل جاهزية الوردية المحلي (محفوظ على جهازك فقط — بدون خادم)",
-          sum_privacy: "لا يتم إرسال أي بيانات لأي خادم خارجي. السجل محفوظ محلياً في المتصفح فقط دون أي تتبع أو مراقبة للعمال.",
+          heat_title: "تقييم إجهاد الحرارة وراحة العامل (ممولة 100% من المنشأة)",
+          sum_title: "سجل جاهزية الوردية المحلي (على جهازك فقط — 0 سيرفر)",
+          sum_privacy: "لا تغادر أي بيانات هذا الجهاز. السجلات تُحفظ محلياً في المتصفح فقط بدون أي تتبع أو مراقبة للعامل.",
           lbl_pid: "رقم التصريح / Permit ID",
           lbl_ptype: "نوع التصريح / Permit Type",
           lbl_issue: "وقت الإصدار / Issue Time",
           lbl_expiry: "وقت الانتهاء (حد أقصى 12 ساعة) / Expiry",
+          lbl_wpr_cert: "انتهاء شهادة مستلم التصريح / WPR Cert Expiry",
+          lbl_agt_cert: "انتهاء شهادة فاحص الغاز / AGT Cert Expiry",
+          lbl_ambient: "درجة حرارة الموقع (اختياري °C — يدعم ٠-٩)",
+          hint_ambient: "عند 45°C فأعلى يظهر بروتوكول راحة وترطيب العامل فوراً (بدون أي تتبع)",
+          lbl_o2: "الأكسجين O2 (%) [19.5 – 23.5]",
+          lbl_lel: "الغاز القابل للاشتعال LEL (%)",
+          lbl_h2s: "كبريتيد الهيدروجين H2S (ppm) [< 10]",
+          lbl_co: "أول أكسيد الكربون CO (ppm) [< 25]",
+          lbl_cal: "تاريخ انتهاء معايرة الجهاز / Calibration Due",
+          lbl_temp: "درجة الحرارة المحيطة (°C)",
+          lbl_rh: "الرطوبة النسبية (%)",
           chk_issuer: "توقيع مُصدر التصريح (Permit Issuer / Area Authority)",
           chk_wpr: "توقيع مستلم التصريح (WPR Receiver)",
           chk_agt: "توقيع فاحص الغاز المعتمد (AGT Signature)",
@@ -655,34 +793,42 @@
           chk_lotover: "تم التحقق الصفري من الطاقة (LOTO Zero-Energy Verified)",
           chk_simops: "يوجد تداخل أعمال مجاورة (SIMOPS Conflict Flagged)",
           chk_simops_app: "خطة تنسيق SIMOPS معتمدة وموقعة (SIMOPS Plan Approved)",
-          chk_rescue: "جاهزية فريق الإنقاذ والمراقب الخارجي (Confined Space Rescue Standby)",
-          lbl_cal: "تاريخ انتهاء معايرة الجهاز / Calibration Due",
-          chk_bump: "تم اجتياز اختبار الصدمة اليومي (Daily Bump Test Passed)",
-          lbl_temp: "درجة الحرارة المحيطة (°C) / Ambient Temp",
-          lbl_rh: "الرطوبة النسبية (%) / Relative Humidity",
+          chk_rescue: "جاهزية فريق الإنقاذ والمراقب الخارجي (Confined Space Rescue & Hole Watch)",
+          chk_bump: "اجتياز الفحص اليومي للجهاز (Daily Gas Detector Bump Test Passed)",
           btn_run_wiz: "فحص الجاهزية الآن",
-          btn_run_gas: "تحقق من قراءات الغاز",
-          btn_run_heat: "احسب مؤشر الحرارة ودورة الراحة",
+          btn_run_gas: "فحص حدود الغازات",
+          btn_run_heat: "حساب مؤشر الحرارة ودورة الراحة",
           btn_save_local: "حفظ في سجل الوردية المحلي",
           btn_cards: "بطاقات راحة العمال (5 لغات)",
           btn_export: "تصدير ملخص الوردية (.txt)",
           btn_print: "طباعة / حفظ PDF",
           btn_clear: "مسح السجل المحلي",
-          res_waiting: "جاهز للفحص — أدخل البيانات واضغط زر الفحص."
+          res_waiting: "جاهز للفحص — أدخل البيانات واضغط زر الفحص.",
+          iap_head: "معاينة حمولة الربط القرائي (Read-Only API Contract — POST /api/v1/pre-ptw/validate → IAP / e-PTW / SAP)",
+          verdict_pass: "جاهز للمراجعة الميدانية — READY FOR SITE REVIEW (PRE-CHECK PASS)",
+          verdict_stop: "إيقاف فوري للعمل — STOP WORK / EVACUATE / HOLD",
+          verdict_pass_note: "جميع قواعد الجاهزية الحتمية مستوفاة. لا تبدأ العمل إلا بعد الفحص الميداني الفعلي وتوقيع تصريح الموقع الرسمي.",
+          heat_50_title: "بروتوكول حماية وكرامة العامل — حرارة ميدانية قصوى (50°C+)",
+          heat_45_title: "بروتوكول راحة وترطيب العامل — حرارة مرتفعة (45°C+)",
+          heat_50_body: "استراحة إلزامية في الظل/التبريد (20 دقيقة عمل / 40 دقيقة راحة أو إيقاف الأعمال غير الطارئة تحت الشمس)، ماء بارد ومحاليل ترطيب، وتناوب ثنائي (Buddy Rotation).",
+          heat_45_body: "استراحة مجدولة في الظل (30 دقيقة عمل / 30 دقيقة راحة)، 250 مل ماء بارد ومحاليل ترطيب كل 15–20 دقيقة، ومراقبة ثنائية بين الزملاء.",
+          heat_dignity_guarantee: "رعاية ممولة 100% من المنشأة · 0 ريال على العامل · 0% تتبع أو مراقبة عقابية — يحق لأي عامل التوقف للراحة فوراً عند الشعور بالإرهاق دون أي مساءلة."
         },
         en: {
-          app_sub: "Zero-Install Offline Mobile Readiness App (100% On-Device)",
-          back_home: "Aramco Digital Portal",
-          safety_disclaimer: "MANDATORY SAFETY & GOVERNANCE NOTICE: Pre-permit administrative readiness aid ONLY. Does NOT grant official WPR/AGT certification and NEVER replaces calibrated gas detectors, physical field inspection, or official client site PTW procedures. 100% employer-funded — zero worker cost, zero punitive surveillance.",
-          demo_title: "Unified 90-Second Executive Live Demo (IAP Pre-PTW Copilot — 100% Offline)",
-          demo_sub: "3 sequential steps for Aramco Digital review: Gas Hazard Block -> Arabic-Indic & Expired Cert -> Compliant PASS + IAP JSON Contract",
-          btn_demo_hazard: "1. (0–30s) H2S / LEL Hazard — STOP WORK",
-          btn_demo_cert: "2. (30–60s) Arabic-Indic (٠-٩) + Expired Cert",
-          lbl_wpr_cert: "WPR Certificate Expiry",
-          lbl_agt_cert: "AGT Certificate Expiry",
-          iap_head: "Read-Only Integration Payload Preview (POST /api/v1/pre-ptw/validate -> IAP / e-PTW / SAP)",
+          app_sub: "Worker Comfort, Safety & Dignity · 100% Offline-First",
+          btn_sun_on: "50°C Sunlight Mode",
+          btn_sun_off: "Dark Sovereign Mode",
+          back_home: "Home",
+          nav_ad: "Aramco Digital",
+          offline_ready: "Offline-Ready · Zero Network Needed",
+          offline_active: "Offline Mode Active · On-Device Only",
+          win_pill: "2/2 Win Record: Kanz AI Gold + SAIF 2026 Bronze",
+          safety_disclaimer: "Mandatory Safety Governance Notice: Pre-permit readiness support aid only. Does NOT grant official WPR/AGT certification and NEVER replaces calibrated gas detectors, physical site inspection, or official client PTW authorization. 100% employer-funded — 0 SAR worker burden & 0 punitive surveillance.",
+          demo_title: "Unified 90-Second Executive & Field Demo (IAP Pre-PTW Copilot)",
+          demo_sub: "3 sequential steps: Fail-Closed H2S + 50°C Heat Relief -> Arabic-Indic & Expired Cert Block -> Compliant PASS + Read-Only IAP JSON",
+          btn_demo_hazard: "1. (0–30s) H2S 15ppm + 50°C Heat STOP",
+          btn_demo_cert: "2. (30–60s) Arabic-Indic + Expired Cert",
           btn_demo_safe: "3. (60–90s) Compliant PASS + IAP JSON",
-          btn_demo_reset: "Reset Form",
           tab_wizard: "1. Permit Wizard",
           tab_gas: "2. Gas Checker",
           tab_heat: "3. Heat Relief",
@@ -691,11 +837,22 @@
           gas_title: "Gas-Test Threshold Sanity Checker (O2 / LEL / H2S / CO)",
           heat_title: "Heat-Stress & Worker Relief Check (100% Employer-Funded)",
           sum_title: "Local Shift Readiness Log (On-Device Only — Zero Server)",
-          sum_privacy: "Zero data leaves this device. Entries are stored locally in your browser only, with zero worker tracking or surveillance.",
+          sum_privacy: "Zero data leaves this device. Entries stay in your local browser only, with zero worker tracking or surveillance.",
           lbl_pid: "Permit ID",
           lbl_ptype: "Permit Type",
           lbl_issue: "Issue Time",
           lbl_expiry: "Expiry Time (Max 12h Shift)",
+          lbl_wpr_cert: "WPR Certificate Expiry",
+          lbl_agt_cert: "AGT Certificate Expiry",
+          lbl_ambient: "Site Ambient Temperature (Optional °C — supports ٠-٩)",
+          hint_ambient: "At 45°C+ triggers immediate employer-funded Worker Relief & Hydration Protocol (zero tracking)",
+          lbl_o2: "Oxygen O2 (%) [19.5 – 23.5]",
+          lbl_lel: "Flammable Gas LEL (%)",
+          lbl_h2s: "Hydrogen Sulfide H2S (ppm) [< 10]",
+          lbl_co: "Carbon Monoxide CO (ppm) [< 25]",
+          lbl_cal: "Gas Detector Calibration Due Date",
+          lbl_temp: "Ambient Temperature (°C)",
+          lbl_rh: "Relative Humidity (%)",
           chk_issuer: "Permit Issuer (Area Authority) Signature",
           chk_wpr: "Work Permit Receiver (WPR) Signature",
           chk_agt: "Authorized Gas Tester (AGT) Signature",
@@ -705,10 +862,7 @@
           chk_simops: "Adjacent Work Overlap (SIMOPS Conflict Flagged)",
           chk_simops_app: "Approved & Signed SIMOPS Coordination Plan",
           chk_rescue: "Confined Space Rescue Team & Hole Watch Standby Ready",
-          lbl_cal: "Gas Detector Calibration Due Date",
           chk_bump: "Daily Gas Detector Bump Test Passed",
-          lbl_temp: "Ambient Temperature (°C)",
-          lbl_rh: "Relative Humidity (%)",
           btn_run_wiz: "Run Readiness Check",
           btn_run_gas: "Check Gas Thresholds",
           btn_run_heat: "Calculate Heat Index & Rest Cycle",
@@ -717,12 +871,261 @@
           btn_export: "Export Shift Summary (.txt)",
           btn_print: "Print / Save PDF",
           btn_clear: "Clear Local Log",
-          res_waiting: "Ready — enter values and tap the check button."
+          res_waiting: "Ready — enter values and tap the check button.",
+          iap_head: "Read-Only API Contract Preview (POST /api/v1/pre-ptw/validate → IAP / e-PTW / SAP)",
+          verdict_pass: "READY FOR SITE REVIEW (PRE-CHECK PASS)",
+          verdict_stop: "STOP WORK — EVACUATE / HOLD",
+          verdict_pass_note: "All deterministic pre-check rules satisfied. Proceed ONLY after physical field inspection and official site PTW sign-off.",
+          heat_50_title: "Worker Relief & Hydration Dignity Protocol — Extreme 50°C+ Heat",
+          heat_45_title: "Worker Relief & Hydration Protocol — High 45°C+ Heat",
+          heat_50_body: "Mandatory shaded/cooled rest (20 min work / 40 min rest or pause non-essential sun work), cold electrolyte water, and mandatory buddy rotation.",
+          heat_45_body: "Scheduled shaded rest cycle (30 min work / 30 min rest), 250 ml cold electrolyte water every 15–20 min, and buddy rotation.",
+          heat_dignity_guarantee: "100% Employer-Funded Care · 0 SAR Worker Burden · 0% Worker Tracking or Penalty — Unconditional right to stop and rest in shade."
+        },
+        ur: {
+          app_sub: "فیلڈ ورکر کی راحت، حفاظت اور وقار · 100% آف لائن",
+          btn_sun_on: "50°C دھوپ موڈ",
+          btn_sun_off: "ڈارک موڈ",
+          back_home: "ہوم",
+          nav_ad: "آرامکو ڈیجیٹل",
+          offline_ready: "بغیر انٹرنیٹ تیار · Offline-Ready",
+          offline_active: "آف لائن موڈ فعال · مقامی ڈیوائس",
+          win_pill: "2/2 فتح: Kanz AI گولڈ + SAIF 2026 برونز",
+          safety_disclaimer: "لازمی حفاظتی تنبیہ: یہ صرف پرمٹ سے پہلے تیاری کی مدد کے لیے ہے۔ یہ سرکاری WPR/AGT سرٹیفکیٹ نہیں دیتا اور نہ ہی کیلیبریٹڈ گیس ڈیٹیکٹر یا سائٹ پرمٹ کا متبادل ہے۔ 100% کمپنی کے خرچ پر — ورکر پر 0 ریال بوجھ اور 0 نگرانی۔",
+          demo_title: "90 سیکنڈ کا لائیو فیلڈ ڈیمو (IAP Pre-PTW Copilot)",
+          demo_sub: "3 مراحل: فوری گیس خطرہ اور 50°C گرمی کی حفاظت ← عربی ہندسے اور ایکسپائر سرٹیفکیٹ ← محفوظ پاس اور IAP JSON",
+          btn_demo_hazard: "1. خطرہ H2S 15ppm + 50°C گرمی (روکیں)",
+          btn_demo_cert: "2. عربی ہندسے + ایکسپائر سرٹیفکیٹ",
+          btn_demo_safe: "3. محفوظ پاس + IAP JSON",
+          tab_wizard: "1. پرمٹ تیاری",
+          tab_gas: "2. گیس ٹیسٹ",
+          tab_heat: "3. گرمی سے بچاؤ",
+          tab_summary: "4. شفٹ ریکارڈ",
+          wiz_title: "ورک پرمٹ سے پہلے لازمی حفاظتی چیک (Fail-Closed)",
+          gas_title: "گیس کی حد کا چیک (O2 / LEL / H2S / CO)",
+          heat_title: "گرمی کا دباؤ اور ورکر کی راحت (کمپنی کے خرچ پر)",
+          sum_title: "مقامی شفٹ ریکارڈ (صرف آپ کے فون پر)",
+          sum_privacy: "کوئی ڈیٹا باہر نہیں جاتا۔ ورکر کی کوئی ٹریکنگ یا نگرانی نہیں۔",
+          lbl_pid: "پرمٹ نمبر / Permit ID",
+          lbl_ptype: "کام کی قسم / Permit Type",
+          lbl_issue: "شروع ہونے کا وقت",
+          lbl_expiry: "ختم ہونے کا وقت (زیادہ سے زیادہ 12 گھنٹے)",
+          lbl_wpr_cert: "WPR سرٹیفکیٹ کی میعاد",
+          lbl_agt_cert: "AGT گیس ٹیسٹر سرٹیفکیٹ کی میعاد",
+          lbl_ambient: "سائٹ کا درجہ حرارت (°C — اختیاری)",
+          hint_ambient: "45°C یا زیادہ پر فوری آرام اور ٹھنڈے پانی کا پروٹوکول دکھائی دے گا (کوئی ٹریکنگ نہیں)",
+          lbl_o2: "آکسیجن O2 (%) [19.5 – 23.5]",
+          lbl_lel: "آتش گیر گیس LEL (%)",
+          lbl_h2s: "زہریلی گیس H2S (ppm) [< 10]",
+          lbl_co: "کاربن مونو آکسائیڈ CO (ppm) [< 25]",
+          lbl_cal: "گیس ڈیٹیکٹر کیلیبریشن تاریخ",
+          lbl_temp: "درجہ حرارت (°C)",
+          lbl_rh: "نمی (%)",
+          chk_issuer: "پرمٹ جاری کنندہ (Issuer) کے دستخط",
+          chk_wpr: "ورک پرمٹ وصول کنندہ (WPR) کے دستخط",
+          chk_agt: "مستند گیس ٹیسٹر (AGT) کے دستخط",
+          chk_fw: "مخصوص فائر واچ تعینات ہے (Hot Work)",
+          chk_isoreq: "انرجی آئسولیشن / LOTO درکار ہے",
+          chk_lotover: "LOTO زیرو انرجی کی تصدیق مکمل ہے",
+          chk_simops: "قریبی کام کا تصادم (SIMOPS) موجود ہے",
+          chk_simops_app: "منظور شدہ SIMOPS پلان موجود ہے",
+          chk_rescue: "ریسکیو ٹیم اور ہول واچ تیار ہیں (Confined Space)",
+          chk_bump: "گیس ڈیٹیکٹر کا روزانہ بمپ ٹیسٹ پاس ہے",
+          btn_run_wiz: "تیاری کا چیک کریں",
+          btn_run_gas: "گیس کی حد چیک کریں",
+          btn_run_heat: "گرمی اور آرام کا وقت معلوم کریں",
+          btn_save_local: "مقامی ریکارڈ میں محفوظ کریں",
+          btn_cards: "ورکر راحت کارڈز (5 زبانیں)",
+          btn_export: "شفٹ خلاصہ محفوظ کریں (.txt)",
+          btn_print: "پرنٹ / PDF محفوظ کریں",
+          btn_clear: "ریکارڈ صاف کریں",
+          res_waiting: "تیار — تفصیلات درج کریں اور چیک بٹن دبائیں۔",
+          iap_head: "صرف پڑھنے کے لیے API پی لوڈ (POST /api/v1/pre-ptw/validate → IAP / e-PTW / SAP)",
+          verdict_pass: "سائٹ ریویو کے لیے تیار — READY FOR SITE REVIEW",
+          verdict_stop: "کام فوراً روکیں — STOP WORK / EVACUATE",
+          verdict_pass_note: "تمام ابتدائی حفاظتی شرائط پوری ہیں۔ عملی معائنے اور سرکاری دستخط کے بعد ہی کام شروع کریں۔",
+          heat_50_title: "ورکر راحت اور وقار پروٹوکول — شدید 50°C+ گرمی",
+          heat_45_title: "ورکر راحت اور پانی پروٹوکول — زیادہ 45°C+ گرمی",
+          heat_50_body: "سائے/ٹھنڈی جگہ میں لازمی آرام (20 منٹ کام / 40 منٹ آرام)، ٹھنڈا نمکول پانی، اور ساتھی کے ساتھ باری باری کام۔",
+          heat_45_body: "سائے میں باقاعدہ آرام (30 منٹ کام / 30 منٹ آرام)، ہر 15–20 منٹ میں 250ml ٹھنڈا پانی اور بڈی روٹیشن۔",
+          heat_dignity_guarantee: "100% کمپنی کے خرچ پر · ورکر پر 0 ریال بوجھ · 0% ٹریکنگ یا سزا — تھکاوٹ پر فوراً آرام کرنے کا مکمل حق۔"
+        },
+        hi: {
+          app_sub: "फ़ील्ड वर्कर का आराम, सुरक्षा और सम्मान · 100% ऑफ़लाइन",
+          btn_sun_on: "50°C धूप मोड",
+          btn_sun_off: "डार्क मोड",
+          back_home: "होम",
+          nav_ad: "अरामको डिजिटल",
+          offline_ready: "बिना इंटरनेट तैयार · Offline-Ready",
+          offline_active: "ऑफ़लाइन मोड सक्रिय · स्थानीय डिवाइस",
+          win_pill: "2/2 जीत: Kanz AI गोल्ड + SAIF 2026 ब्रॉन्ज़",
+          safety_disclaimer: "अनिवार्य सुरक्षा सूचना: यह केवल प्री-परमिट तैयारी सहायता है। यह आधिकारिक WPR/AGT प्रमाणपत्र नहीं देता और कैलिब्रेटेड गैस डिटेक्टर या आधिकारिक साइट परमिट का विकल्प नहीं है। 100% कंपनी द्वारा वित्तपोषित — वर्कर पर 0 खर्च और 0 निगरानी।",
+          demo_title: "90-सेकंड लाइव फ़ील्ड डेमो (IAP Pre-PTW Copilot)",
+          demo_sub: "3 चरण: H2S गैस खतरा + 50°C गर्मी बचाव -> अरबी अंक व समाप्त प्रमाणपत्र -> सुरक्षित पास + IAP JSON",
+          btn_demo_hazard: "1. H2S 15ppm + 50°C गर्मी (काम रोकें)",
+          btn_demo_cert: "2. अरबी अंक + समाप्त प्रमाणपत्र",
+          btn_demo_safe: "3. सुरक्षित पास + IAP JSON",
+          tab_wizard: "1. परमिट जाँच",
+          tab_gas: "2. गैस जाँच",
+          tab_heat: "3. गर्मी से राहत",
+          tab_summary: "4. शिफ्ट लॉग",
+          wiz_title: "प्री-परमिट सुरक्षा तैयारी जाँच (Fail-Closed)",
+          gas_title: "गैस सीमा जाँचकर्ता (O2 / LEL / H2S / CO)",
+          heat_title: "गर्मी का तनाव और वर्कर राहत (100% कंपनी द्वारा)",
+          sum_title: "स्थानीय शिफ्ट लॉग (केवल आपके डिवाइस पर)",
+          sum_privacy: "कोई डेटा बाहर नहीं जाता। वर्कर की कोई ट्रैकिंग या निगरानी नहीं।",
+          lbl_pid: "परमिट आईडी / Permit ID",
+          lbl_ptype: "परमिट प्रकार / Permit Type",
+          lbl_issue: "जारी करने का समय",
+          lbl_expiry: "समाप्ति समय (अधिकतम 12 घंटे)",
+          lbl_wpr_cert: "WPR प्रमाणपत्र समाप्ति तिथि",
+          lbl_agt_cert: "AGT गैस टेस्टर प्रमाणपत्र तिथि",
+          lbl_ambient: "साइट का तापमान (°C — वैकल्पिक)",
+          hint_ambient: "45°C+ पर तुरंत छाया विश्राम और ठंडे पानी का प्रोटोकॉल दिखेगा (कोई ट्रैकिंग नहीं)",
+          lbl_o2: "ऑक्सीजन O2 (%) [19.5 – 23.5]",
+          lbl_lel: "ज्वलनशील गैस LEL (%)",
+          lbl_h2s: "जहरीली गैस H2S (ppm) [< 10]",
+          lbl_co: "कार्बन मोनोऑक्साइड CO (ppm) [< 25]",
+          lbl_cal: "गैस डिटेक्टर कैलिब्रेशन तिथि",
+          lbl_temp: "तापमान (°C)",
+          lbl_rh: "नमी (%)",
+          chk_issuer: "परमिट जारीकर्ता (Issuer) के हस्ताक्षर",
+          chk_wpr: "वर्क परमिट रिसीवर (WPR) के हस्ताक्षर",
+          chk_agt: "अधिकृत गैस टेस्टर (AGT) के हस्ताक्षर",
+          chk_fw: "फायर वॉच तैनात है (Hot Work)",
+          chk_isoreq: "एनर्जी आइसोलेशन / LOTO आवश्यक",
+          chk_lotover: "LOTO ज़ीरो-एनर्जी सत्यापन पूर्ण",
+          chk_simops: "पास के काम का टकराव (SIMOPS) मौजूद",
+          chk_simops_app: "अनुमोदित SIMOPS योजना उपलब्ध",
+          chk_rescue: "रेस्क्यू टीम और होल वॉच तैयार (Confined Space)",
+          chk_bump: "दैनिक गैस डिटेक्टर बंप टेस्ट पास",
+          btn_run_wiz: "तैयारी की जाँच करें",
+          btn_run_gas: "गैस सीमा जाँचें",
+          btn_run_heat: "गर्मी और आराम चक्र निकालें",
+          btn_save_local: "स्थानीय शिफ्ट लॉग में सहेजें",
+          btn_cards: "वर्कर राहत कार्ड (5 भाषाएँ)",
+          btn_export: "शिफ्ट सारांश निर्यात करें (.txt)",
+          btn_print: "प्रिंट / PDF सहेजें",
+          btn_clear: "स्थानीय लॉग साफ़ करें",
+          res_waiting: "तैयार — मान दर्ज करें और जाँच बटन दबाएँ।",
+          iap_head: "रीड-ओनली API पेलोड (POST /api/v1/pre-ptw/validate → IAP / e-PTW / SAP)",
+          verdict_pass: "साइट समीक्षा के लिए तैयार — READY FOR SITE REVIEW",
+          verdict_stop: "काम तुरंत रोकें — STOP WORK / EVACUATE",
+          verdict_pass_note: "सभी प्रारंभिक सुरक्षा नियम पूरे हैं। भौतिक निरीक्षण और आधिकारिक परमिट हस्ताक्षर के बाद ही काम शुरू करें।",
+          heat_50_title: "वर्कर राहत एवं सम्मान प्रोटोकॉल — अत्यधिक 50°C+ गर्मी",
+          heat_45_title: "वर्कर राहत एवं हाइड्रेशन प्रोटोकॉल — उच्च 45°C+ गर्मी",
+          heat_50_body: "छाया/ठंडे स्थान में अनिवार्य विश्राम (20 मिनट काम / 40 मिनट आराम), ठंडा इलेक्ट्रोलाइट पानी, और साथी रोटेशन (Buddy Rotation)।",
+          heat_45_body: "छाया में नियमित विश्राम (30 मिनट काम / 30 मिनट आराम), हर 15–20 मिनट में 250ml ठंडा पानी और बडी रोटेशन।",
+          heat_dignity_guarantee: "100% कंपनी द्वारा वित्तपोषित · वर्कर पर 0 खर्च · 0% ट्रैकिंग या दंड — थकान पर बिना किसी डर के तुरंत आराम का पूरा अधिकार।"
+        },
+        tl: {
+          app_sub: "Ginhawa, Kaligtasan at Dignidad ng Manggagawa · 100% Offline",
+          btn_sun_on: "50°C Sunlight Mode",
+          btn_sun_off: "Dark Mode",
+          back_home: "Home",
+          nav_ad: "Aramco Digital",
+          offline_ready: "Handa Kahit Walang Internet · Offline-Ready",
+          offline_active: "Offline Mode Aktibo · Sa Device Lang",
+          win_pill: "2/2 Panalo: Kanz AI Gold + SAIF 2026 Bronze",
+          safety_disclaimer: "Mahalagang Paalala sa Kaligtasan: Pantulong lamang bago ang permit. HINDI nagbibigay ng opisyal na WPR/AGT certificate at HINDI pumapalit sa calibrated gas detector o opisyal na site PTW. 100% sagot ng kumpanya — 0 gastos sa manggagawa at 0 pagsubaybay.",
+          demo_title: "90-Segundong Live Field Demo (IAP Pre-PTW Copilot)",
+          demo_sub: "3 hakbang: H2S 15ppm + 50°C Heat Relief -> Arabic-Indic & Expired Cert -> Compliant PASS + Read-Only IAP JSON",
+          btn_demo_hazard: "1. H2S 15ppm + 50°C Init (STOP WORK)",
+          btn_demo_cert: "2. Arabic-Indic + Expired na Cert",
+          btn_demo_safe: "3. Ligtas na PASS + IAP JSON",
+          tab_wizard: "1. Permit Check",
+          tab_gas: "2. Gas Check",
+          tab_heat: "3. Init & Pahinga",
+          tab_summary: "4. Shift Log",
+          wiz_title: "Pre-Permit Safety Readiness Check (Fail-Closed)",
+          gas_title: "Gas-Test Threshold Checker (O2 / LEL / H2S / CO)",
+          heat_title: "Heat-Stress & Pahinga ng Manggagawa (100% Sagot ng Kumpanya)",
+          sum_title: "Lokal na Shift Log (Sa Device Lamang — Walang Server)",
+          sum_privacy: "Walang data na lumalabas sa device. Walang tracking o parusa sa manggagawa.",
+          lbl_pid: "Permit ID",
+          lbl_ptype: "Uri ng Permit / Permit Type",
+          lbl_issue: "Oras ng Simula",
+          lbl_expiry: "Oras ng Tapos (Max 12 Oras)",
+          lbl_wpr_cert: "Petsa ng WPR Certificate Expiry",
+          lbl_agt_cert: "Petsa ng AGT Certificate Expiry",
+          lbl_ambient: "Temperatura sa Site (Opsyonal °C)",
+          hint_ambient: "Sa 45°C+ lalabas agad ang Worker Relief & Hydration Protocol (walang tracking)",
+          lbl_o2: "Oxygen O2 (%) [19.5 – 23.5]",
+          lbl_lel: "Flammable Gas LEL (%)",
+          lbl_h2s: "Hydrogen Sulfide H2S (ppm) [< 10]",
+          lbl_co: "Carbon Monoxide CO (ppm) [< 25]",
+          lbl_cal: "Petsa ng Gas Detector Calibration",
+          lbl_temp: "Temperatura (°C)",
+          lbl_rh: "Humidity (%)",
+          chk_issuer: "Pirma ng Permit Issuer (Area Authority)",
+          chk_wpr: "Pirma ng Work Permit Receiver (WPR)",
+          chk_agt: "Pirma ng Authorized Gas Tester (AGT)",
+          chk_fw: "May Nakatalagang Fire Watch (Hot Work)",
+          chk_isoreq: "Kailangan ng Energy Isolation / LOTO",
+          chk_lotover: "Nakumpirma ang LOTO Zero-Energy",
+          chk_simops: "May Katabing Trabaho (SIMOPS Conflict)",
+          chk_simops_app: "May Aprubadong SIMOPS Plan",
+          chk_rescue: "Handa ang Rescue Team at Hole Watch (Confined Space)",
+          chk_bump: "Pasado ang Daily Gas Detector Bump Test",
+          btn_run_wiz: "Suriin ang Kahandaan",
+          btn_run_gas: "Suriin ang Gas Thresholds",
+          btn_run_heat: "Kuwentahin ang Init at Pahinga",
+          btn_save_local: "I-save sa Lokal na Shift Log",
+          btn_cards: "Worker Relief Cards (5 Wika)",
+          btn_export: "I-export ang Shift Summary (.txt)",
+          btn_print: "I-print / I-save bilang PDF",
+          btn_clear: "Burahin ang Lokal na Log",
+          res_waiting: "Handa — ilagay ang datos at pindutin ang check button.",
+          iap_head: "Read-Only API Contract Preview (POST /api/v1/pre-ptw/validate → IAP / e-PTW / SAP)",
+          verdict_pass: "HANDA PARA SA SITE REVIEW — READY FOR SITE REVIEW",
+          verdict_stop: "ITIGIL ANG TRABAHO — STOP WORK / EVACUATE",
+          verdict_pass_note: "Pasado ang lahat ng pre-check rules. Magpatuloy LAMANG matapos ang aktwal na inspeksyon at opisyal na pirma ng site PTW.",
+          heat_50_title: "Worker Relief & Hydration Dignity Protocol — Matinding 50°C+ Init",
+          heat_45_title: "Worker Relief & Hydration Protocol — Mataas na 45°C+ Init",
+          heat_50_body: "Sapilitang pahinga sa lilim/malamig na lugar (20 min trabaho / 40 min pahinga), malamig na electrolyte water, at buddy rotation.",
+          heat_45_body: "Nakatakdang pahinga sa lilim (30 min trabaho / 30 min pahinga), 250 ml malamig na tubig kada 15–20 min, at buddy rotation.",
+          heat_dignity_guarantee: "100% Sagot ng Kumpanya · 0 Gastos sa Manggagawa · 0% Tracking o Parusa — Ganap na karapatang huminto at magpahinga kapag nahihilo o pagod."
         }
       };
 
       function clearChildren(node) {
         while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function updateOfflinePill() {
+        const pillText = document.getElementById("offlinePillText");
+        if (!pillText) return;
+        pillText.textContent = navigator.onLine ? I18N[lang].offline_ready : I18N[lang].offline_active;
+      }
+
+      function updateSunButtonLabel() {
+        const sunBtn = document.getElementById("sunModeToggle");
+        if (!sunBtn) return;
+        const isSun = document.documentElement.classList.contains("sunlight-mode");
+        sunBtn.setAttribute("aria-pressed", String(isSun));
+        sunBtn.textContent = isSun ? I18N[lang].btn_sun_off : I18N[lang].btn_sun_on;
+      }
+
+      function updateAmbientHeatBanner() {
+        const banner = document.getElementById("heatDignityBanner");
+        const titleEl = document.getElementById("heatDignityTitle");
+        const bodyEl = document.getElementById("heatDignityBody");
+        const guarEl = document.getElementById("heatDignityGuarantee");
+        const raw = document.getElementById("wizAmbientTemp")?.value || "";
+        const info = window.WPRNexoraValidator.evaluateAmbientHeatBanner(raw);
+        if (!info.active) {
+          banner.hidden = true;
+          banner.classList.remove("extreme");
+          return info;
+        }
+        const dict = I18N[lang];
+        const isExtreme = info.level === "EXTREME_50C";
+        banner.classList.toggle("extreme", isExtreme);
+        titleEl.textContent = (isExtreme ? dict.heat_50_title : dict.heat_45_title) + " (" + info.tempC + "°C)";
+        bodyEl.textContent = isExtreme ? dict.heat_50_body : dict.heat_45_body;
+        guarEl.textContent = dict.heat_dignity_guarantee;
+        banner.hidden = false;
+        return info;
       }
 
       function setDefaultTimes() {
@@ -735,39 +1138,10 @@
         document.getElementById("wizIssue").value = toLocal(start);
         document.getElementById("wizExpiry").value = toLocal(end);
         const certFuture = new Date(now.getTime() + 180 * 86400000).toISOString().slice(0, 10);
-        const wprEl = document.getElementById("wizWprCert");
-        const agtEl = document.getElementById("wizAgtCert");
-        if (wprEl) wprEl.value = certFuture;
-        if (agtEl) agtEl.value = certFuture;
-        const futureCal = new Date(now.getTime() + 180 * 86400000);
-        document.getElementById("gasCalDue").value = futureCal.toISOString().slice(0, 10);
+        document.getElementById("wizWprCert").value = certFuture;
+        document.getElementById("wizAgtCert").value = certFuture;
+        document.getElementById("gasCalDue").value = certFuture;
       }
-
-      function applyLang(next) {
-        lang = next;
-        document.documentElement.lang = lang;
-        document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-        document.getElementById("langToggle").textContent = lang === "ar" ? "English" : "العربية";
-        document.querySelectorAll("[data-i18n]").forEach((el) => {
-          const k = el.getAttribute("data-i18n");
-          if (I18N[lang][k]) el.textContent = I18N[lang][k];
-        });
-      }
-
-      document.getElementById("langToggle").addEventListener("click", () => {
-        applyLang(lang === "ar" ? "en" : "ar");
-      });
-
-      document.querySelectorAll(".tab-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const target = btn.getAttribute("data-tab");
-          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
-          btn.classList.add("active");
-          document.querySelectorAll(".panel").forEach((p) => { p.hidden = true; });
-          document.getElementById("panel-" + target).hidden = false;
-          if (target === "summary") renderSummary();
-        });
-      });
 
       function renderResult(boxId, res) {
         const box = document.getElementById(boxId);
@@ -776,9 +1150,7 @@
 
         const title = document.createElement("p");
         title.className = "result-title";
-        title.textContent = res.passed
-          ? "READY FOR SITE REVIEW — جاهز للمراجعة الميدانية (PRE-CHECK PASS)"
-          : "STOP WORK - EVACUATE / HOLD — إيقاف فوري للعمل";
+        title.textContent = res.passed ? I18N[lang].verdict_pass : I18N[lang].verdict_stop;
         box.appendChild(title);
 
         if (res.violations.length > 0) {
@@ -795,21 +1167,51 @@
           box.appendChild(ul);
         } else {
           const okP = document.createElement("p");
-          okP.textContent = "All deterministic pre-check rules satisfied. Proceed ONLY after physical field inspection and official site PTW sign-off.";
+          okP.textContent = I18N[lang].verdict_pass_note;
           box.appendChild(okP);
         }
       }
 
-      function renderWaiting(boxId) {
-        const box = document.getElementById(boxId);
-        box.className = "result-box";
-        clearChildren(box);
-        const p = document.createElement("p");
-        p.className = "result-title";
-        p.setAttribute("data-i18n", "res_waiting");
-        p.textContent = I18N[lang].res_waiting;
-        box.appendChild(p);
+      function applyLang(next) {
+        if (!I18N[next]) return;
+        lang = next;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = RTL_LANGS.has(lang) ? "rtl" : "ltr";
+        document.querySelectorAll(".lang-btn").forEach((b) => {
+          b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === lang));
+        });
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.getAttribute("data-i18n");
+          if (I18N[lang][k]) el.textContent = I18N[lang][k];
+        });
+        updateSunButtonLabel();
+        updateOfflinePill();
+        updateAmbientHeatBanner();
+        if (lastWizResult) renderResult("wizResult", lastWizResult);
+        if (lastGasResult) renderResult("gasResult", lastGasResult);
       }
+
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.addEventListener("click", () => applyLang(btn.getAttribute("data-lang")));
+      });
+
+      document.getElementById("sunModeToggle").addEventListener("click", () => {
+        document.documentElement.classList.toggle("sunlight-mode");
+        updateSunButtonLabel();
+      });
+
+      document.getElementById("wizAmbientTemp").addEventListener("input", updateAmbientHeatBanner);
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-tab");
+          document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          document.querySelectorAll(".panel").forEach((p) => { p.hidden = true; });
+          document.getElementById("panel-" + target).hidden = false;
+          if (target === "summary") renderSummary();
+        });
+      });
 
       function collectGasPayload() {
         return {
@@ -827,6 +1229,7 @@
         const pType = document.getElementById("wizPermitType").value;
         const issueVal = document.getElementById("wizIssue").value;
         const expiryVal = document.getElementById("wizExpiry").value;
+        const heatInfo = updateAmbientHeatBanner();
         const permit = {
           permit_id: document.getElementById("wizPermitId").value,
           permit_type: pType,
@@ -848,7 +1251,9 @@
           gas_test: collectGasPayload()
         };
         const res = window.WPRNexoraValidator.validatePermit(permit, new Date());
+        lastWizResult = res;
         renderResult("wizResult", res);
+
         const iapBox = document.getElementById("iapPayloadBox");
         const iapPre = document.getElementById("iapPayloadPre");
         if (iapBox && iapPre) {
@@ -860,7 +1265,18 @@
             decision: res.violations.length === 0 ? "READY_FOR_ISSUER_REVIEW" : res.status,
             human_in_the_loop_required: true,
             autonomous_eptw_write: false,
-            sovereignty_posture: { pdpl_in_kingdom: true, foreign_llm_egress: false, worker_pii_collected: false },
+            sovereignty_posture: {
+              pdpl_in_kingdom: true,
+              foreign_llm_egress: false,
+              worker_pii_collected: false,
+              punitive_worker_tracking: false
+            },
+            field_heat_relief: {
+              ambient_temp_c: heatInfo.tempC,
+              relief_banner_active: heatInfo.active,
+              level: heatInfo.level,
+              employer_funded_care: true
+            },
             permit_summary: {
               permit_id: permit.permit_id,
               permit_type: permit.permit_type,
@@ -886,6 +1302,7 @@
         const pType = document.getElementById("gasPermitType").value;
         const gas = collectGasPayload();
         const res = window.WPRNexoraValidator.validateGasReading(gas, pType, new Date());
+        lastGasResult = res;
         renderResult("gasResult", res);
         return { pType, gas, res };
       }
@@ -907,7 +1324,7 @@
         const rows = [
           ["Work / Rest Cycle: ", h.workRest],
           ["Employer-Funded Relief: ", h.hydration],
-          ["Stop-Work Authority: ", "Any worker experiencing dizziness, cramps, or fatigue has unconditional right to stop and rest in shade without penalty."]
+          ["Worker Dignity Guarantee: ", "100% employer-funded care, 0 SAR worker burden, 0% worker tracking — unconditional right to stop and rest in shade without penalty."]
         ];
         for (const [lbl, val] of rows) {
           const p = document.createElement("p");
@@ -954,12 +1371,13 @@
         }
       }
 
-      // 60-Second Executive Live Demo Presets
+      // 90-Second Executive & Field Live Demo Presets
       document.getElementById("demoHazardBtn").addEventListener("click", () => {
         setDefaultTimes();
         document.getElementById("wizPermitId").value = "PTW-CSE-DEMO-H2S-TK104";
         document.getElementById("wizPermitType").value = "confined_space";
         document.getElementById("gasPermitType").value = "confined_space";
+        document.getElementById("wizAmbientTemp").value = "50";
         document.getElementById("wizSigIssuer").checked = true;
         document.getElementById("wizSigWpr").checked = true;
         document.getElementById("wizSigAgt").checked = true;
@@ -979,12 +1397,12 @@
         document.getElementById("wizResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
 
-      
       document.getElementById("demoCertBtn").addEventListener("click", () => {
         setDefaultTimes();
         document.getElementById("wizPermitId").value = "PTW-HW-DEMO-AR-CERT-002";
         document.getElementById("wizPermitType").value = "hot_work";
         document.getElementById("gasPermitType").value = "hot_work";
+        document.getElementById("wizAmbientTemp").value = "٤٦٫٥";
         document.getElementById("wizWprCert").value = "2024-06-30";
         document.getElementById("wizAgtCert").value = "2024-08-15";
         document.getElementById("wizSigIssuer").checked = true;
@@ -1011,6 +1429,7 @@
         document.getElementById("wizPermitId").value = "PTW-HW-DEMO-SAFE-001";
         document.getElementById("wizPermitType").value = "hot_work";
         document.getElementById("gasPermitType").value = "hot_work";
+        document.getElementById("wizAmbientTemp").value = "36";
         document.getElementById("wizSigIssuer").checked = true;
         document.getElementById("wizSigWpr").checked = true;
         document.getElementById("wizSigAgt").checked = true;
@@ -1019,7 +1438,7 @@
         document.getElementById("wizLotoVer").checked = true;
         document.getElementById("wizSimops").checked = false;
         document.getElementById("wizSimopsApp").checked = false;
-        document.getElementById("wizRescue").checked = true;
+        document.getElementById("wizRescue").checked = false;
         document.getElementById("gasBump").checked = true;
         document.getElementById("gasO2").value = "20.9";
         document.getElementById("gasLel").value = "0.0";
@@ -1027,32 +1446,7 @@
         document.getElementById("gasCo").value = "0.0";
         runWizard();
         runGas();
-        document.getElementById("wizResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
-      });
-
-      document.getElementById("demoResetBtn").addEventListener("click", () => {
-        setDefaultTimes();
-        document.getElementById("wizPermitId").value = "PTW-HW-2026-0001";
-        document.getElementById("wizPermitType").value = "hot_work";
-        document.getElementById("gasPermitType").value = "hot_work";
-        document.getElementById("wizSigIssuer").checked = true;
-        document.getElementById("wizSigWpr").checked = true;
-        document.getElementById("wizSigAgt").checked = true;
-        document.getElementById("wizFireWatch").checked = true;
-        document.getElementById("wizIsoReq").checked = false;
-        document.getElementById("wizLotoVer").checked = false;
-        document.getElementById("wizSimops").checked = false;
-        document.getElementById("wizSimopsApp").checked = false;
-        document.getElementById("wizRescue").checked = false;
-        document.getElementById("gasBump").checked = true;
-        document.getElementById("gasO2").value = "20.9";
-        document.getElementById("gasLel").value = "0.0";
-        document.getElementById("gasH2s").value = "0.0";
-        document.getElementById("gasCo").value = "0.0";
-        renderWaiting("wizResult");
-        renderWaiting("gasResult");
-        const iapBox = document.getElementById("iapPayloadBox");
-        if (iapBox) iapBox.hidden = true;
+        document.getElementById("iapPayloadBox").scrollIntoView({ behavior: "smooth", block: "nearest" });
       });
 
       document.getElementById("runWizardBtn").addEventListener("click", runWizard);
@@ -1062,7 +1456,7 @@
           type: "PTW-" + permit.permit_type.toUpperCase(),
           status: res.status,
           timestamp: new Date().toISOString(),
-          summary: "ID: " + permit.permit_id + " | Violations: " + (res.violations.map((v) => v.code).join(", ") || "None")
+          summary: permit.permit_id + " | Violations: " + (res.violations.map((v) => v.code).join(", ") || "None")
         });
       });
 
@@ -1082,7 +1476,7 @@
       document.getElementById("exportSummaryBtn").addEventListener("click", () => {
         const list = loadLog();
         const lines = [
-          "WPR NEXORA — Local Shift Readiness Summary (v1.1)",
+          "WPR NEXORA — Local Shift Readiness Summary (v1.2)",
           "Generated: " + new Date().toISOString(),
           "Notice: Pre-permit readiness aid only. Does not replace official site PTW authorization.",
           "------------------------------------------------------------"
@@ -1105,7 +1499,17 @@
         renderSummary();
       });
 
+      window.addEventListener("online", updateOfflinePill);
+      window.addEventListener("offline", updateOfflinePill);
+
+      if ("serviceWorker" in navigator) {
+        window.addEventListener("load", () => {
+          navigator.serviceWorker.register("./sw.js").catch(() => {});
+        });
+      }
+
       setDefaultTimes();
+      applyLang("ar");
       renderSummary();
     })();
   </script>

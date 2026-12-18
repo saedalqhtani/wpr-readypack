@@ -1,0 +1,21 @@
+{
+  "name": "WPR NEXORA — 50°C Offline Field Readiness App",
+  "short_name": "WPR NEXORA",
+  "description": "Offline-first 50°C industrial safety & fail-closed Permit-to-Work (PTW) pre-check app built for worker comfort, safety, and dignity in 5 languages.",
+  "start_url": "./field-app.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#070b12",
+  "theme_color": "#070b12",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%23070B12'/%3E%3Cpath d='M96 20L164 46V98C164 138 134 168 96 178C58 168 28 138 28 98V46L96 20Z' fill='%230D1524' stroke='%23C6A15B' stroke-width='8'/%3E%3Cpath d='M96 68L122 94L96 120L70 94Z' fill='%23C6A15B'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

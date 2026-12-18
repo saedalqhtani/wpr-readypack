@@ -3,9 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WPR NEXORA — Industrial Safety &amp; PTW Showcase (Aramco Digital)</title>
+  <meta name="theme-color" content="#070b12">
+  <title>WPR NEXORA — Sovereign 50°C Industrial Safety &amp; Pre-PTW AI Copilot</title>
+  <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M19 3L33 8.5V19.2C33 27.1 26.9 33.1 19 35.5C11.1 33.1 5 27.1 5 19.2V8.5L19 3Z' fill='%23070B12' stroke='%23C6A15B' stroke-width='2'/%3E%3Cpath d='M19 13L24 18L19 23L14 18Z' fill='%23C6A15B'/%3E%3C/svg%3E">
-  <meta name="description" content="WPR NEXORA — Sovereign Saudi fail-closed Permit-to-Work (PTW) readiness &amp; industrial safety showcase engineered exclusively for Aramco Digital strategic partnership, 90-day pilot, incubation, co-development, and seed funding.">
+  <meta name="description" content="WPR NEXORA — Built for worker comfort, safety, and dignity in 50°C industrial fields. 2/2 competition winner (Kanz AI Gold + SAIF 2026 Bronze), offline-first 5-language fail-closed Pre-PTW AI Safety Copilot ready for Aramco Digital (IAP), NextEra, and major Saudi industrial enterprises.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -13,8 +15,8 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WPR NEXORA">
   <meta property="og:url" content="https://saedalqhtani.github.io/wpr-readypack/">
-  <meta property="og:title" content="WPR NEXORA — Sovereign Saudi Industrial Safety &amp; Fail-Closed PTW Showcase for Aramco Digital">
-  <meta property="og:description" content="Offline-first fail-closed O2/LEL/H2S/CO pre-permit readiness engine, 60-second live H2S demo, GCC readiness forms, and 5-language worker relief cards — dedicated to Aramco Digital adoption, co-development &amp; funding.">
+  <meta property="og:title" content="WPR NEXORA — Sovereign 50°C Industrial Safety &amp; Pre-PTW AI Copilot">
+  <meta property="og:description" content="Worker comfort, safety &amp; dignity first (0 SAR worker burden, 0 punitive tracking). 2/2 win record (Kanz AI Gold + SAIF 2026 Bronze). Ready for Aramco Digital (IAP), NextEra, SABIC, Saudi Energy &amp; Ma'aden.">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="tracks.css">
 </head>
@@ -31,16 +33,16 @@
         </span>
         <span>
           <span class="brand-title">WPR NEXORA</span>
-          <span class="brand-sub" data-i18n="brand_sub">تقنية سلامة صناعية سعودية — مخصّصة لأرامكو ديجتال</span>
+          <span class="brand-sub" data-i18n="brand_sub">راحة وأمان وكرامة العامل الميداني · سلامة صناعية سعودية سيادية</span>
         </span>
       </a>
       <nav class="nav-actions" aria-label="Main Navigation">
+        <a href="field-app.html" data-i18n="nav_demo">تطبيق الميدان 50°C</a>
         <a href="aramco-digital.html" data-i18n="nav_ad">بوابة أرامكو ديجتال</a>
-        <a href="field-app.html" data-i18n="nav_demo">العرض التنفيذي (90 ثانية)</a>
         <a href="gcc-forms.html" data-i18n="nav_forms">النماذج الخليجية</a>
         <a href="worker-relief-cards.html" data-i18n="nav_cards">بطاقات راحة العمال</a>
         <button class="btn-ghost" id="langToggle" type="button">English</button>
-        <a class="btn-primary" href="aramco-digital.html" data-i18n="nav_cta">ملف الشراكة والتمويل</a>
+        <a class="btn-primary" href="field-app.html" data-i18n="nav_cta">جرّب التطبيق الميداني</a>
       </nav>
     </div>
   </header>
@@ -49,37 +51,39 @@
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <span class="track-chip" data-i18n="chip">تركيز حصري 100% · أرامكو ديجتال (Aramco Digital) · رؤية السعودية 2030</span>
-          <h1 data-i18n="hero_h1">WPR NEXORA — تطبيق ميداني سيادي للتحقق الاستباقي قبل تصاريح العمل (Pre-PTW AI Safety Copilot) مبني فوق منصة IAP</h1>
-          <p class="hero-lead" data-i18n="hero_lead">منتج تقني سعودي سيادي بُني من واقع 6+ سنوات عمليات ميدانية في المنطقة الشرقية لحل أخطر فجوة قبل أنظمة التصاريح المركزية: فحص الغازات المغلق للأمان (O2 / LEL / H2S / CO) دون اتصال بالإنترنت، نماذج الجاهزية الخليجية، وحماية العمال بـ 5 لغات — مهيّأ بالكامل لشراكة تطوير مشترك وتجربة ميدانية محكومة لـ 90 يوماً (Controlled Pilot) مع احتضان وتمويل تأسيسي داخل منظومة منصة الذكاء الاصطناعي الصناعي (IAP) في أرامكو ديجتال.</p>
+          <span class="track-chip" data-i18n="chip">رسالة إنسانية ميدانية · فوز 2/2 (ذهبية Kanz AI + برونزية SAIF 2026) · رؤية السعودية 2030</span>
+          <h1 data-i18n="hero_h1">WPR NEXORA — راحة وأمان وكرامة العامل الميداني قبل كل تصريح عمل</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            بُنيت WPR NEXORA من قلب الميدان لهدف واحد سامٍ: حماية الإنسان وتخفيف ضغط الورق واللغة وحرارة 50°C ومخاطر الغاز الصامتة — بـ 0 ريال عبء على العامل و0 مراقبة عقابية. جاهزة للتكامل السيادي كـ Pre-PTW AI Safety Copilot فوق منصة أرامكو ديجتال (IAP) وللمؤسسات الصناعية الكبرى (أرامكو ديجتال، NextEra، سابك، السعودية للطاقة، معادن).
+          </p>
           <div class="hero-ctas">
-            <a class="btn-primary" href="aramco-digital.html" data-i18n="cta_ad">فتح بوابة الشراكة والتمويل لأرامكو ديجتال</a>
-            <a class="btn-secondary" href="field-app.html" data-i18n="cta_demo">شغّل العرض التنفيذي الموحّد في 90 ثانية</a>
+            <a class="btn-primary" href="field-app.html" data-i18n="cta_demo">افتح تطبيق الميدان 50°C (5 لغات + عرض 90 ثانية)</a>
+            <a class="btn-secondary" href="aramco-digital.html" data-i18n="cta_ad">بوابة أرامكو ديجتال والـ Pilot لـ 90 يوماً</a>
           </div>
-          <p class="hero-note" data-i18n="hero_note">مشروع سعودي مستقل بالكامل — بدون أي بيع تجاري أو روابط دفع · لا يدّعي اعتماداً رسمياً من أرامكو أو أرامكو ديجتال قبل التقييم والاتفاق الرسمي.</p>
+          <p class="hero-note" data-i18n="hero_note">مشروع سعودي وطني مستقل — ممول مؤسسياً بالكامل (0 عبء على العامل، بدون بيع تجاري أو روابط دفع) · لا يدّعي اعتماداً رسمياً من أي جهة قبل التقييم والاتفاق الرسمي.</p>
         </div>
 
-        <aside class="hero-panel" aria-label="Verified Engineering Proof">
+        <aside class="hero-panel" aria-label="Verified Proof and Win Record">
           <div class="panel-header">
             <span class="status-dot"></span>
-            <span data-i18n="panel_title">البرهان الهندسي والميداني الموثّق</span>
+            <span data-i18n="panel_title">البرهان الإنساني والهندسي الموثّق (سجل فوز 2/2)</span>
           </div>
           <ul class="metric-list">
             <li>
-              <strong>52 / 52</strong>
-              <span data-i18n="m1_l">اختباراً أوتوماتيكياً لمحرك الغاز المغلق (pytest) + 11/11 JS و 0 innerHTML</span>
+              <strong>2 / 2 Wins</strong>
+              <span data-i18n="m3_l">ذهبية Kanz AI (المركز #1 في Google) + البرونزية العالمية SAIF 2026 (SAIF140220) + غينيس</span>
             </li>
             <li>
-              <strong>100% Offline</strong>
-              <span data-i18n="m2_l">تشغيل محلي كامل في المواقع النائية بـ 0 تسريب بيانات و 0 مراقبة عقابية</span>
+              <strong>50°C · 5 Langs</strong>
+              <span data-i18n="m4_l">وضع شمس 50°C فائق التباين + 5 لغات فورية (عربي، إنجليزي، أردو، هندي، تاغالوغ) + PWA أوفلاين</span>
             </li>
             <li>
-              <strong>SAIF 2026 · Gold</strong>
-              <span data-i18n="m3_l">ميدالية برونزية SAIF140220 (المركز 995) + تصنيف Kanz AI الذهبي (#1 Google) + غينيس</span>
+              <strong>0 SAR · 0 Track</strong>
+              <span data-i18n="m2_l">0 ريال عبء مالي على العمال · 0 مراقبة عقابية · 0 تسريب بيانات خارجية (توطين PDPL)</span>
             </li>
             <li>
-              <strong>5 Languages</strong>
-              <span data-i18n="m4_l">العربية، الإنجليزية، الأردية، الهندية، والتاغالوغ — 0 ريال عبء مالي على العمال</span>
+              <strong>52/52 · 12/12</strong>
+              <span data-i18n="m1_l">اختبارات حتمية لمحرك الغاز المغلق (pytest + JS parity) + 0 innerHTML + عقد API قرائي لـ IAP</span>
             </li>
           </ul>
         </aside>
@@ -88,37 +92,37 @@
 
     <section class="section" id="showcase">
       <div class="container">
-        <span class="section-kicker" data-i18n="show_kicker">مكونات المنصة الحية الجاهزة للفحص الفوري</span>
-        <h2 data-i18n="show_h2">أربع بوابات تفاعلية حية للجان التقييم التقني والاستثماري في أرامكو ديجتال</h2>
-        <p class="section-lead" data-i18n="show_lead">كل مكون أدناه يعمل مباشرة في المتصفح دون تسجيل أو سيرفر خارجي، ليتيح للجان الهندسة والسلامة والاستثمار التحقق من الصلابة التقنية خلال دقائق.</p>
+        <span class="section-kicker" data-i18n="show_kicker">أربع بوابات حية جاهزة للفحص الميداني والتنفيذي</span>
+        <h2 data-i18n="show_h2">تجربة ميدانية فورية مصممة لكسر المنافسين هندسياً وإنسانياً</h2>
+        <p class="section-lead" data-i18n="show_lead">كل مكون يعمل محلياً في المتصفح بدون سيرفر خارجي أو تسجيل دخول — جاهز للجان أرامكو ديجتال وNextEra وسابك والسعودية للطاقة ومعادن وبرامج الاحتضان والتمويل.</p>
 
         <div class="track-grid-4">
           <article class="card pathway-card featured-path">
             <span class="pathway-letter">1</span>
-            <h3 data-i18n="c1_h">بوابة أرامكو ديجتال للشراكة والتمويل</h3>
-            <p data-i18n="c1_p">المقترح الاستراتيجي الكامل: التوافق مع وحدات أرامكو ديجتال، المعمارية المغلقة، ومسارات التبنّي الثلاثة (تجربة 90 يوماً ← احتضان وتطوير مشترك v2 ← تمويل بذري/شراكة).</p>
-            <a class="btn-primary" href="aramco-digital.html" data-i18n="c1_btn">فتح بوابة أرامكو ديجتال</a>
+            <h3 data-i18n="c2_h">تطبيق الميدان 50°C (5 لغات + عرض 90 ثانية)</h3>
+            <p data-i18n="c2_p">وضع شمس الميدان 50°C، تبديل فوري بين 5 لغات، بروتوكول راحة وترطيب العامل، فحص غازات مغلق (O2/LEL/H2S/CO)، ومعاينة JSON قرائية لمنصة IAP وe-PTW.</p>
+            <a class="btn-primary" href="field-app.html" data-i18n="c2_btn">افتح تطبيق الميدان 50°C</a>
           </article>
 
           <article class="card pathway-card">
             <span class="pathway-letter">2</span>
-            <h3 data-i18n="c2_h">التطبيق الميداني الأوفلاين (عرض 90 ثانية + IAP JSON)</h3>
-            <p data-i18n="c2_p">اختبر محرك الغاز المغلق بضغطة زر: سيناريو خطر H2S يطلق إغلاقاً فورياً (STOP WORK - EVACUATE) مقابل سيناريو آمن، مع دعم الأرقام العربية الهندية (٠-٩).</p>
-            <a class="btn-primary" href="field-app.html" data-i18n="c2_btn">تشغيل العرض الحي الآن</a>
+            <h3 data-i18n="c1_h">بوابة أرامكو ديجتال (IAP) ومؤشرات الـ Pilot لـ 90 يوماً</h3>
+            <p data-i18n="c1_p">معمارية التكامل مع IAP وe-PTW وSAP، الامتثال السيادي (PDPL + CCC/SACS-002)، بطاقة مؤشرات الـ Pilot لـ 90 يوماً، ومسارات التبنّي والاحتضان والتمويل.</p>
+            <a class="btn-secondary" href="aramco-digital.html" data-i18n="c1_btn">فتح بوابة أرامكو ديجتال</a>
           </article>
 
           <article class="card pathway-card">
             <span class="pathway-letter">3</span>
-            <h3 data-i18n="c3_h">5 نماذج جاهزية خليجية ثنائية اللغة</h3>
-            <p data-i18n="c3_p">نماذج مستقلة جاهزة للطباعة والمراجعة الميدانية: العمل البارد، العمل الساخن، الحيز المحصور، العزل LOTO، والحفريات والرفع — بصياغة مستقلة تماماً.</p>
-            <a class="btn-primary" href="gcc-forms.html" data-i18n="c3_btn">استعراض النماذج الخليجية</a>
+            <h3 data-i18n="c3_h">5 نماذج جاهزية خليجية قبل التصريح</h3>
+            <p data-i18n="c3_p">الأعمال الساخنة، الأماكن المغلقة، الأعمال الباردة، الحفر والرفع، وعزل الطاقة (LOTO) — جاهزة للطباعة والعمل الميداني بـ 0 خطأ لغوي.</p>
+            <a class="btn-secondary" href="gcc-forms.html" data-i18n="c3_btn">استعراض النماذج الخمسة</a>
           </article>
 
           <article class="card pathway-card">
             <span class="pathway-letter">4</span>
             <h3 data-i18n="c4_h">بطاقات راحة وكرامة العمال (5 لغات)</h3>
-            <p data-i18n="c4_p">إرشادات ميدانية واضحة لإجهاد الحرارة والغاز والطوارئ بالعربية والإنجليزية والأردية والهندية والتاغالوغ — بتمويل مؤسسي كامل و0 ريال عبء على العامل.</p>
-            <a class="btn-primary" href="worker-relief-cards.html" data-i18n="c4_btn">فتح بطاقات الـ 5 لغات</a>
+            <p data-i18n="c4_p">توجيهات سريعة للوقاية من الإجهاد الحراري والغازات بـ 5 لغات ميدانية — ممولة 100% من المنشأة لحماية صحة العامل وكرامته.</p>
+            <a class="btn-secondary" href="worker-relief-cards.html" data-i18n="c4_btn">فتح بطاقات اللغات الخمس</a>
           </article>
         </div>
       </div>
@@ -126,20 +130,24 @@
 
     <section class="section section-alt" id="founder">
       <div class="container">
-        <span class="section-kicker" data-i18n="fnd_kicker">القيمة الوطنية والمؤسس الميداني</span>
-        <h2 data-i18n="fnd_h2">ابتكار سعودي حقيقي وُلد داخل عمليات النفط والغاز في المنطقة الشرقية</h2>
-        <div class="dossier-callout">
-          <h3 data-i18n="fnd_sub">سعيد بن سعود القحطاني — مؤسس WPR NEXORA</h3>
-          <p data-i18n="fnd_p">خبرة ميدانية تتجاوز 6 سنوات في عمليات المنطقة الشرقية (Halliburton، ناصر الهزاع، Saudi Arabian Kentz) كمستلم تصاريح عمل وفاحص غازات معتمد سابقاً، ودبلوم تقنية تشغيل الرافعات من المعهد التقني السعودي لخدمات البترول بالدمام (SPSP، معدل 4.46/5). حاصل على الميدالية البرونزية في SAIF 2026 (الرقم SAIF140220، المركز 995، معتمد من IFIA)، وتصنيف Kanz AI الذهبي (المرتبة #1 على Google)، ومشاركة موثّقة في غينيس للأرقام القياسية للذكاء الاصطناعي.</p>
-          <div class="track-links">
-            <a class="btn-primary" href="aramco-digital.html#pathways" data-i18n="fnd_btn1">استعراض مسارات التبنّي والتمويل</a>
+        <span class="section-kicker" data-i18n="fnd_kicker">ابتكار وطني وُلد من قلب الميدان في المنطقة الشرقية</span>
+        <h2 data-i18n="fnd_h2">بناء ميداني أصيل يجمع بين كرامة العامل وصلابة الهندسة المؤسسية</h2>
+        <div class="card">
+          <h3 data-i18n="fnd_sub">سعيد بن سعود بن ناصر القحطاني — مؤسس WPR NEXORA</h3>
+          <p data-i18n="fnd_p">خبرة ميدانية فعلية تتجاوز 6 سنوات في عمليات النفط والغاز والمقاولات الصناعية بالمنطقة الشرقية (هاليبرتون، ناصر الهزاع، كنتز العربية السعودية) كمستلم تصاريح عمل معتمد (WPR) وفاحص غازات، وحاصل على دبلوم تقنية تشغيل الرافعات من المعهد التقني السعودي لخدمات البترول (SPSP الدمام) بمعدل 4.46/5. سجل فوز 2/2: ذهبية Kanz AI (المركز الأول في Google) والبرونزية العالمية في SAIF 2026 (SAIF140220، اعتماد IFIA) ومشارك موثّق في رقم غينيس للذكاء الاصطناعي.</p>
+          <div class="hero-ctas">
+            <a class="btn-primary" href="field-app.html" data-i18n="fnd_btn1">جرّب تطبيق الميدان 50°C</a>
             <a class="btn-secondary" href="https://ka.nz/ai/saeedalqahtani" target="_blank" rel="noopener noreferrer" data-i18n="fnd_btn2">ملف Kanz AI الموثّق (#1 Google)</a>
           </div>
         </div>
+      </div>
+    </section>
 
+    <section class="section" id="governance">
+      <div class="container">
         <div class="disclaimer-box">
-          <strong data-i18n="disc_t">إخلاء مسؤولية وحوكمة السلامة:</strong>
-          <span data-i18n="disc_b">WPR NEXORA أداة مساندة مستقلة للجاهزية قبل تقديم التصاريح، لا تحل محل أنظمة التصاريح الرسمية المعتمدة ولا تصدر شهادات WPR أو AGT، ولا تدّعي وجود اعتماد أو شراكة حالية مع أرامكو السعودية أو أرامكو ديجتال قبل التقييم والاتفاق الرسمي.</span>
+          <strong data-i18n="disc_t">إقرار الحوكمة والاستقلالية:</strong>
+          <span data-i18n="disc_b">منصة WPR NEXORA أداة دعم مستقلة للجاهزية قبل تصريح العمل؛ لا تحل محل أنظمة e-PTW الرسمية للمشغّل، ولا تمنح شهادات WPR أو AGT رسمية، ولا تدّعي أي اعتماد أو شراكة قائمة مع أرامكو السعودية أو أرامكو ديجتال أو NextEra أو سابك أو السعودية للطاقة أو معادن قبل الاتفاق الرسمي.</span>
         </div>
       </div>
     </section>
@@ -148,19 +156,18 @@
   <footer class="footer">
     <div class="container footer-inner">
       <div>
-        <strong>WPR NEXORA</strong>
-        <p data-i18n="foot_sub">منصة سلامة صناعية سعودية سيادية — مخصّصة حصرياً للتقديم والشراكة والتمويل مع أرامكو ديجتال (2026).</p>
+        <strong class="brand-title">WPR NEXORA</strong>
+        <p class="footer-sub" data-i18n="foot_sub">منصة سلامة صناعية سعودية سيادية لراحة وأمان وكرامة العامل الميداني — جاهزة للشراكات المؤسسية والتطوير المشترك (2026).</p>
       </div>
       <div class="footer-links">
+        <a href="field-app.html">50°C Field App</a>
         <a href="aramco-digital.html">Aramco Digital Portal</a>
-        <a href="field-app.html">90s Executive Demo</a>
         <a href="gcc-forms.html">GCC Forms</a>
         <a href="worker-relief-cards.html">Worker Relief Cards</a>
-        <a href="https://ka.nz/ai/saeedalqahtani" target="_blank" rel="noopener noreferrer">Kanz AI Portfolio</a>
       </div>
     </div>
   </footer>
 
-  <script src="app.js" defer></script>
+  <script src="app.js"></script>
 </body>
 </html>
