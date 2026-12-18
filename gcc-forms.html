@@ -4,116 +4,154 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WPR NEXORA — GCC Industrial Field Readiness Forms v1.1</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M19 3L33 8.5V19.2C33 27.1 26.9 33.1 19 35.5C11.1 33.1 5 27.1 5 19.2V8.5L19 3Z' fill='%23070B12' stroke='%23C6A15B' stroke-width='2'/%3E%3Cpath d='M19 13L24 18L19 23L14 18Z' fill='%23C6A15B'/%3E%3C/svg%3E">
   <meta name="description" content="5 bilingual AR/EN GCC industrial safety field readiness forms: Confined Space, Hot Work & Fire Watch, Excavation, LOTO Energy Isolation, and SIMOPS Shift Handover.">
   <style>
     :root {
-      --bg: #0b1524;
-      --card: #122138;
+      color-scheme: dark;
+      --bg: #070b12;
+      --bg-elevated: #0d1422;
+      --card: #111928;
       --text: #f8fafc;
       --muted: #cbd5e1;
-      --border: #2c4466;
-      --accent: #38bdf8;
-      --warn-bg: #451a03;
-      --warn: #f59e0b;
+      --soft: #94a3b8;
+      --border: #23324d;
+      --gold: #c6a15b;
+      --gold-bright: #e0c180;
+      --gold-border: rgba(198, 161, 91, 0.35);
+      --warn-bg: #2a1804;
+      --warn: #d97706;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(198, 161, 91, 0.08), transparent 65%);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      line-height: 1.55;
+      font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.65;
       overflow-x: clip;
     }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .wrap {
       width: 100%;
-      max-width: 960px;
+      max-width: 980px;
       margin: 0 auto;
-      padding: 0.9rem 1rem 2.5rem;
+      padding: 1rem clamp(0.95rem, 3vw, 1.5rem) 3rem;
     }
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.75rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border);
+      gap: 0.8rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--gold-border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .brand strong {
+      display: block;
+      font-size: 1rem;
+      color: #ffffff;
+      letter-spacing: 0.02em;
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 44px;
-      padding: 0.55rem 0.95rem;
-      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      background: #172b47;
+      background: #182338;
       color: var(--text);
       text-decoration: none;
-      font-weight: 700;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
     }
+    .btn:hover { border-color: var(--gold); color: var(--gold-bright); }
     .btn-primary {
-      background: var(--accent);
-      color: #082f49;
-      border-color: var(--accent);
+      background: var(--gold);
+      color: #070b12;
+      border-color: var(--gold);
+      font-weight: 700;
     }
+    .btn-primary:hover { background: var(--gold-bright); border-color: var(--gold-bright); color: #070b12; }
     .top-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .gov-banner {
-      margin: 1rem 0;
-      padding: 0.85rem 1rem;
-      border-radius: 10px;
+      margin: 1.15rem 0 1.4rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 6px;
       background: var(--warn-bg);
-      border: 1px solid var(--warn);
-      color: #fef3c7;
+      border: 1px solid rgba(217, 119, 6, 0.5);
+      border-inline-start: 3px solid #f59e0b;
+      color: #fde68a;
       font-size: 0.88rem;
     }
     .form-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.1rem;
-      margin-bottom: 1.25rem;
+      border-top: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 1.3rem 1.25rem;
+      margin-bottom: 1.35rem;
       break-inside: avoid;
     }
     .form-card h2 {
-      margin: 0 0 0.3rem;
-      font-size: 1.15rem;
-      color: var(--accent);
+      margin: 0 0 0.35rem;
+      font-size: 1.14rem;
+      font-weight: 700;
+      color: var(--gold-bright);
     }
     .form-meta {
-      margin: 0 0 0.85rem;
-      font-size: 0.85rem;
-      color: var(--muted);
+      margin: 0 0 0.95rem;
+      font-size: 0.84rem;
+      color: var(--soft);
     }
     .chk-item {
       display: flex;
       align-items: flex-start;
-      gap: 0.7rem;
-      padding: 0.55rem 0.65rem;
-      border-radius: 8px;
-      background: #0e1c30;
+      gap: 0.75rem;
+      padding: 0.65rem 0.8rem;
+      border-radius: 6px;
+      background: var(--bg-elevated);
       border: 1px solid var(--border);
-      margin-bottom: 0.45rem;
+      margin-bottom: 0.5rem;
       cursor: pointer;
     }
+    .chk-item:hover { border-color: var(--gold-border); }
     .chk-item input[type="checkbox"] {
       width: 22px;
       height: 22px;
       margin-top: 2px;
       flex-shrink: 0;
-      accent-color: var(--accent);
+      accent-color: var(--gold);
     }
     .en-sub {
       display: block;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
     }
     @media print {
       .top-actions { display: none; }
       body { background: #ffffff; color: #000000; }
+      .topbar { border-bottom-color: #111111; }
+      .brand strong, .form-card h2 { color: #000000; }
       .form-card, .chk-item, .gov-banner { background: #ffffff; color: #000000; border-color: #333333; }
       .en-sub, .form-meta { color: #333333; }
     }
@@ -122,9 +160,18 @@
 <body>
   <div class="wrap">
     <header class="topbar">
-      <div>
-        <strong>WPR NEXORA — GCC Field Readiness Forms v1.1</strong>
+      <div class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M19 3L33 8.5V19.2C33 27.1 26.9 33.1 19 35.5C11.1 33.1 5 27.1 5 19.2V8.5L19 3Z" fill="#0C121E" stroke="#C6A15B" stroke-width="1.6"/>
+            <path d="M19 8L28.5 11.8V19C28.5 24.4 24.3 28.6 19 30.3C13.7 28.6 9.5 24.4 9.5 19V11.8L19 8Z" stroke="#C6A15B" stroke-opacity="0.45" stroke-width="1"/>
+            <path d="M19 13.5L23.5 18L19 22.5L14.5 18L19 13.5Z" fill="#C6A15B"/>
+          </svg>
+        </span>
+        <div>
+          <strong>WPR NEXORA — GCC Field Readiness Forms v1.1</strong>
         <span class="en-sub">5 نماذج جاهزية ميدانية خليجية ثنائية اللغة (عربي / إنجليزي)</span>
+        </div>
       </div>
       <div class="top-actions">
         <button class="btn btn-primary" type="button" id="printFormsBtn">طباعة / Print PDF</button>

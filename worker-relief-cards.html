@@ -4,94 +4,142 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WPR NEXORA — Worker Relief &amp; Toolbox Cards (5 Languages)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M19 3L33 8.5V19.2C33 27.1 26.9 33.1 19 35.5C11.1 33.1 5 27.1 5 19.2V8.5L19 3Z' fill='%23070B12' stroke='%23C6A15B' stroke-width='2'/%3E%3Cpath d='M19 13L24 18L19 23L14 18Z' fill='%23C6A15B'/%3E%3C/svg%3E">
   <meta name="description" content="Employer-funded multilingual Worker Relief, Dignity, Stop-Work Authority, and 3-Minute Toolbox Talks cards in Arabic, English, Urdu, Hindi, and Tagalog.">
   <style>
     :root {
-      --bg: #0b1524;
-      --card: #122138;
+      color-scheme: dark;
+      --bg: #070b12;
+      --bg-elevated: #0d1422;
+      --card: #111928;
       --text: #f8fafc;
       --muted: #cbd5e1;
-      --border: #2c4466;
-      --accent: #38bdf8;
-      --green: #16a34a;
-      --green-bg: #052e16;
+      --soft: #94a3b8;
+      --border: #23324d;
+      --gold: #c6a15b;
+      --gold-bright: #e0c180;
+      --gold-border: rgba(198, 161, 91, 0.35);
+      --emerald: #10b981;
+      --emerald-bg: #05261a;
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background-color: var(--bg);
+      background-image: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(198, 161, 91, 0.08), transparent 65%);
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      line-height: 1.55;
+      font-family: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.65;
       overflow-x: clip;
     }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
     .wrap {
       width: 100%;
-      max-width: 980px;
+      max-width: 1020px;
       margin: 0 auto;
-      padding: 0.9rem 1rem 2.5rem;
+      padding: 1rem clamp(0.95rem, 3vw, 1.5rem) 3rem;
     }
     .topbar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 0.6rem;
-      padding-bottom: 0.85rem;
-      border-bottom: 1px solid var(--border);
+      gap: 0.75rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--gold-border);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      min-width: 0;
+    }
+    .brand-emblem {
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+    }
+    .brand strong {
+      display: block;
+      font-size: 1rem;
+      color: #ffffff;
+      letter-spacing: 0.02em;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.8rem;
+      color: var(--gold-bright);
     }
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       min-height: 44px;
-      padding: 0.55rem 0.9rem;
-      border-radius: 8px;
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
       border: 1px solid var(--border);
-      background: #172b47;
+      background: #182338;
       color: var(--text);
       text-decoration: none;
-      font-weight: 700;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.88rem;
       cursor: pointer;
     }
-    .btn-primary { background: var(--accent); color: #082f49; border-color: var(--accent); }
+    .btn:hover { border-color: var(--gold); color: var(--gold-bright); }
+    .btn-primary {
+      background: var(--gold);
+      color: #070b12;
+      border-color: var(--gold);
+      font-weight: 700;
+    }
+    .btn-primary:hover { background: var(--gold-bright); border-color: var(--gold-bright); color: #070b12; }
     .top-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
     .dignity-bar {
-      margin: 1rem 0;
-      padding: 0.85rem 1rem;
-      border-radius: 10px;
-      background: var(--green-bg);
-      border: 1px solid var(--green);
-      color: #dcfce7;
+      direction: ltr;
+      text-align: center;
+      margin: 1.15rem 0;
+      padding: 0.9rem 1.1rem;
+      border-radius: 6px;
+      background: var(--emerald-bg);
+      border: 1px solid rgba(16, 185, 129, 0.5);
+      border-inline-start: 3px solid var(--emerald);
+      color: #d1fae5;
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.89rem;
     }
     .lang-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 0.5rem;
-      margin: 1rem 0;
+      margin: 1.15rem 0 1.35rem;
     }
     .lang-btn {
       min-height: 46px;
-      padding: 0.55rem 0.9rem;
-      border-radius: 9px;
-      border: 2px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
       background: var(--card);
-      color: var(--text);
-      font-weight: 700;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
       cursor: pointer;
     }
+    .lang-btn:hover { border-color: var(--gold-border); color: #ffffff; }
     .lang-btn.active {
-      background: #0284c7;
-      border-color: var(--accent);
-      color: #ffffff;
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #070b12;
+      font-weight: 700;
     }
     .deck {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 1rem;
+      gap: 1.15rem;
     }
     @media (min-width: 720px) {
       .deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -99,43 +147,63 @@
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.05rem;
+      border-top: 2px solid var(--gold);
+      border-radius: 10px;
+      padding: 1.25rem;
       break-inside: avoid;
     }
     .card-tag {
       display: inline-block;
-      padding: 0.2rem 0.55rem;
-      border-radius: 999px;
-      background: #1e3a5f;
-      color: var(--accent);
-      font-size: 0.78rem;
+      padding: 0.22rem 0.6rem;
+      border-radius: 2px;
+      background: rgba(198, 161, 91, 0.14);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-bright);
+      font-size: 0.74rem;
       font-weight: 700;
-      margin-bottom: 0.5rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.65rem;
     }
     .card h2 {
-      margin: 0 0 0.5rem;
+      margin: 0 0 0.65rem;
       font-size: 1.08rem;
+      font-weight: 700;
+      color: #ffffff;
     }
     .card ul {
-      margin: 0.4rem 0 0;
-      padding-inline-start: 1.2rem;
+      margin: 0.45rem 0 0;
+      padding-inline-start: 1.25rem;
+      color: var(--muted);
     }
-    .card li { margin-bottom: 0.4rem; }
+    .card li { margin-bottom: 0.45rem; font-size: 0.92rem; }
     .lang-section[hidden] { display: none; }
     @media print {
       .top-actions, .lang-bar { display: none; }
       body { background: #ffffff; color: #000000; }
+      .topbar { border-bottom-color: #111111; }
+      .brand strong, .card h2 { color: #000000; }
       .card, .dignity-bar { background: #ffffff; color: #000000; border-color: #333333; }
+      .card ul { color: #111111; }
+      .card-tag { background: #eeeeee; color: #000000; border-color: #333333; }
     }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header class="topbar">
-      <div>
-        <strong>WPR NEXORA — Worker Relief &amp; 3-Minute Toolbox Cards</strong>
-        <div>AR · EN · UR · HI · TL (5 Languages)</div>
+      <div class="brand">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="36" height="36" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M19 3L33 8.5V19.2C33 27.1 26.9 33.1 19 35.5C11.1 33.1 5 27.1 5 19.2V8.5L19 3Z" fill="#0C121E" stroke="#C6A15B" stroke-width="1.6"/>
+            <path d="M19 8L28.5 11.8V19C28.5 24.4 24.3 28.6 19 30.3C13.7 28.6 9.5 24.4 9.5 19V11.8L19 8Z" stroke="#C6A15B" stroke-opacity="0.45" stroke-width="1"/>
+            <path d="M19 13.5L23.5 18L19 22.5L14.5 18L19 13.5Z" fill="#C6A15B"/>
+          </svg>
+        </span>
+        <div>
+          <strong>WPR NEXORA — Worker Relief &amp; 3-Minute Toolbox Cards</strong>
+          <span class="brand-sub">AR · EN · UR · HI · TL (5 Languages)</span>
+        </div>
       </div>
       <div class="top-actions">
         <button class="btn btn-primary" type="button" id="printCardsBtn">طباعة البطاقات / Print Deck</button>

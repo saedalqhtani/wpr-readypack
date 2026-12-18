@@ -4,10 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>WPR NEXORA — WPR ReadyPack v1.1 | B2B PTW &amp; Safety Toolkit</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M19 3L33 8.5V19.2C33 27.1 26.9 33.1 19 35.5C11.1 33.1 5 27.1 5 19.2V8.5L19 3Z' fill='%23070B12' stroke='%23C6A15B' stroke-width='2'/%3E%3Cpath d='M19 13L24 18L19 23L14 18Z' fill='%23C6A15B'/%3E%3C/svg%3E">
   <meta name="description" content="WPR ReadyPack v1.1 by WPR NEXORA — Bilingual AR/EN Permit-to-Work (PTW) registers, fail-closed gas-test validator, offline mobile field app, GCC readiness forms, and 5-language worker relief cards ($195 / $495 / $1,195 USD).">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="canonical" href="https://saedalqhtani.github.io/wpr-readypack/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="WPR NEXORA">
@@ -65,7 +66,13 @@
   <header class="topbar">
     <div class="container topbar-inner">
       <div class="brand">
-        <span class="brand-mark">WPR</span>
+        <span class="brand-emblem" aria-hidden="true">
+          <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <path d="M19 3L33 8.5V19.2C33 27.1 26.9 33.1 19 35.5C11.1 33.1 5 27.1 5 19.2V8.5L19 3Z" fill="#0C121E" stroke="#C6A15B" stroke-width="1.6"/>
+            <path d="M19 8L28.5 11.8V19C28.5 24.4 24.3 28.6 19 30.3C13.7 28.6 9.5 24.4 9.5 19V11.8L19 8Z" stroke="#C6A15B" stroke-opacity="0.45" stroke-width="1"/>
+            <path d="M19 13.5L23.5 18L19 22.5L14.5 18L19 13.5Z" fill="#C6A15B"/>
+          </svg>
+        </span>
         <div class="brand-text">
           <strong>WPR ReadyPack v1.1</strong>
           <small data-i18n="brand_sub">بواسطة WPR NEXORA — سعيد القحطاني</small>
@@ -100,6 +107,7 @@
         </div>
 
         <aside class="hero-card">
+          <span class="hero-card-kicker">RELEASE BRIEF · V1.1</span>
           <h2 data-i18n="hero_card_t">ما الذي أُضيف في إصدار v1.1؟</h2>
           <ul class="hero-list">
             <li data-i18n="hc_1">إغلاق خطأ P0 في معادلة فحص الغازات بالإكسل (Fail-Closed) + 4 إصلاحات حرجة في المدقّق (Python &amp; JS).</li>
@@ -135,6 +143,7 @@
     <section id="field-tools" class="section">
       <div class="container">
         <div class="section-head">
+          <span class="section-kicker">01 · FIELD OPERATIONS SUITE</span>
           <h2 data-i18n="ft_title">أدوات المرحلة الأولى الميدانية (جاهزة للتشغيل الفوري)</h2>
           <p data-i18n="ft_sub">كل أداة مصممة للعمل الميداني الفعلي بدون تثبيت وبدون أي تكلفة على العامل (ممولة 100% من المنشأة).</p>
         </div>
@@ -164,20 +173,21 @@
     <section id="features" class="section section-alt">
       <div class="container">
         <div class="section-head">
+          <span class="section-kicker">02 · VERIFIED TECHNICAL ARCHITECTURE</span>
           <h2 data-i18n="feat_title">محتويات حزمة WPR ReadyPack v1.1 التقنية</h2>
           <p data-i18n="feat_sub">تم التحقق من جميع المعادلات والمدقّقات عبر اختبارات تلقائية (pytest + LibreOffice Calc + Node.js).</p>
         </div>
         <div class="grid-3">
           <article class="card">
-            <h3>01_PTW_Master_Register_AR_EN_v1.1.xlsx</h3>
+            <h3 class="file-heading">01_PTW_Master_Register_AR_EN_v1.1.xlsx</h3>
             <p data-i18n="f1_d">7 أوراق عمل ثنائية اللغة تشمل السجل الرئيسي لتصاريح العمل + كافة النماذج الميدانية الخليجية الخمسة المتوافقة مع ISO 45001 و OSHA 1910.</p>
           </article>
           <article class="card">
-            <h3>02_Gas_Test_H2S_ConfinedSpace_v1.1.xlsx</h3>
+            <h3 class="file-heading">02_Gas_Test_H2S_ConfinedSpace_v1.1.xlsx</h3>
             <p data-i18n="f2_d">معادلة أمان Fail-Closed مُحدّثة تغلق خطأ P0: أي قراءة ناقصة أو سالبة أو LEL&gt;0% للعمل الساخن والأماكن المغلقة أو معايرة منتهية تُفعّل STOP WORK - EVACUATE فوراً.</p>
           </article>
           <article class="card">
-            <h3>ptw_precheck_validator.py &amp; .js</h3>
+            <h3 class="file-heading">ptw_precheck_validator.py &amp; .js</h3>
             <p data-i18n="f3_d">مدقق حتمي بلغة Python و JavaScript يمنع تجاوز فحص الغاز، ويرفض القيم الشاذة/السالبة والنصوص المضللة، ويتحقق من Fire Watch و LOTO و SIMOPS وصلاحية الوردية.</p>
           </article>
         </div>
@@ -190,6 +200,7 @@ python3 toolkit/ptw_precheck_validator.py --sample-fail</code></pre>
     <section id="pricing" class="section">
       <div class="container">
         <div class="section-head">
+          <span class="section-kicker">03 · ENTERPRISE LICENSING &amp; B2B BILLING</span>
           <h2 data-i18n="price_title">الباقات المؤسسية (B2B فقط — ممولة 100% من المنشأة)</h2>
           <p data-i18n="price_sub">أسعار واضحة بالدولار الأمريكي (USD) مع تسليم رقمي فوري عالمياً وفوترة B2B رسمية للخليج والعالم.</p>
         </div>
@@ -270,7 +281,7 @@ python3 toolkit/ptw_precheck_validator.py --sample-fail</code></pre>
           <span class="card-tag">FOUNDER · FIELD WPR</span>
           <h2 data-i18n="cred_founder">سعيد سعود القحطاني — مؤسس WPR NEXORA</h2>
           <p data-i18n="cred_bio">مستلم تصاريح عمل وفاحص غاز معتمد ميدانياً بخبرة عملية في قطاع النفط والغاز والعمليات الصناعية (الدمام، المملكة العربية السعودية)، يطوّر أدوات جاهزية رقمية تضع كرامة العامل وسلامته فوق كل اعتبار.</p>
-          <p><a href="https://ka.nz/ai/saeedalqahtani" target="_blank" rel="noopener noreferrer">Kanz AI Gold Portfolio (ka.nz/ai/saeedalqahtani)</a> · <a href="https://sa.linkedin.com/in/saeedsaudqahtani" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
+          <p class="cred-links"><a href="https://ka.nz/ai/saeedalqahtani" target="_blank" rel="noopener noreferrer">Kanz AI Gold Portfolio (ka.nz/ai/saeedalqahtani)</a> · <a href="https://sa.linkedin.com/in/saeedsaudqahtani" target="_blank" rel="noopener noreferrer">LinkedIn</a></p>
         </div>
         <div class="card">
           <span class="card-tag">SAFETY &amp; ETHICS CHARTER</span>
@@ -287,7 +298,7 @@ python3 toolkit/ptw_precheck_validator.py --sample-fail</code></pre>
 
   <footer class="footer">
     <div class="container footer-inner">
-      <div>
+      <div class="footer-brand">
         <strong>WPR NEXORA</strong> — WPR ReadyPack v1.1 · Dammam, Saudi Arabia (Global B2B Digital Delivery)
       </div>
       <div class="footer-links">
