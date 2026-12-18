@@ -176,7 +176,6 @@ a:hover {
    ============================================================ */
 .btn-primary,
 .btn-secondary,
-.btn-paypal,
 .btn-ghost {
   display: inline-flex;
   align-items: center;
@@ -198,7 +197,6 @@ a:hover {
 
 .btn-primary:active,
 .btn-secondary:active,
-.btn-paypal:active,
 .btn-ghost:active {
   transform: translateY(1px);
 }
@@ -212,18 +210,6 @@ a:hover {
 .btn-primary:hover {
   background: var(--gold-bright);
   border-color: var(--gold-bright);
-  color: var(--obsidian);
-}
-
-.btn-paypal {
-  background: var(--white);
-  color: var(--obsidian);
-  border-color: var(--gold-border);
-}
-
-.btn-paypal:hover {
-  background: var(--ivory);
-  border-color: var(--gold);
   color: var(--obsidian);
 }
 
@@ -263,21 +249,6 @@ a:hover {
   background: rgba(255, 255, 255, 0.1);
   border-color: var(--gold-bright);
   color: var(--white);
-}
-
-/* Light-context PayPal button */
-.price-card:not(.featured) .btn-paypal,
-.modal-dialog .btn-paypal {
-  background: var(--obsidian);
-  color: var(--white);
-  border-color: var(--obsidian);
-}
-
-.price-card:not(.featured) .btn-paypal:hover,
-.modal-dialog .btn-paypal:hover {
-  background: var(--slate-800);
-  border-color: var(--gold);
-  color: var(--gold-bright);
 }
 
 /* ============================================================
@@ -1249,7 +1220,7 @@ pre {
 }
 
 @media print {
-  .topbar, .hero-ctas, .modal-backdrop, .btn-primary, .btn-secondary, .btn-paypal, .btn-ghost {
+  .topbar, .hero-ctas, .modal-backdrop, .btn-primary, .btn-secondary, .btn-ghost {
     display: none !important;
   }
   body {

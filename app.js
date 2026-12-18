@@ -3,227 +3,111 @@
 
   let currentLang = "ar";
   const langToggle = document.getElementById("langToggle");
-  const modal = document.getElementById("orderModal");
-  const closeModalBtn = document.getElementById("closeModalBtn");
-  const tierSelect = document.getElementById("tierSelect");
-  const orderForm = document.getElementById("orderForm");
-  const briefOutput = document.getElementById("briefOutput");
-  const briefText = document.getElementById("briefText");
-  const copyBriefBtn = document.getElementById("copyBriefBtn");
-  const downloadBriefBtn = document.getElementById("downloadBriefBtn");
 
   const TRANSLATIONS = {
     ar: {
-      brand_sub: "بواسطة WPR NEXORA — سعيد القحطاني",
-      nav_field: "الأدوات الميدانية",
-      nav_features: "المحتويات",
-      nav_pricing: "الباقات",
-      nav_cred: "الاعتمادات",
-      nav_dossier: "الملف المؤسسي",
-      nav_adopt: "استقطاب الشركات",
-      nav_b2b: "المبيعات التجارية B2B",
-      tracks_kicker: "مساران مستقلان · اختر البوابة المناسبة",
-      tracks_title: "بوابتان منفصلتان: استقطاب الشركات الكبرى، والمبيعات التجارية B2B",
-      tr1_h: "استقطاب وتمويل المشروع للشركات الكبرى",
-      tr1_p: "بوابة مؤسسية مخصصة للجان الابتكار والسلامة والاستثمار لدى الشركات الكبرى: التبنّي، الرعاية، الاحتضان، التطوير المشترك أو الاستحواذ — بدون أي بيع تجاري.",
-      tr1_btn: "فتح بوابة استقطاب الشركات",
-      tr2_h: "التجارة والتسويق والمبيعات B2B",
-      tr2_p: "بوابة بيع مباشرة للمقاولين وشركات الصيانة: حاسبة عائد الوقوف، الباقات $195 / $495 / $1,195، والدفع الفوري عبر PayPal أو فاتورة Wise / SNB.",
-      tr2_btn: "فتح بوابة المبيعات B2B",
-      nav_cta: "طلب فاتورة B2B",
-      hero_eyebrow: "WPR NEXORA · إصدار v1.1 الميداني (Fail-Closed Safety Engine)",
-      hero_title: "أنهِ رفض تصاريح العمل وتوقف المواقع بحزمة جاهزية ميدانية ثنائية اللغة (عربي / إنجليزي)",
-      hero_lead: "منظومة جاهزية مؤسسية (B2B) ممولة 100% من المنشأة لمقاولي النفط والغاز والطاقة والـ EPC حول العالم: سجلات PTW و 5 نماذج خليجية، مدقق غازات Fail-Closed، تطبيق ميداني يعمل بدون إنترنت، وبطاقات راحة العمال بـ 5 لغات.",
-      cta_paypal: "الدفع الفوري عبر PayPal (USD)",
-      cta_invoice: "طلب فاتورة Wise (USD) / SNB (SAR)",
-      cta_field: "فتح التطبيق الميداني بدون إنترنت",
-      hero_gov: "حوكمة السلامة: أداة جاهزية مساعدة قبل التصريح فقط — لا تمنح اعتماد WPR/AGT الرسمي ولا تغني أبداً عن أجهزة فحص الغاز المعايرة أو الفحص الفعلي أو إجراءات تصاريح العمل المعتمدة في موقع العميل.",
-      hero_card_t: "ما الذي أُضيف في إصدار v1.1؟",
-      hc_1: "إغلاق خطأ P0 في معادلة فحص الغازات بالإكسل (Fail-Closed) + 4 إصلاحات حرجة في المدقّق (Python & JS).",
-      hc_2: "تطبيق جوال ميداني بدون تثبيت وبدون إنترنت (field-app.html) يعمل محلياً 100% دون أي مراقبة للعمال.",
-      hc_3: "5 نماذج جاهزية خليجية: الأماكن المغلقة، العمل الساخن ومراقب الحريق، الحفر، عزل الطاقة LOTO، وتسليم SIMOPS.",
-      hc_4: "بطاقات راحة العمال وإيجازات 3 دقائق بـ 5 لغات: العربية، الإنجليزية، الأردو، الهندية، والتاغالوغ.",
-      hc_5: "3 قنوات دفع مؤسسية: PayPal (USD) + فاتورة B2B لتحويل Wise (USD) أو البنك الأهلي SNB (SAR).",
-      p1_t: "الميدالية البرونزية — معرض الأمن والابتكار (الرياض)",
-      p1_d: "24–26 نوفمبر 2026 · معتمد من IFIA بتنظيم وزارة الداخلية وأكاديمية طويق (3,000+ مشارك / 1,200+ ابتكار) عن WPR NEXORA.",
-      p2_t: "تصنيف ذهبي من محكّمي Kanz AI (يوليو 2026)",
-      p3_t: "مشارك موثّق في رقم غينيس لدرس الذكاء الاصطناعي",
-      p3_d: "15 يوليو 2026 · أحد 14,075 مشاركاً في الحدث القياسي لتعليم الذكاء الاصطناعي.",
-      ft_title: "أدوات المرحلة الأولى الميدانية (جاهزة للتشغيل الفوري)",
-      ft_sub: "كل أداة مصممة للعمل الميداني الفعلي بدون تثبيت وبدون أي تكلفة على العامل (ممولة 100% من المنشأة).",
-      ft1_t: "التطبيق الميداني بدون إنترنت",
-      ft1_d: "معالج جاهزية تصاريح العمل (Fail-Closed)، مدقّق حدود الغازات (O2/LEL/H2S/CO)، حاسبة الإجهاد الحراري، وسجل وردية محلي على الجهاز فقط.",
-      ft1_btn: "افتح field-app.html",
-      ft2_t: "النماذج الميدانية الخليجية الـ 5",
-      ft2_d: "قوائم تحقق أصلية قابلة للطباعة للأماكن المغلقة، العمل الساخن ومراقب الحريق، الحفر والمرافق، عزل الطاقة LOTO، وتسليم SIMOPS.",
-      ft2_btn: "استعرض gcc-forms.html",
-      ft3_t: "بطاقات راحة العمال وإيجاز 3 دقائق",
-      ft3_d: "الترطيب والظل، صلاحية إيقاف العمل بدون مساءلة، ووعي H2S و LOTO بخمس لغات لفرق المواقع المتعددة الجنسيات.",
-      ft3_btn: "افتح بطاقات العمال",
-      feat_title: "محتويات حزمة WPR ReadyPack v1.1 التقنية",
-      feat_sub: "تم التحقق من جميع المعادلات والمدقّقات عبر اختبارات تلقائية (pytest + LibreOffice Calc + Node.js).",
-      price_title: "الباقات المؤسسية (B2B فقط — ممولة 100% من المنشأة)",
-      price_sub: "أسعار واضحة بالدولار الأمريكي (USD) مع تسليم رقمي فوري عالمياً وفوترة B2B رسمية للخليج والعالم.",
-      pay_title: "قنوات الدفع المؤسسية الثلاث (3 B2B Payment Channels)",
-      pay_sub: "لأعلى معايير الخصوصية والأمان المؤسسي، لا نعرض أي أرقام IBAN أو حسابات بنكية في الكود العام — تصدر تفاصيل التحويل البنكي حصرياً على الفاتورة الرسمية المعتمدة.",
-      modal_title: "مولّد طلب فاتورة B2B (Wise USD / SNB SAR / PayPal)",
-      btn_gen_brief: "توليد ملخص طلب الفاتورة",
-      btn_copy: "نسخ الملخص",
-      btn_dl: "تحميل ملف (.txt)"
+      brand_sub: "تقنية سلامة صناعية سعودية — مخصّصة لأرامكو ديجتال",
+      nav_ad: "بوابة أرامكو ديجتال",
+      nav_demo: "العرض الحي (60 ثانية)",
+      nav_forms: "النماذج الخليجية",
+      nav_cards: "بطاقات راحة العمال",
+      nav_cta: "ملف الشراكة والتمويل",
+      chip: "تركيز حصري 100% · أرامكو ديجتال (Aramco Digital) · رؤية السعودية 2030",
+      hero_h1: "WPR NEXORA — بوابة الجاهزية الميدانية المغلقة للأمان قبل تصاريح العمل الصناعية",
+      hero_lead: "منتج تقني سعودي سيادي بُني من واقع 6+ سنوات عمليات ميدانية في المنطقة الشرقية لحل أخطر فجوة قبل أنظمة التصاريح المركزية: فحص الغازات المغلق للأمان (O2 / LEL / H2S / CO) دون اتصال بالإنترنت، نماذج الجاهزية الخليجية، وحماية العمال بـ 5 لغات — مهيّأ بالكامل للتبنّي عبر تجربة 90 يوماً والاحتضان والتطوير المشترك والتمويل البذري داخل منظومة أرامكو ديجتال.",
+      cta_ad: "فتح بوابة الشراكة والتمويل لأرامكو ديجتال",
+      cta_demo: "اختبر العرض الحي لـ H2S في 60 ثانية",
+      hero_note: "مشروع سعودي مستقل بالكامل — بدون أي بيع تجاري أو روابط دفع · لا يدّعي اعتماداً رسمياً من أرامكو أو أرامكو ديجتال قبل التقييم والاتفاق الرسمي.",
+      panel_title: "البرهان الهندسي والميداني الموثّق",
+      m1_l: "اختباراً أوتوماتيكياً لمحرك الغاز المغلق (pytest) + 11/11 JS و 0 innerHTML",
+      m2_l: "تشغيل محلي كامل في المواقع النائية بـ 0 تسريب بيانات و 0 مراقبة عقابية",
+      m3_l: "ميدالية برونزية SAIF140220 (المركز 995) + تصنيف Kanz AI الذهبي (#1 Google) + غينيس",
+      m4_l: "العربية، الإنجليزية، الأردية، الهندية، والتاغالوغ — 0 ريال عبء مالي على العمال",
+      show_kicker: "مكونات المنصة الحية الجاهزة للفحص الفوري",
+      show_h2: "أربع بوابات تفاعلية حية للجان التقييم التقني والاستثماري في أرامكو ديجتال",
+      show_lead: "كل مكون أدناه يعمل مباشرة في المتصفح دون تسجيل أو سيرفر خارجي، ليتيح للجان الهندسة والسلامة والاستثمار التحقق من الصلابة التقنية خلال دقائق.",
+      c1_h: "بوابة أرامكو ديجتال للشراكة والتمويل",
+      c1_p: "المقترح الاستراتيجي الكامل: التوافق مع وحدات أرامكو ديجتال، المعمارية المغلقة، ومسارات التبنّي الثلاثة (تجربة 90 يوماً ← احتضان وتطوير مشترك v2 ← تمويل بذري/شراكة).",
+      c1_btn: "فتح بوابة أرامكو ديجتال",
+      c2_h: "التطبيق الميداني الأوفلاين (عرض 60 ثانية)",
+      c2_p: "اختبر محرك الغاز المغلق بضغطة زر: سيناريو خطر H2S يطلق إغلاقاً فورياً (STOP WORK - EVACUATE) مقابل سيناريو آمن، مع دعم الأرقام العربية الهندية (٠-٩).",
+      c2_btn: "تشغيل العرض الحي الآن",
+      c3_h: "5 نماذج جاهزية خليجية ثنائية اللغة",
+      c3_p: "نماذج مستقلة جاهزة للطباعة والمراجعة الميدانية: العمل البارد، العمل الساخن، الحيز المحصور، العزل LOTO، والحفريات والرفع — بصياغة مستقلة تماماً.",
+      c3_btn: "استعراض النماذج الخليجية",
+      c4_h: "بطاقات راحة وكرامة العمال (5 لغات)",
+      c4_p: "إرشادات ميدانية واضحة لإجهاد الحرارة والغاز والطوارئ بالعربية والإنجليزية والأردية والهندية والتاغالوغ — بتمويل مؤسسي كامل و0 ريال عبء على العامل.",
+      c4_btn: "فتح بطاقات الـ 5 لغات",
+      fnd_kicker: "القيمة الوطنية والمؤسس الميداني",
+      fnd_h2: "ابتكار سعودي حقيقي وُلد داخل عمليات النفط والغاز في المنطقة الشرقية",
+      fnd_sub: "سعيد بن سعود القحطاني — مؤسس WPR NEXORA",
+      fnd_p: "خبرة ميدانية تتجاوز 6 سنوات في عمليات المنطقة الشرقية (Halliburton، ناصر الهزاع، Saudi Arabian Kentz) كمستلم تصاريح عمل وفاحص غازات معتمد سابقاً، ودبلوم تقنية تشغيل الرافعات من المعهد التقني السعودي لخدمات البترول بالدمام (SPSP، معدل 4.46/5). حاصل على الميدالية البرونزية في SAIF 2026 (الرقم SAIF140220، المركز 995، معتمد من IFIA)، وتصنيف Kanz AI الذهبي (المرتبة #1 على Google)، ومشاركة موثّقة في غينيس للأرقام القياسية للذكاء الاصطناعي.",
+      fnd_btn1: "استعراض مسارات التبنّي والتمويل",
+      fnd_btn2: "ملف Kanz AI الموثّق (#1 Google)",
+      disc_t: "إخلاء مسؤولية وحوكمة السلامة:",
+      disc_b: "WPR NEXORA أداة مساندة مستقلة للجاهزية قبل تقديم التصاريح، لا تحل محل أنظمة التصاريح الرسمية المعتمدة ولا تصدر شهادات WPR أو AGT، ولا تدّعي وجود اعتماد أو شراكة حالية مع أرامكو السعودية أو أرامكو ديجتال قبل التقييم والاتفاق الرسمي.",
+      foot_sub: "منصة سلامة صناعية سعودية سيادية — مخصّصة حصرياً للتقديم والشراكة والتمويل مع أرامكو ديجتال (2026)."
     },
     en: {
-      brand_sub: "by WPR NEXORA — Saeed Al-Qahtani",
-      nav_field: "Field Tools",
-      nav_features: "Inside Kit",
-      nav_pricing: "Pricing",
-      nav_cred: "Credentials",
-      nav_dossier: "Enterprise Dossier",
-      nav_adopt: "Corporate Adoption",
-      nav_b2b: "B2B Commercial Sales",
-      tracks_kicker: "Two Independent Tracks · Choose the Right Portal",
-      tracks_title: "Two Separate Portals: Corporate Adoption, and B2B Commercial Sales",
-      tr1_h: "Corporate Adoption, Sponsorship & Funding",
-      tr1_p: "An institutional portal dedicated to innovation, HSE and investment committees at major corporations: adoption, sponsorship, incubation, co-development or acquisition — with no commercial sales.",
-      tr1_btn: "Open Corporate Adoption Portal",
-      tr2_h: "B2B Commerce, Marketing & Sales",
-      tr2_p: "A direct sales portal for contractors and maintenance companies: standby-cost ROI calculator, $195 / $495 / $1,195 packages, and instant PayPal checkout or Wise / SNB invoice.",
-      tr2_btn: "Open B2B Sales Portal",
-      nav_cta: "B2B Invoice",
-      hero_eyebrow: "WPR NEXORA · v1.1 Field Release (Fail-Closed Safety Engine)",
-      hero_title: "Eliminate PTW Rejections & Site Delays with a Bilingual (AR/EN) Field Readiness Kit",
-      hero_lead: "100% employer-funded B2B safety readiness suite for Oil & Gas, Energy, and EPC contractors worldwide: bilingual PTW registers, 5 GCC field forms, fail-closed gas validator, zero-install offline mobile app, and 5-language worker relief cards.",
-      cta_paypal: "Instant PayPal Checkout (USD)",
-      cta_invoice: "Request Wise (USD) / SNB (SAR) Invoice",
-      cta_field: "Open Offline Field App",
-      hero_gov: "Safety Governance: Pre-permit readiness aid ONLY — does NOT grant official WPR/AGT certification and NEVER replaces calibrated gas detectors, physical field inspection, or official client site PTW procedures.",
-      hero_card_t: "What's New in v1.1?",
-      hc_1: "Closed P0 Excel gas-test life-safety formula bug (Fail-Closed) + 4 critical validator fixes (Python & JS).",
-      hc_2: "Zero-install offline mobile field app (field-app.html) — 100% on-device local storage, zero worker surveillance.",
-      hc_3: "5 GCC field readiness forms: Confined Space, Hot Work & Fire Watch, Excavation, LOTO Isolation, and SIMOPS Handover.",
-      hc_4: "Worker Relief & 3-Minute Toolbox Talk cards in 5 languages: Arabic, English, Urdu, Hindi, and Tagalog.",
-      hc_5: "3 B2B payment channels: PayPal (USD) + formal B2B Invoice request for Wise (USD) or SNB (SAR).",
-      p1_t: "Bronze Medal — Security & Innovation Fair (SAIF 2026, Riyadh)",
-      p1_d: "24–26 Nov 2026 · IFIA-accredited, Ministry of Interior & Tuwaiq Academy (3,000+ participants / 1,200+ innovations) for WPR NEXORA.",
-      p2_t: "GOLD AI Judge Rating — Kanz AI (Jul 2026)",
-      p3_t: "Verified Guinness World Records AI Lesson Participant",
-      p3_d: "15 Jul 2026 · 1 of 14,075 participants in the record-setting AI lesson.",
-      ft_title: "Phase 1 Field Modules (Ready to Run Now)",
-      ft_sub: "Zero-install industrial field tools — 100% employer-funded with zero cost to workers.",
-      ft1_t: "Offline Mobile Field App",
-      ft1_d: "Fail-closed Pre-Permit Wizard, O2/LEL/H2S/CO threshold sanity checker, Heat-Stress rest calculator, and local-only shift log.",
-      ft1_btn: "Open field-app.html",
-      ft2_t: "5 GCC Bilingual Field Forms",
-      ft2_d: "Original printable AR/EN checklists for Confined Space, Hot Work & Fire Watch, Excavation, LOTO, and SIMOPS Handover.",
-      ft2_btn: "View gcc-forms.html",
-      ft3_t: "5-Language Worker Relief Cards",
-      ft3_d: "Hydration & shade cycles, unconditional Stop-Work Authority, and 3-minute H2S/LOTO talks in AR, EN, UR, HI, and TL.",
-      ft3_btn: "Open Worker Cards",
-      feat_title: "Inside WPR ReadyPack v1.1",
-      feat_sub: "Every Excel formula and safety validator rule is verified via automated pytest, LibreOffice Calc, and Node.js suites.",
-      price_title: "Corporate B2B Tiers (100% Employer-Funded)",
-      price_sub: "Transparent USD pricing with instant global digital delivery and formal B2B invoicing for GCC & worldwide EPC teams.",
-      pay_title: "3 B2B Payment Channels",
-      pay_sub: "For corporate security and privacy, no IBANs, bank account numbers, or personal details are exposed in public code — bank wire coordinates are issued privately on your official invoice.",
-      modal_title: "B2B Invoice / PO Request Generator (Wise USD / SNB SAR / PayPal)",
-      btn_gen_brief: "Generate Invoice Request Brief",
-      btn_copy: "Copy Brief",
-      btn_dl: "Download (.txt)"
+      brand_sub: "Sovereign Saudi Industrial Safety Tech — Dedicated to Aramco Digital",
+      nav_ad: "Aramco Digital Portal",
+      nav_demo: "60s Live Demo",
+      nav_forms: "GCC Forms",
+      nav_cards: "Worker Relief Cards",
+      nav_cta: "Partnership & Funding",
+      chip: "100% Exclusive Focus · Aramco Digital · Saudi Vision 2030",
+      hero_h1: "WPR NEXORA — Fail-Closed Industrial Pre-Permit Safety Readiness Platform",
+      hero_lead: "A sovereign Saudi safety-tech product built from 6+ years of Eastern Province oil & gas field operations to close the highest-risk gap upstream of enterprise ePTW systems: offline fail-closed O2/LEL/H2S/CO gas validation, bilingual GCC readiness forms, and 5-language worker relief cards — engineered for 90-day pilot adoption, incubation, co-development, and seed funding inside Aramco Digital's ecosystem.",
+      cta_ad: "Open Aramco Digital Partnership & Funding Portal",
+      cta_demo: "Run 60-Second Live H2S Demo",
+      hero_note: "100% independent Saudi project — zero commercial checkout or payment links · no existing Aramco or Aramco Digital endorsement claimed prior to formal evaluation and agreement.",
+      panel_title: "Verified Engineering & Field Proof",
+      m1_l: "Automated fail-closed physics tests (pytest) + 11/11 JS parity & 0 innerHTML",
+      m2_l: "100% local offline execution in remote sites with zero telemetry & zero punitive surveillance",
+      m3_l: "SAIF 2026 Bronze Medal SAIF140220 (Rank 995) + Kanz AI Gold (#1 Google) + Guinness",
+      m4_l: "Arabic, English, Urdu, Hindi & Tagalog — 0 SAR financial burden on workers",
+      show_kicker: "Live Interactive Platform Ready for Immediate Inspection",
+      show_h2: "Four Live Interactive Portals for Aramco Digital Technical & Investment Committees",
+      show_lead: "Every module below runs live in the browser with zero login or external server required, enabling HSE, engineering, and venture committees to verify technical rigor in minutes.",
+      c1_h: "Aramco Digital Partnership & Funding Portal",
+      c1_p: "Full strategic proposal: alignment with Aramco Digital business units, Red-Team hardened architecture, and 3 adoption pathways (90-day pilot -> v2 co-development/incubation -> seed funding/partnership).",
+      c1_btn: "Open Aramco Digital Portal",
+      c2_h: "Offline Field App (60-Second Live Demo)",
+      c2_p: "Verify the fail-closed gas gate in one click: H2S hazard scenario triggering immediate STOP WORK - EVACUATE vs Safe Permit scenario, with native Arabic-Indic numeral support (٠-٩).",
+      c2_btn: "Launch Live Demo Now",
+      c3_h: "5 Bilingual GCC Readiness Forms",
+      c3_p: "Independently authored print-ready field forms covering Cold Work, Hot Work, Confined Space, LOTO Isolation, and Excavation/Lifting — zero copied operator text.",
+      c3_btn: "Inspect GCC Forms",
+      c4_h: "5-Language Worker Relief & Dignity Cards",
+      c4_p: "Clear heat-stress, H2S, and emergency guidance in Arabic, English, Urdu, Hindi, and Tagalog — 100% institutionally funded with 0 SAR worker burden.",
+      c4_btn: "Open 5-Language Cards",
+      fnd_kicker: "National Value & Field-Proven Founder",
+      fnd_h2: "Authentic Saudi Innovation Born Inside Eastern Province Oil & Gas Operations",
+      fnd_sub: "Saeed Saud Al-Qahtani — Founder, WPR NEXORA",
+      fnd_p: "Over 6 years of Eastern Province field operations (Halliburton, Nassir Hazza, Saudi Arabian Kentz) as a certified Work Permit Receiver and gas tester, holding a Diploma in Crane Operation Technology from SPSP Dammam (GPA 4.46/5). Winner of SAIF 2026 Bronze Medal (ID SAIF140220, Rank 995, IFIA-accredited), Kanz AI Gold Rating (#1 on Google), and verified Guinness World Records AI lesson participant.",
+      fnd_btn1: "Explore Adoption & Funding Pathways",
+      fnd_btn2: "Verified Kanz AI Portfolio (#1 Google)",
+      disc_t: "Safety Governance & Independence Disclaimer:",
+      disc_b: "WPR NEXORA is an independent pre-permit safety readiness support tool. It does not replace official operator ePTW systems, does not issue WPR or AGT certifications, and claims no existing endorsement or partnership with Saudi Aramco or Aramco Digital prior to formal agreement.",
+      foot_sub: "Sovereign Saudi industrial safety platform — exclusively dedicated to Aramco Digital partnership, co-development & funding (2026)."
     }
   };
 
-  function applyLanguage(lang) {
+  function applyLang(lang) {
     currentLang = lang;
     document.documentElement.lang = lang;
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-    langToggle.textContent = lang === "ar" ? "English" : "العربية";
+    const dict = TRANSLATIONS[lang];
     document.querySelectorAll("[data-i18n]").forEach((el) => {
       const key = el.getAttribute("data-i18n");
-      if (TRANSLATIONS[lang] && TRANSLATIONS[lang][key]) {
-        el.textContent = TRANSLATIONS[lang][key];
-      }
+      if (dict[key]) el.textContent = dict[key];
     });
+    if (langToggle) langToggle.textContent = lang === "ar" ? "English" : "العربية";
   }
 
-  langToggle.addEventListener("click", () => {
-    applyLanguage(currentLang === "ar" ? "en" : "ar");
-  });
-
-  function openOrderModal(tier) {
-    if (tier) tierSelect.value = tier;
-    briefOutput.hidden = true;
-    modal.hidden = false;
+  if (langToggle) {
+    langToggle.addEventListener("click", () => applyLang(currentLang === "ar" ? "en" : "ar"));
   }
 
-  function closeOrderModal() {
-    modal.hidden = true;
-  }
-
-  document.querySelectorAll(".open-order-btn").forEach((btn) => {
-    btn.addEventListener("click", () => openOrderModal(btn.getAttribute("data-tier")));
-  });
-
-  closeModalBtn.addEventListener("click", closeOrderModal);
-  modal.addEventListener("click", (e) => {
-    if (e.target === modal) closeOrderModal();
-  });
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !modal.hidden) closeOrderModal();
-  });
-
-  function buildInvoiceBrief() {
-    const refId = "WPR-INV-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-" + Math.floor(1000 + Math.random() * 9000);
-    const tier = tierSelect.value;
-    const company = document.getElementById("companyInput").value.trim() || "N/A";
-    const contact = document.getElementById("contactInput").value.trim() || "N/A";
-    const team = document.getElementById("teamSizeInput").value.trim() || "N/A";
-    const country = document.getElementById("countryInput").value.trim() || "N/A";
-    const billing = document.getElementById("billingSelect").value;
-    const notes = document.getElementById("notesInput").value.trim() || "None";
-
-    return [
-      "============================================================",
-      "WPR NEXORA — B2B INVOICE / PO REQUEST BRIEF (v1.1)",
-      "============================================================",
-      "Request Ref:        " + refId,
-      "Generated (UTC):    " + new Date().toISOString(),
-      "Selected Tier:      " + tier,
-      "Payment Channel:    " + billing,
-      "Company / EPC:      " + company,
-      "Contact & Role:     " + contact,
-      "Seats / Sites:      " + team,
-      "Country / Region:   " + country,
-      "PO / Notes:         " + notes,
-      "------------------------------------------------------------",
-      "Instant USD Checkout: https://www.paypal.com/ncp/payment/PLB-B23PG3LKZR69",
-      "Bank Wire Policy:   Official Wise (USD) or SNB (SAR) wire details are",
-      "                    issued privately on the formal WPR NEXORA invoice.",
-      "Governance:         100% employer-funded B2B readiness toolkit.",
-      "============================================================"
-    ].join("\n");
-  }
-
-  orderForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    briefText.textContent = buildInvoiceBrief();
-    briefOutput.hidden = false;
-  });
-
-  copyBriefBtn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(briefText.textContent);
-      copyBriefBtn.textContent = currentLang === "ar" ? "تم النسخ ✓" : "Copied ✓";
-    } catch (_) {
-      copyBriefBtn.textContent = currentLang === "ar" ? "حدد النص للنسخ" : "Select text to copy";
-    }
-  });
-
-  downloadBriefBtn.addEventListener("click", () => {
-    const blob = new Blob([briefText.textContent], { type: "text/plain;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "wpr-nexora-b2b-invoice-request.txt";
-    a.click();
-    URL.revokeObjectURL(url);
-  });
+  applyLang("ar");
 })();
