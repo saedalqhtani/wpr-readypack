@@ -374,6 +374,49 @@
     .btn-demo-safe:hover {
       background: rgba(16, 185, 129, 0.32);
     }
+
+    .btn-demo-cert {
+      background: rgba(217, 119, 6, 0.2);
+      border-color: var(--warn);
+      color: #fde68a;
+    }
+    .btn-demo-cert:hover {
+      background: rgba(217, 119, 6, 0.34);
+    }
+    .iap-payload-box {
+      margin-top: 1rem;
+      background: #05080f;
+      border: 1px solid var(--gold-border);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+    }
+    .iap-payload-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--gold-bright);
+    }
+    .iap-payload-pre {
+      margin: 0;
+      padding: 0.75rem;
+      background: #0a101d;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: #cbd5e1;
+      font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.76rem;
+      line-height: 1.45;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      direction: ltr;
+      text-align: left;
+    }
   </style>
 </head>
 <body>
@@ -394,7 +437,7 @@
       </div>
       <div class="top-actions">
         <button id="langToggle" class="btn" type="button">English</button>
-        <a href="index.html" class="btn" data-i18n="back_home">المتجر الرئيسي</a>
+        <a href="aramco-digital.html" class="btn" data-i18n="back_home">بوابة أرامكو ديجتال</a>
       </div>
     </header>
 
@@ -402,14 +445,15 @@
       تنبيه حوكمة وسلامة إلزامي: هذه الأداة للمساعدة الإدارية في الجاهزية قبل التصريح فقط. لا تمنح اعتماد WPR/AGT الرسمي، ولا تغني أبداً عن أجهزة كشف الغاز المعايرة، أو الفحص الميداني الفعلي، أو إجراءات تصاريح العمل المعتمدة في موقع العميل. ممولة 100% من المنشأة — بدون أي تكلفة على العامل أو مراقبة عقابية.
     </div>
 
-    <section class="demo-bar" aria-label="60-Second Executive Live Demo">
+    <section class="demo-bar" aria-label="90-Second Executive Live Demo">
       <div class="demo-bar-head">
-        <span class="demo-bar-title" data-i18n="demo_title">وضع العرض التنفيذي الفوري (60-Second Live Demo — بدون إنترنت)</span>
-        <span class="demo-bar-sub" data-i18n="demo_sub">اختبر محرك السلامة Fail-Closed بضغطة واحدة أمام لجان الفحص</span>
+        <span class="demo-bar-title" data-i18n="demo_title">العرض التنفيذي الموحّد في 90 ثانية (90-Second Executive Demo — IAP Pre-PTW Copilot)</span>
+        <span class="demo-bar-sub" data-i18n="demo_sub">3 خطوات متسلسلة للجان أرامكو ديجتال: إيقاف خطر الغاز ← الأرقام العربية وانتهاء الشهادات ← قبول متوافق + معاينة JSON لمنصة IAP</span>
       </div>
       <div class="demo-actions">
-        <button id="demoHazardBtn" class="btn btn-demo-hazard" type="button" data-i18n="btn_demo_hazard">تجربة سيناريو خطر H2S (إيقاف فوري)</button>
-        <button id="demoSafeBtn" class="btn btn-demo-safe" type="button" data-i18n="btn_demo_safe">تجربة سيناريو آمن جاهز للتقديم</button>
+        <button id="demoHazardBtn" class="btn btn-demo-hazard" type="button" data-i18n="btn_demo_hazard">1. (0–30ث) خطر H2S / LEL — إيقاف فوري</button>
+        <button id="demoCertBtn" class="btn btn-demo-cert" type="button" data-i18n="btn_demo_cert">2. (30–60ث) أرقام عربية (٠-٩) + شهادة منتهية</button>
+        <button id="demoSafeBtn" class="btn btn-demo-safe" type="button" data-i18n="btn_demo_safe">3. (60–90ث) قبول متوافق + JSON لـ IAP</button>
         <button id="demoResetBtn" class="btn" type="button" data-i18n="btn_demo_reset">مسح النموذج</button>
       </div>
     </section>
@@ -447,6 +491,14 @@
           <label for="wizExpiry" data-i18n="lbl_expiry">وقت الانتهاء (حد أقصى 12 ساعة) / Expiry</label>
           <input id="wizExpiry" type="datetime-local">
         </div>
+        <div class="field">
+          <label for="wizWprCert" data-i18n="lbl_wpr_cert">انتهاء شهادة مستلم التصريح / WPR Cert Expiry</label>
+          <input id="wizWprCert" type="date">
+        </div>
+        <div class="field">
+          <label for="wizAgtCert" data-i18n="lbl_agt_cert">انتهاء شهادة فاحص الغاز / AGT Cert Expiry</label>
+          <input id="wizAgtCert" type="date">
+        </div>
       </div>
 
       <label class="check-row"><input id="wizSigIssuer" type="checkbox" checked> <span data-i18n="chk_issuer">توقيع مُصدر التصريح (Permit Issuer / Area Authority)</span></label>
@@ -465,6 +517,13 @@
       </div>
       <div id="wizResult" class="result-box" aria-live="polite">
         <p class="result-title" data-i18n="res_waiting">جاهز للفحص — أدخل البيانات واضغط زر الفحص.</p>
+      </div>
+      <div id="iapPayloadBox" class="iap-payload-box" hidden>
+        <div class="iap-payload-head">
+          <span data-i18n="iap_head">معاينة حمولة الربط القرائي (Read-Only API Contract — POST /api/v1/pre-ptw/validate → IAP / e-PTW / SAP)</span>
+          <span>Human-in-the-Loop · Zero Autonomous Write</span>
+        </div>
+        <pre id="iapPayloadPre" class="iap-payload-pre"></pre>
       </div>
     </section>
 
@@ -564,12 +623,16 @@
       const I18N = {
         ar: {
           app_sub: "تطبيق جاهزية ميداني بدون إنترنت (محلي 100%)",
-          back_home: "المتجر الرئيسي",
+          back_home: "بوابة أرامكو ديجتال",
           safety_disclaimer: "تنبيه حوكمة وسلامة إلزامي: هذه الأداة للمساعدة الإدارية في الجاهزية قبل التصريح فقط. لا تمنح اعتماد WPR/AGT الرسمي، ولا تغني أبداً عن أجهزة كشف الغاز المعايرة، أو الفحص الميداني الفعلي، أو إجراءات تصاريح العمل المعتمدة في موقع العميل. ممولة 100% من المنشأة — بدون أي تكلفة على العامل أو مراقبة عقابية.",
-          demo_title: "وضع العرض التنفيذي الفوري (60-Second Live Demo — بدون إنترنت)",
-          demo_sub: "اختبر محرك السلامة Fail-Closed بضغطة واحدة أمام لجان الفحص",
-          btn_demo_hazard: "تجربة سيناريو خطر H2S (إيقاف فوري)",
-          btn_demo_safe: "تجربة سيناريو آمن جاهز للتقديم",
+          demo_title: "العرض التنفيذي الموحّد في 90 ثانية (90-Second Executive Demo — IAP Pre-PTW Copilot)",
+          demo_sub: "3 خطوات متسلسلة للجان أرامكو ديجتال: إيقاف خطر الغاز ← الأرقام العربية وانتهاء الشهادات ← قبول متوافق + معاينة JSON لمنصة IAP",
+          btn_demo_hazard: "1. (0–30ث) خطر H2S / LEL — إيقاف فوري",
+          btn_demo_cert: "2. (30–60ث) أرقام عربية (٠-٩) + شهادة منتهية",
+          lbl_wpr_cert: "انتهاء شهادة مستلم التصريح / WPR Cert Expiry",
+          lbl_agt_cert: "انتهاء شهادة فاحص الغاز / AGT Cert Expiry",
+          iap_head: "معاينة حمولة الربط القرائي (Read-Only API Contract — POST /api/v1/pre-ptw/validate → IAP / e-PTW / SAP)",
+          btn_demo_safe: "3. (60–90ث) قبول متوافق + JSON لـ IAP",
           btn_demo_reset: "مسح النموذج",
           tab_wizard: "1. معالج التصريح",
           tab_gas: "2. فحص الغازات",
@@ -609,12 +672,16 @@
         },
         en: {
           app_sub: "Zero-Install Offline Mobile Readiness App (100% On-Device)",
-          back_home: "Main Storefront",
+          back_home: "Aramco Digital Portal",
           safety_disclaimer: "MANDATORY SAFETY & GOVERNANCE NOTICE: Pre-permit administrative readiness aid ONLY. Does NOT grant official WPR/AGT certification and NEVER replaces calibrated gas detectors, physical field inspection, or official client site PTW procedures. 100% employer-funded — zero worker cost, zero punitive surveillance.",
-          demo_title: "60-Second Executive Live Demo (100% Offline)",
-          demo_sub: "Test the fail-closed life-safety engine in one click during committee review",
-          btn_demo_hazard: "Demo: H2S Hazard (STOP WORK)",
-          btn_demo_safe: "Demo: Compliant Pre-Permit",
+          demo_title: "Unified 90-Second Executive Live Demo (IAP Pre-PTW Copilot — 100% Offline)",
+          demo_sub: "3 sequential steps for Aramco Digital review: Gas Hazard Block -> Arabic-Indic & Expired Cert -> Compliant PASS + IAP JSON Contract",
+          btn_demo_hazard: "1. (0–30s) H2S / LEL Hazard — STOP WORK",
+          btn_demo_cert: "2. (30–60s) Arabic-Indic (٠-٩) + Expired Cert",
+          lbl_wpr_cert: "WPR Certificate Expiry",
+          lbl_agt_cert: "AGT Certificate Expiry",
+          iap_head: "Read-Only Integration Payload Preview (POST /api/v1/pre-ptw/validate -> IAP / e-PTW / SAP)",
+          btn_demo_safe: "3. (60–90s) Compliant PASS + IAP JSON",
           btn_demo_reset: "Reset Form",
           tab_wizard: "1. Permit Wizard",
           tab_gas: "2. Gas Checker",
@@ -667,6 +734,11 @@
         const end = new Date(start.getTime() + 10 * 3600000);
         document.getElementById("wizIssue").value = toLocal(start);
         document.getElementById("wizExpiry").value = toLocal(end);
+        const certFuture = new Date(now.getTime() + 180 * 86400000).toISOString().slice(0, 10);
+        const wprEl = document.getElementById("wizWprCert");
+        const agtEl = document.getElementById("wizAgtCert");
+        if (wprEl) wprEl.value = certFuture;
+        if (agtEl) agtEl.value = certFuture;
         const futureCal = new Date(now.getTime() + 180 * 86400000);
         document.getElementById("gasCalDue").value = futureCal.toISOString().slice(0, 10);
       }
@@ -760,6 +832,8 @@
           permit_type: pType,
           issue_time: issueVal ? new Date(issueVal).toISOString() : "",
           expiry_time: expiryVal ? new Date(expiryVal).toISOString() : "",
+          wpr_cert_expiry: (document.getElementById("wizWprCert")?.value || "").trim(),
+          agt_cert_expiry: (document.getElementById("wizAgtCert")?.value || "").trim(),
           fire_watch_assigned: document.getElementById("wizFireWatch").checked,
           isolation_required: document.getElementById("wizIsoReq").checked,
           loto_verified: document.getElementById("wizLotoVer").checked,
@@ -775,6 +849,36 @@
         };
         const res = window.WPRNexoraValidator.validatePermit(permit, new Date());
         renderResult("wizResult", res);
+        const iapBox = document.getElementById("iapPayloadBox");
+        const iapPre = document.getElementById("iapPayloadPre");
+        if (iapBox && iapPre) {
+          const payload = {
+            schema_version: "wpr-nexora.pre-ptw.v1",
+            endpoint: "POST /api/v1/pre-ptw/validate",
+            target_platform: "Aramco Digital Industrial AI Platform (IAP) -> e-PTW / SAP PM-WCM",
+            idempotency_key: (permit.permit_id || "PTW") + "-" + new Date().toISOString().slice(0, 10),
+            decision: res.status === "PASS" ? "READY_FOR_ISSUER_REVIEW" : res.status,
+            human_in_the_loop_required: true,
+            autonomous_eptw_write: false,
+            sovereignty_posture: { pdpl_in_kingdom: true, foreign_llm_egress: false, worker_pii_collected: false },
+            permit_summary: {
+              permit_id: permit.permit_id,
+              permit_type: permit.permit_type,
+              wpr_cert_expiry: permit.wpr_cert_expiry,
+              agt_cert_expiry: permit.agt_cert_expiry
+            },
+            gas_readings: {
+              o2_pct: permit.gas_test.o2_pct,
+              lel_pct: permit.gas_test.lel_pct,
+              h2s_ppm: permit.gas_test.h2s_ppm,
+              co_ppm: permit.gas_test.co_ppm,
+              bump_test_passed: permit.gas_test.bump_test_passed
+            },
+            deterministic_rule_trace: res.violations.map((v) => ({ code: v.code, severity: v.severity }))
+          };
+          iapPre.textContent = JSON.stringify(payload, null, 2);
+          iapBox.hidden = false;
+        }
         return { permit, res };
       }
 
@@ -867,9 +971,36 @@
         document.getElementById("wizRescue").checked = false;
         document.getElementById("gasBump").checked = true;
         document.getElementById("gasO2").value = "18.9";
-        document.getElementById("gasLel").value = "1.4";
-        document.getElementById("gasH2s").value = "18.5";
+        document.getElementById("gasLel").value = "12.0";
+        document.getElementById("gasH2s").value = "15.0";
         document.getElementById("gasCo").value = "4.0";
+        runWizard();
+        runGas();
+        document.getElementById("wizResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      
+      document.getElementById("demoCertBtn").addEventListener("click", () => {
+        setDefaultTimes();
+        document.getElementById("wizPermitId").value = "PTW-HW-DEMO-AR-CERT-002";
+        document.getElementById("wizPermitType").value = "hot_work";
+        document.getElementById("gasPermitType").value = "hot_work";
+        document.getElementById("wizWprCert").value = "2024-06-30";
+        document.getElementById("wizAgtCert").value = "2024-08-15";
+        document.getElementById("wizSigIssuer").checked = true;
+        document.getElementById("wizSigWpr").checked = true;
+        document.getElementById("wizSigAgt").checked = true;
+        document.getElementById("wizFireWatch").checked = true;
+        document.getElementById("wizIsoReq").checked = true;
+        document.getElementById("wizLotoVer").checked = true;
+        document.getElementById("wizSimops").checked = false;
+        document.getElementById("wizSimopsApp").checked = false;
+        document.getElementById("wizRescue").checked = false;
+        document.getElementById("gasBump").checked = true;
+        document.getElementById("gasO2").value = "٢٠٫٩";
+        document.getElementById("gasLel").value = "٠٫٠";
+        document.getElementById("gasH2s").value = "٠٫٠";
+        document.getElementById("gasCo").value = "٠٫٠";
         runWizard();
         runGas();
         document.getElementById("wizResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -920,6 +1051,8 @@
         document.getElementById("gasCo").value = "0.0";
         renderWaiting("wizResult");
         renderWaiting("gasResult");
+        const iapBox = document.getElementById("iapPayloadBox");
+        if (iapBox) iapBox.hidden = true;
       });
 
       document.getElementById("runWizardBtn").addEventListener("click", runWizard);
