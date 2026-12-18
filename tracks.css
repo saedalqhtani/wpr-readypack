@@ -1,0 +1,170 @@
+/* ============================================================
+   WPR NEXORA — TWO-TRACK PORTALS (Track 1 Corporate Adoption · Track 2 B2B Commerce)
+   ============================================================ */
+.track-chip {
+  display: inline-block;
+  margin-bottom: 0.75rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--gold-border);
+  border-radius: 999px;
+  background: var(--gold-tint);
+  color: var(--gold-bright);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.track-grid-4 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+@media (min-width: 640px) {
+  .track-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1080px) {
+  .track-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+.track-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+}
+
+.pathway-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.pathway-card .price-list { flex: 1 1 auto; }
+.pathway-card .btn-primary { margin-top: 1rem; align-self: flex-start; }
+.pathway-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--gold);
+  background: var(--obsidian);
+  color: var(--gold-bright);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+.pathway-card.featured-path {
+  border-color: var(--gold);
+  box-shadow: 0 12px 32px rgba(7, 11, 18, 0.12);
+}
+.meeting-callout .hero-ctas { margin-top: 1rem; }
+
+/* ROI calculator */
+.roi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+@media (min-width: 860px) {
+  .roi-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); }
+}
+.roi-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.roi-inputs input { font-family: var(--font-mono); }
+.roi-results {
+  background: var(--obsidian);
+  color: var(--text-light);
+  border: 1px solid var(--gold-border);
+}
+.section .roi-results:hover { border-color: var(--gold); }
+.roi-result-main span {
+  display: block;
+  color: var(--text-light-muted);
+  font-size: 0.92rem;
+}
+.roi-big {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--gold-bright);
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.roi-kpis {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+@media (min-width: 560px) {
+  .roi-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.roi-kpis > div {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid var(--line-dark);
+  border-radius: var(--radius-sm);
+  background: var(--obsidian-soft);
+}
+.roi-kpis span {
+  display: block;
+  color: var(--text-light-soft);
+  font-size: 0.82rem;
+}
+.roi-kpis strong {
+  display: block;
+  font-family: var(--font-mono);
+  color: var(--text-light);
+  font-size: 1.15rem;
+  font-variant-numeric: tabular-nums;
+}
+.roi-formula {
+  margin: 0.9rem 0 0;
+  color: var(--ink-600);
+  font-size: 0.84rem;
+  overflow-wrap: anywhere;
+}
+.roi-results .roi-formula { color: var(--text-light-soft); }
+.roi-results .modal-note { color: var(--text-light-muted); }
+.roi-results .hero-ctas { margin-top: 1rem; }
+
+/* FAQ */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.faq-item {
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  background: var(--white);
+  padding: 0.2rem 1.1rem;
+}
+.faq-item summary {
+  cursor: pointer;
+  padding: 0.75rem 0;
+  font-weight: 600;
+  color: var(--ink-950);
+}
+.faq-item p {
+  margin: 0 0 0.9rem;
+  color: var(--ink-600);
+}
+
+/* Home: two-track chooser */
+.track-chooser {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.1rem;
+}
+@media (min-width: 820px) {
+  .track-chooser { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.track-chooser .card { display: flex; flex-direction: column; }
+.track-chooser .card p { flex: 1 1 auto; }
+.track-chooser .btn-primary,
+.track-chooser .btn-secondary { align-self: flex-start; margin-top: 0.75rem; }
