@@ -1048,3 +1048,159 @@ pre {
     width: 100%;
   }
 }
+
+
+/* ============================================================
+   ENTERPRISE DOSSIER — BOARDROOM TABLES & CALLOUTS
+   ============================================================ */
+.dossier-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid var(--line-light);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.dossier-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+  min-width: 580px;
+}
+
+.dossier-table thead th {
+  background: var(--obsidian);
+  color: var(--gold-bright);
+  text-align: start;
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  border-bottom: 2px solid var(--gold);
+}
+
+.dossier-table tbody td {
+  padding: 0.8rem 1rem;
+  border-bottom: 1px solid var(--line-light);
+  color: var(--ink-800);
+  vertical-align: top;
+}
+
+.dossier-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.dossier-table tbody tr:nth-child(even) {
+  background: var(--ivory);
+}
+
+.dossier-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+  color: var(--ink-950);
+  white-space: nowrap;
+}
+
+.dossier-badge {
+  display: inline-block;
+  padding: 0.2rem 0.55rem;
+  border-radius: 4px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.dossier-badge-fact {
+  background: var(--emerald-bg);
+  color: var(--emerald);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.dossier-badge-assumption {
+  background: rgba(217, 119, 6, 0.14);
+  color: #92400e;
+  border: 1px solid rgba(217, 119, 6, 0.35);
+}
+
+.dossier-callout {
+  background: var(--obsidian-soft);
+  color: var(--text-light);
+  border: 1px solid var(--gold-border);
+  border-inline-start: 4px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.25rem 1.4rem;
+  margin-top: 1.5rem;
+}
+
+.dossier-callout h3 {
+  margin: 0 0 0.5rem;
+  color: var(--gold-bright);
+  font-size: 1rem;
+}
+
+.dossier-callout p {
+  margin: 0;
+  color: var(--text-light-muted);
+  font-size: 0.9rem;
+}
+
+.dossier-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.dossier-kpi {
+  background: var(--white);
+  border: 1px solid var(--line-light);
+  border-top: 3px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 1.1rem 1.2rem;
+}
+
+.dossier-kpi strong {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 1.45rem;
+  color: var(--ink-950);
+  line-height: 1.2;
+}
+
+.dossier-kpi span {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: 0.84rem;
+  color: var(--ink-600);
+}
+
+.dossier-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 760px) {
+  .dossier-grid-2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media print {
+  .topbar, .hero-ctas, .modal-backdrop, .btn-primary, .btn-secondary, .btn-paypal, .btn-ghost {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #0a101d;
+  }
+  .hero, .dossier-callout, .footer {
+    background: #ffffff !important;
+    color: #0a101d !important;
+    border-color: #cbd5e1 !important;
+  }
+  .hero h1, .hero-lead, .dossier-callout h3, .dossier-callout p {
+    color: #0a101d !important;
+  }
+}
