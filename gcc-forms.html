@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WPR NEXORA — GCC Industrial Field Readiness Forms v1.1</title>
+  <meta name="description" content="5 bilingual AR/EN GCC industrial safety field readiness forms: Confined Space, Hot Work & Fire Watch, Excavation, LOTO Energy Isolation, and SIMOPS Shift Handover.">
+  <style>
+    :root {
+      --bg: #0b1524;
+      --card: #122138;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #2c4466;
+      --accent: #38bdf8;
+      --warn-bg: #451a03;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0.9rem 1rem 2.5rem;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.55rem 0.95rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #172b47;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+    }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .gov-banner {
+      margin: 1rem 0;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--warn-bg);
+      border: 1px solid var(--warn);
+      color: #fef3c7;
+      font-size: 0.88rem;
+    }
+    .form-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      margin-bottom: 1.25rem;
+      break-inside: avoid;
+    }
+    .form-card h2 {
+      margin: 0 0 0.3rem;
+      font-size: 1.15rem;
+      color: var(--accent);
+    }
+    .form-meta {
+      margin: 0 0 0.85rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .chk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+      padding: 0.55rem 0.65rem;
+      border-radius: 8px;
+      background: #0e1c30;
+      border: 1px solid var(--border);
+      margin-bottom: 0.45rem;
+      cursor: pointer;
+    }
+    .chk-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      flex-shrink: 0;
+      accent-color: var(--accent);
+    }
+    .en-sub {
+      display: block;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+    @media print {
+      .top-actions { display: none; }
+      body { background: #ffffff; color: #000000; }
+      .form-card, .chk-item, .gov-banner { background: #ffffff; color: #000000; border-color: #333333; }
+      .en-sub, .form-meta { color: #333333; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <strong>WPR NEXORA — GCC Field Readiness Forms v1.1</strong>
+        <span class="en-sub">5 نماذج جاهزية ميدانية خليجية ثنائية اللغة (عربي / إنجليزي)</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-primary" type="button" id="printFormsBtn">طباعة / Print PDF</button>
+        <a class="btn" href="field-app.html">Offline Field App</a>
+        <a class="btn" href="index.html">Storefront</a>
+      </div>
+    </header>
+
+    <div class="gov-banner">
+      <strong>حوكمة السلامة / Safety Governance:</strong> قوائم تحقق جاهزية أصلية متوافقة مع معايير ISO 45001 / OSHA 1910 لبيئة العمل الخليجية — لا تنسخ نصوصاً حصرية لأي شركة ولا تدّعي اعتماداً رسمياً من أي جهة، ولا تحل محل إجراءات تصاريح العمل المعتمدة في الموقع. ممولة 100% من المنشأة.
+    </div>
+
+    <section class="form-card" id="form-cse">
+      <h2>1. جاهزية دخول الأماكن المغلقة | Confined Space Entry Readiness (PTW-CSE)</h2>
+      <p class="form-meta">Mandatory before crossing any confined space entry plane.</p>
+      <label class="chk-item"><input type="checkbox"><span>فحص الغازات (أعلى/وسط/أسفل): O2 بين 19.5%-23.5%، LEL = 0.0% تماماً، H2S أقل من 10ppm، CO أقل من 25ppm.<span class="en-sub">Stratified AGT gas test passed: O2 19.5–23.5%, LEL strictly 0.0%, H2S &lt; 10 ppm, CO &lt; 25 ppm.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>عزل إيجابي كامل لجميع الخطوط ومصادر الطاقة (Blinding / Double Block &amp; Bleed / LOTO).<span class="en-sub">Positive physical isolation &amp; LOTO zero-energy verified on all connected lines.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>تشغيل التهوية القسرية المستمرة من مصدر هواء نقي خالٍ من العوادم.<span class="en-sub">Continuous forced mechanical ventilation active from clean air intake.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>تعيين مراقب خارجي متفرغ تماماً (Hole Watch) مع سجل دخول وخروج مفعّل واتصال لاسلكي آمن.<span class="en-sub">Dedicated Hole Watch posted with active entry/exit tally log and tested intrinsically safe radio.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>جاهزية معدات الإنقاذ غير التداخلي (حامل ثلاثي وحزام إنقاذ) وإبلاغ فريق الطوارئ بالموقع الدقيق.<span class="en-sub">Non-entry retrieval tripod/harness staged and Emergency Rescue Team notified &amp; on standby.</span></span></label>
+    </section>
+
+    <section class="form-card" id="form-hw">
+      <h2>2. جاهزية العمل الساخن ومراقب الحريق | Hot Work &amp; Fire Watch (PTW-HW)</h2>
+      <p class="form-meta">Welding, cutting, grinding, or spark-producing activities.</p>
+      <label class="chk-item"><input type="checkbox"><span>فحص غاز مستمر يؤكد أن نسبة الغازات القابلة للاشتعال LEL = 0.0% قبل وأثناء العمل.<span class="en-sub">Continuous gas testing confirms LEL = 0.0% before and throughout hot work.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>إزالة أو تغطية جميع المواد القابلة للاشتعال ضمن نطاق 11 متراً (35 قدماً) ببطانيات مقاومة للحريق.<span class="en-sub">Combustibles cleared within 11m (35 ft) or shielded with certified fire-retardant blankets.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>إغلاق المصارف والفتحات المجاورة لمنع تسرب الشرر إلى خطوط التصريف.<span class="en-sub">Nearby process drains, sumps, and openings sealed against sparks and slag.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>تعيين مراقب حريق متفرغ ومجهز بطفايات مفحوصة، يستمر 30–60 دقيقة بعد انتهاء العمل.<span class="en-sub">Dedicated trained Fire Watch with inspected extinguishers, remaining 30–60 min post-work.</span></span></label>
+    </section>
+
+    <section class="form-card" id="form-exc">
+      <h2>3. جاهزية الحفر والمرافق الأرضية | Excavation &amp; Underground Utilities (PTW-EXC)</h2>
+      <p class="form-meta">Mechanical or manual trenching and ground disturbance.</p>
+      <label class="chk-item"><input type="checkbox"><span>مراجعة المخططات التنفيذية وإجراء مسح كهرومغناطيسي لكشف الكابلات والأنابيب المدفونة.<span class="en-sub">As-built drawings reviewed and electromagnetic underground cable/pipe scan completed.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>تنفيذ حفر استكشافي يدوي (Trial Pits) قبل استخدام المعدات الثقيلة قرب أي مرفق أرضي.<span class="en-sub">Hand-dug trial pits completed before mechanical excavation near any utility corridor.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>تطبيق التدعيم أو التدرج للحفريات بعمق 1.2 متر فأكثر، وتوفير سلالم خروج ضمن مسافة 7.5 متراً.<span class="en-sub">Shoring/sloping verified for depth &gt;= 1.2m; safe ladder/ramp egress within 7.5m (25 ft).</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>إبعاد ناتج الحفر والمعدات الثقيلة لمسافة لا تقل عن متر واحد من حافة الحفر وفحص الغازات.<span class="en-sub">Spoil piles &amp; heavy plant set back &gt;= 1.0m from edge; gas test passed for deep trenches.</span></span></label>
+    </section>
+
+    <section class="form-card" id="form-loto">
+      <h2>4. جاهزية عزل الطاقة | LOTO / Energy Isolation Readiness (PTW-LOTO)</h2>
+      <p class="form-meta">Electrical, mechanical, hydraulic, pneumatic, thermal, and stored energy control.</p>
+      <label class="chk-item"><input type="checkbox"><span>حصر وتحديد جميع نقاط ومصادر الطاقة المرتبطة بالمعدة في مخطط العزل.<span class="en-sub">All electrical, process, hydraulic, pneumatic, and gravity energy sources mapped.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>تركيب الأقفال الشخصية وبطاقات التحذير من قِبل كل عامل متأثر بالمهمة وتوثيق صندوق الأقفال.<span class="en-sub">Personal locks &amp; danger tags applied by every affected worker; lockbox log signed.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>تفريغ الطاقة المخزنة (الضغط، المكثفات، النوابض) وتنفيذ اختبار التحقق الصفري (Try-Before-Touch).<span class="en-sub">Stored energy bled/discharged and physical zero-energy Try-Before-Touch test verified.</span></span></label>
+    </section>
+
+    <section class="form-card" id="form-simops">
+      <h2>5. جاهزية تداخل الأعمال وتسليم الوردية | SIMOPS Shift Handover (PTW-SIMOPS)</h2>
+      <p class="form-meta">Simultaneous operations coordination and 12-hour shift transition.</p>
+      <label class="chk-item"><input type="checkbox"><span>حصر كافة التصاريح النشطة المجاورة (عمل ساخن، رفع، تصوير إشعاعي، أماكن مغلقة) ضمن 30 متراً.<span class="en-sub">All adjacent active permits within 30m mapped on the area SIMOPS board.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>فصل الأعمال المتعارضة زمنياً أو مكانياً مع وجود موافقة SIMOPS مكتوبة وموقعة.<span class="en-sub">Conflicting tasks separated in time/space with signed SIMOPS coordination approval.</span></span></label>
+      <label class="chk-item"><input type="checkbox"><span>جولة ميدانية مشتركة بين المستلم المغادر والقادم لتسليم العزولات وإعادة فحص الغاز قبل الاستئناف.<span class="en-sub">Joint outgoing/incoming WPR walkdown of open isolations and fresh gas re-test logged.</span></span></label>
+    </section>
+  </div>
+  <script>
+    document.getElementById("printFormsBtn").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>

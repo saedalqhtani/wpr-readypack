@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WPR NEXORA — Worker Relief &amp; Toolbox Cards (5 Languages)</title>
+  <meta name="description" content="Employer-funded multilingual Worker Relief, Dignity, Stop-Work Authority, and 3-Minute Toolbox Talks cards in Arabic, English, Urdu, Hindi, and Tagalog.">
+  <style>
+    :root {
+      --bg: #0b1524;
+      --card: #122138;
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: #2c4466;
+      --accent: #38bdf8;
+      --green: #16a34a;
+      --green-bg: #052e16;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      line-height: 1.55;
+      overflow-x: clip;
+    }
+    .wrap {
+      width: 100%;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0.9rem 1rem 2.5rem;
+    }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      padding-bottom: 0.85rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      padding: 0.55rem 0.9rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #172b47;
+      color: var(--text);
+      text-decoration: none;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #082f49; border-color: var(--accent); }
+    .top-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .dignity-bar {
+      margin: 1rem 0;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--green-bg);
+      border: 1px solid var(--green);
+      color: #dcfce7;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin: 1rem 0;
+    }
+    .lang-btn {
+      min-height: 46px;
+      padding: 0.55rem 0.9rem;
+      border-radius: 9px;
+      border: 2px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .lang-btn.active {
+      background: #0284c7;
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+    .deck {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 720px) {
+      .deck { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem;
+      break-inside: avoid;
+    }
+    .card-tag {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      background: #1e3a5f;
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .card h2 {
+      margin: 0 0 0.5rem;
+      font-size: 1.08rem;
+    }
+    .card ul {
+      margin: 0.4rem 0 0;
+      padding-inline-start: 1.2rem;
+    }
+    .card li { margin-bottom: 0.4rem; }
+    .lang-section[hidden] { display: none; }
+    @media print {
+      .top-actions, .lang-bar { display: none; }
+      body { background: #ffffff; color: #000000; }
+      .card, .dignity-bar { background: #ffffff; color: #000000; border-color: #333333; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div>
+        <strong>WPR NEXORA — Worker Relief &amp; 3-Minute Toolbox Cards</strong>
+        <div>AR · EN · UR · HI · TL (5 Languages)</div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-primary" type="button" id="printCardsBtn">طباعة البطاقات / Print Deck</button>
+        <a class="btn" href="field-app.html">Offline Field App</a>
+        <a class="btn" href="index.html">Storefront</a>
+      </div>
+    </header>
+
+    <div class="dignity-bar">
+      100% Employer-Funded Worker Protection · Zero Financial Burden on Workers · Zero Punitive Surveillance · Unconditional Stop-Work Authority
+    </div>
+
+    <div class="lang-bar" role="tablist" aria-label="Card Language">
+      <button class="lang-btn active" type="button" data-lang="ar">العربية (AR)</button>
+      <button class="lang-btn" type="button" data-lang="en">English (EN)</button>
+      <button class="lang-btn" type="button" data-lang="ur">اردو (UR)</button>
+      <button class="lang-btn" type="button" data-lang="hi">हिन्दी (HI)</button>
+      <button class="lang-btn" type="button" data-lang="tl">Tagalog (TL)</button>
+      <button class="lang-btn" type="button" data-lang="all">All 5 Languages (Print)</button>
+    </div>
+
+    <!-- ARABIC (AR) -->
+    <section class="lang-section" data-section="ar" lang="ar" dir="rtl">
+      <div class="deck">
+        <article class="card">
+          <span class="card-tag">العربية · راحة العمال والترطيب</span>
+          <h2>الترطيب والظل ودورات الراحة الحرارية</h2>
+          <ul>
+            <li>اشرب كوب ماء بارد (250 مل) كل 15–20 دقيقة قبل أن تشعر بالعطش — المياه والظل حق مجاني توفره المنشأة بالكامل.</li>
+            <li>التزم بدورات الراحة في الظل عند ارتفاع الحرارة، وراقب زميلك (نظام الرفيق) بحثاً عن الدوخة أو التقلصات أو التوقف عن التعرق.</li>
+            <li>إذا شعرت بأي إرهاق حراري: توقف فوراً، انتقل للظل، برّد جسمك، وأبلغ المشرف أو المسعف دون أي تردد.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">العربية · الكرامة وصلاحية إيقاف العمل</span>
+          <h2>صلاحية إيقاف العمل دون أي مساءلة</h2>
+          <ul>
+            <li>لكل عامل الحق والواجب الكامل في إيقاف أي عمل غير آمن فوراً دون خوف من أي عقوبة أو خصم.</li>
+            <li>لا تبدأ أي عمل خطير بدون تصريح عمل ساري المفعول، وفحص غاز حديث، وعزل طاقة مُتحقَّق منه.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">العربية · إيجاز 3 دقائق — H2S والغازات</span>
+          <h2>إيجاز 3 دقائق: الوعي بغاز كبريتيد الهيدروجين (H2S)</h2>
+          <ul>
+            <li>غاز H2S سام جداً وقد يُفقدك حاسة الشم سريعاً؛ اعتمد دائماً على جهاز كشف الغاز المعاير وليس على الشم.</li>
+            <li>عند سماع إنذار الغاز: أوقف العمل فوراً، احبس نفسك إن أمكن، وتحرك عمودياً على اتجاه الريح (Crosswind) ثم عكس الريح (Upwind) لنقطة التجمع.</li>
+            <li>لا تحاول أبداً إنقاذ زميل سقط في منطقة غاز بدون جهاز تنفس SCBA وفريق الإنقاذ المختص.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">العربية · إيجاز 3 دقائق — الأماكن المغلقة و LOTO</span>
+          <h2>إيجاز 3 دقائق: الأماكن المغلقة وعزل الطاقة</h2>
+          <ul>
+            <li>تأكد من وجود المراقب الخارجي المتفرغ عند الفتحة طوال الوقت قبل الدخول.</li>
+            <li>ضع قفلك الشخصي وبطاقتك على نقطة العزل وتأكد من الاختبار الصفري للطاقة قبل لمس أي معدة.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- ENGLISH (EN) -->
+    <section class="lang-section" data-section="en" lang="en" dir="ltr" hidden>
+      <div class="deck">
+        <article class="card">
+          <span class="card-tag">English · Worker Relief &amp; Hydration</span>
+          <h2>Hydration, Shade &amp; Heat-Stress Rest Cycles</h2>
+          <ul>
+            <li>Drink 250 ml of cool water every 15–20 minutes before feeling thirsty — cool water, electrolytes, and shaded rest areas are 100% employer-provided.</li>
+            <li>Follow mandatory work/rest cycles in high heat and watch your buddy for dizziness, cramps, confusion, or nausea.</li>
+            <li>If you feel heat symptoms: stop immediately, move to shade, cool down, and notify the supervisor or medic right away.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">English · Dignity &amp; Stop-Work Authority</span>
+          <h2>Unconditional Stop-Work Authority (Zero Retaliation)</h2>
+          <ul>
+            <li>Every worker has the full right and duty to STOP any unsafe job immediately with zero penalty or retaliation.</li>
+            <li>Never start hazardous work without a valid signed permit, fresh calibrated gas test, and verified energy isolation.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">English · 3-Minute Toolbox Talk — H2S</span>
+          <h2>3-Minute Talk: H2S &amp; Toxic Gas Awareness</h2>
+          <ul>
+            <li>H2S is deadly and rapidly paralyzes your sense of smell — trust your calibrated gas monitor, never your nose.</li>
+            <li>On any gas alarm: stop work immediately, check the windsock, and evacuate crosswind then upwind to the muster point.</li>
+            <li>Never attempt an unequipped rescue into a gas zone — alert the trained SCBA Rescue Team immediately.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">English · 3-Minute Toolbox Talk — CSE &amp; LOTO</span>
+          <h2>3-Minute Talk: Confined Space &amp; LOTO</h2>
+          <ul>
+            <li>Never cross a confined space portal unless the dedicated Hole Watch, tally log, ventilation, and gas test (LEL 0%) are verified.</li>
+            <li>Apply your own personal lock &amp; tag and verify zero-energy (Try-Before-Touch) before working on isolated equipment.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- URDU (UR) -->
+    <section class="lang-section" data-section="ur" lang="ur" dir="rtl" hidden>
+      <div class="deck">
+        <article class="card">
+          <span class="card-tag">اردو · گرمی سے بچاؤ اور آرام</span>
+          <h2>پانی، سایہ اور گرمی میں آرام کے وقفے</h2>
+          <ul>
+            <li>پیاس لگنے سے پہلے ہر 15–20 منٹ میں ٹھنڈا پانی (250 ملی لیٹر) پئیں — ٹھنڈا پانی اور سایہ دار آرام گاہ کمپنی کی ذمہ داری اور بالکل مفت ہے۔</li>
+            <li>شدید گرمی میں آرام کے وقفوں پر عمل کریں اور اپنے ساتھی کارکن میں چکر، تھکاوٹ یا متلی کی علامات پر نظر رکھیں۔</li>
+            <li>گرمی لگنے پر فوراً کام روکیں، سائے میں جائیں اور سپروائزر یا میڈیک کو اطلاع دیں۔</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">اردو · کام روکنے کا اختیار</span>
+          <h2>غیر محفوظ کام روکنے کا مکمل حق (بغیر کسی سزا کے)</h2>
+          <ul>
+            <li>ہر کارکن کو بغیر کسی خوف یا سزا کے غیر محفوظ کام فوراً روکنے کا پورا حق حاصل ہے۔</li>
+            <li>درست پرمٹ، تازہ گیس ٹیسٹ اور LOTO تصدیق کے بغیر کوئی خطرناک کام شروع نہ کریں۔</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">اردو · 3 منٹ ٹول باکس ٹاک — H2S</span>
+          <h2>3 منٹ بریفنگ: H2S گیس سے حفاظت</h2>
+          <ul>
+            <li>H2S زہریلی گیس ہے جو سونگھنے کی حس ختم کر دیتی ہے؛ ہمیشہ کیلیبریٹڈ گیس ڈیٹیکٹر پر بھروسہ کریں۔</li>
+            <li>الارم بجنے پر فوراً کام چھوڑیں، ہوا کی سمت دیکھیں اور ہوا کے مخالف سمت (Crosswind / Upwind) محفوظ جگہ پر جائیں۔</li>
+            <li>بغیر SCBA اور ریسکیو ٹیم کے کبھی گیس والے علاقے میں داخل نہ ہوں۔</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">اردو · 3 منٹ ٹول باکس ٹاک — بند جگہ اور LOTO</span>
+          <h2>3 منٹ بریفنگ: بند جگہ (Confined Space) اور LOTO</h2>
+          <ul>
+            <li>ہول واچ، وینٹیلیشن اور 0% LEL گیس ٹیسٹ کی تصدیق کے بغیر بند جگہ میں داخل نہ ہوں۔</li>
+            <li>مشین پر کام سے پہلے اپنا ذاتی تالا (Lock &amp; Tag) لگائیں اور زیرو انرجی ٹیسٹ یقینی بنائیں۔</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- HINDI (HI) -->
+    <section class="lang-section" data-section="hi" lang="hi" dir="ltr" hidden>
+      <div class="deck">
+        <article class="card">
+          <span class="card-tag">हिन्दी · श्रमिक राहत और हाइड्रेशन</span>
+          <h2>पानी, छाया और गर्मी में आराम चक्र</h2>
+          <ul>
+            <li>प्यास लगने से पहले हर 15–20 मिनट में 250 ml ठंडा पानी पिएं — ठंडा पानी, इलेक्ट्रोलाइट्स और छायादार विश्राम स्थल 100% कंपनी द्वारा निःशुल्क उपलब्ध हैं।</li>
+            <li>अधिक गर्मी में कार्य/आराम चक्र का पालन करें और अपने साथी में चक्कर, ऐंठन या थकान के लक्षण देखें।</li>
+            <li>गर्मी के लक्षण दिखने पर तुरंत काम रोकें, छाया में जाएं और सुपरवाइजर या मेडिकल टीम को बताएं।</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">हिन्दी · काम रोकने का अधिकार</span>
+          <h2>बिना किसी दंड के असुरक्षित कार्य रोकने का अधिकार</h2>
+          <ul>
+            <li>प्रत्येक श्रमिक को बिना किसी डर या दंड के असुरक्षित कार्य तुरंत रोकने का पूरा अधिकार और कर्तव्य है।</li>
+            <li>वैध परमिट, ताजा गैस टेस्ट और LOTO सत्यापन के बिना कोई भी जोखिम भरा कार्य शुरू न करें।</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">हिन्दी · 3-मिनट टूलबॉक्स टॉक — H2S</span>
+          <h2>3-मिनट चर्चा: H2S और जहरीली गैस सुरक्षा</h2>
+          <ul>
+            <li>H2S घातक गैस है और सूंघने की क्षमता तुरंत खत्म कर सकती है — हमेशा कैलिब्रेटेड गैस डिटेक्टर पर भरोसा करें।</li>
+            <li>गैस अलार्म बजने पर तुरंत काम रोकें, हवा की दिशा जांचें और Crosswind फिर Upwind दिशा में असेंबली पॉइंट पर जाएं।</li>
+            <li>बिना SCBA और प्रशिक्षित रेस्क्यू टीम के कभी गैस क्षेत्र में बचाव के लिए प्रवेश न करें।</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">हिन्दी · 3-मिनट टूलबॉक्स टॉक — CSE और LOTO</span>
+          <h2>3-मिनट चर्चा: कन्फाइंड स्पेस और LOTO</h2>
+          <ul>
+            <li>समर्पित होल वॉच, वेंटिलेशन और 0% LEL गैस टेस्ट के बिना कन्फाइंड स्पेस में प्रवेश न करें।</li>
+            <li>उपकरण पर काम करने से पहले अपना व्यक्तिगत लॉक व टैग लगाएं और जीरो-एनर्जी जांच अवश्य करें।</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- TAGALOG (TL) -->
+    <section class="lang-section" data-section="tl" lang="tl" dir="ltr" hidden>
+      <div class="deck">
+        <article class="card">
+          <span class="card-tag">Tagalog · Pahinga at Tubig ng Manggagawa</span>
+          <h2>Hydration, Lilim at Oras ng Pahinga sa Init</h2>
+          <ul>
+            <li>Uminom ng 250 ml malamig na tubig kada 15–20 minuto bago pa mauhaw — ang malamig na tubig, electrolytes, at lilim ay 100% libreng sagot ng kumpanya.</li>
+            <li>Sundin ang work/rest cycle sa matinding init at bantayan ang kasamahan kung may pagkahilo, pulikat, o panghihina.</li>
+            <li>Kapag nakaramdam ng heat stress: huminto agad, pumunta sa lilim, magpalamig, at ipaalam agad sa supervisor o medic.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">Tagalog · Stop-Work Authority</span>
+          <h2>Karapatang Magpahinto ng Hindi Ligtas na Trabaho</h2>
+          <ul>
+            <li>Bawat manggagawa ay may buong karapatan at tungkulin na IHINTO agad ang hindi ligtas na trabaho nang walang parusa o gantimpala.</li>
+            <li>Huwag magsimula ng delikadong trabaho nang walang balidong permit, bagong gas test, at beripikadong LOTO.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">Tagalog · 3-Minutong Toolbox Talk — H2S</span>
+          <h2>3-Minutong Paalala: Kaligtasan sa H2S Gas</h2>
+          <ul>
+            <li>Ang H2S ay nakamamatay at mabilis makawala ng pang-amoy — laging magtiwala sa calibrated gas detector, hindi sa pang-amoy.</li>
+            <li>Kapag tumunog ang gas alarm: huminto agad, tingnan ang windsock, at lumikas nang crosswind pagkatapos upwind papunta sa muster point.</li>
+            <li>Huwag pumasok para mag-rescue sa gas area nang walang SCBA at sinanay na Rescue Team.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <span class="card-tag">Tagalog · 3-Minutong Toolbox Talk — CSE &amp; LOTO</span>
+          <h2>3-Minutong Paalala: Confined Space at LOTO</h2>
+          <ul>
+            <li>Huwag pumasok sa confined space nang walang nakatalagang Hole Watch, bentilasyon, at 0% LEL gas test.</li>
+            <li>Ikabit ang sariling personal lock &amp; tag at tiyakin ang zero-energy (Try-Before-Touch) bago hawakan ang kagamitan.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll(".lang-btn");
+      const sections = document.querySelectorAll(".lang-section");
+      buttons.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.getAttribute("data-lang");
+          buttons.forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          sections.forEach((sec) => {
+            sec.hidden = target !== "all" && sec.getAttribute("data-section") !== target;
+          });
+        });
+      });
+      document.getElementById("printCardsBtn").addEventListener("click", () => window.print());
+    })();
+  </script>
+</body>
+</html>
