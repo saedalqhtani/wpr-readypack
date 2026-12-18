@@ -27,7 +27,7 @@
       hero_gov: "Independence & governance notice: WPR NEXORA is an independent pre-permit readiness and safety-support tool. It claims no official endorsement from Saudi Aramco or SABIC, grants no WPR/AGT certification, and never replaces calibrated gas detectors or the approved permit procedures at the client's site.",
       snap_kicker: "Why Contractors Buy",
       snap_title: "Pre-Permit Readiness in 10 Minutes",
-      snap_1: "Deterministic fail-closed check rejects missing, non-numeric or out-of-range readings — 26/26 safety tests passed.",
+      snap_1: "Deterministic fail-closed check rejects missing, non-numeric or out-of-range readings — 52/52 safety tests passed.",
       snap_2: "Works 100% offline with no IT-system integration.",
       snap_3: "Briefings and worker relief cards in Arabic, English, Urdu, Hindi and Tagalog.",
       snap_4: "Zero cost to the worker — purchased by the company only.",

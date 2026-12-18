@@ -72,15 +72,43 @@ def _parse_strict_bool(value: Any) -> bool:
     return False
 
 
+ARABIC_DIGIT_MAP = str.maketrans("٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹٫", "01234567890123456789.")
+
+
+def _normalize_numeric_string(raw: str) -> str:
+    return raw.strip().translate(ARABIC_DIGIT_MAP)
+
+
+def _parse_strict_date(value: Any) -> Optional[dt.date]:
+    """Strictly validate YYYY-MM-DD (or exact ISO-8601 datetime) without silent trailing-garbage slicing."""
+    if not isinstance(value, str):
+        return None
+    s = _normalize_numeric_string(value)
+    if not s:
+        return None
+    if len(s) == 10:
+        try:
+            return dt.date.fromisoformat(s)
+        except ValueError:
+            return None
+    if "T" in s or "t" in s:
+        try:
+            return _parse_iso_dt(s).date()
+        except ValueError:
+            return None
+    return None
+
+
 def _parse_strict_number(value: Any) -> Optional[float]:
-    """Return finite float or None. Rejects None, bool, NaN, Inf, and non-numeric strings."""
+    """Return finite float or None. Rejects None, bool, NaN, Inf, underscores, hex, arrays, and non-numeric strings.
+    Normalizes Arabic-Indic (٠-٩), Eastern Arabic-Indic (۰-۹), and Arabic decimal separator (٫)."""
     if value is None or isinstance(value, bool):
         return None
     if isinstance(value, (int, float)):
         fval = float(value)
     elif isinstance(value, str):
-        s = value.strip()
-        if not s:
+        s = _normalize_numeric_string(value)
+        if not s or "_" in s or s.lower().startswith(("0x", "0o", "0b", "+0x", "-0x")):
             return None
         try:
             fval = float(s)
@@ -186,16 +214,15 @@ def validate_permit(
         if not isinstance(cal_due_str, str) or not cal_due_str.strip():
             add_violation("CAL-001", "CRITICAL", "Missing gas detector calibration due date.")
         else:
-            try:
-                cal_due = dt.date.fromisoformat(cal_due_str.strip()[:10])
-                if cal_due < now.date():
-                    add_violation(
-                        "CAL-002",
-                        "CRITICAL",
-                        f"Gas detector calibration EXPIRED on {cal_due.isoformat()}.",
-                    )
-            except ValueError:
+            cal_due = _parse_strict_date(cal_due_str)
+            if cal_due is None:
                 add_violation("CAL-003", "CRITICAL", f"Malformed detector_calibration_due: {cal_due_str}")
+            elif cal_due < now.date():
+                add_violation(
+                    "CAL-002",
+                    "CRITICAL",
+                    f"Gas detector calibration EXPIRED on {cal_due.isoformat()}.",
+                )
 
         if not _parse_strict_bool(gas.get("bump_test_passed")):
             add_violation("CAL-004", "CRITICAL", "Daily gas detector bump test not passed or not recorded.")
@@ -299,6 +326,21 @@ def validate_permit(
             "CRITICAL",
             "Confined Space Entry permit missing verified Rescue Team & Hole Watch standby readiness.",
         )
+
+    # 8. Optional WPR & AGT certificate expiry checks (fail-closed whenever provided)
+    if permit.get("wpr_cert_expiry") is not None and str(permit.get("wpr_cert_expiry")).strip() != "":
+        wpr_exp = _parse_strict_date(permit.get("wpr_cert_expiry"))
+        if wpr_exp is None:
+            add_violation("CERT-WPR-BAD", "CRITICAL", f"Malformed wpr_cert_expiry: {permit.get('wpr_cert_expiry')}")
+        elif wpr_exp < now.date():
+            add_violation("CERT-WPR-EXP", "CRITICAL", f"WPR certificate EXPIRED on {wpr_exp.isoformat()}.")
+
+    if permit.get("agt_cert_expiry") is not None and str(permit.get("agt_cert_expiry")).strip() != "":
+        agt_exp = _parse_strict_date(permit.get("agt_cert_expiry"))
+        if agt_exp is None:
+            add_violation("CERT-AGT-BAD", "CRITICAL", f"Malformed agt_cert_expiry: {permit.get('agt_cert_expiry')}")
+        elif agt_exp < now.date():
+            add_violation("CERT-AGT-EXP", "CRITICAL", f"AGT certificate EXPIRED on {agt_exp.isoformat()}.")
 
     return len(violations) == 0, violations
 

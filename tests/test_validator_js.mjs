@@ -5,6 +5,11 @@ const require = createRequire(import.meta.url);
 const V = require("../toolkit/ptw_validator.js");
 
 const AS_OF = new Date("2026-12-18T09:00:00+03:00");
+let passedCount = 0;
+function check(name, fn) {
+  fn();
+  passedCount += 1;
+}
 
 function validPermit() {
   return {
@@ -32,69 +37,136 @@ function validPermit() {
   };
 }
 
-// 1. Valid permit passes
-{
+check("valid_permit_passes", () => {
   const r = V.validatePermit(validPermit(), AS_OF);
-  assert.equal(r.passed, true, "Valid permit should pass");
+  assert.equal(r.passed, true);
   assert.equal(r.violations.length, 0);
-}
+});
 
-// 2. Bug 1: Cannot bypass mandatory gas testing on hot_work / confined_space
-for (const pt of ["hot_work", "confined_space"]) {
+check("mandatory_gas_bypass_blocked", () => {
+  for (const pt of ["hot_work", "confined_space"]) {
+    const p = validPermit();
+    p.permit_type = pt;
+    p.gas_test.required = false;
+    const r = V.validatePermit(p, AS_OF);
+    assert.equal(r.passed, false);
+    assert.ok(r.violations.some((x) => x.code === "GAS-BYPASS"));
+  }
+});
+
+check("nan_negative_blank_bool_rejected", () => {
+  for (const [k, val] of [["o2_pct", NaN], ["o2_pct", ""], ["o2_pct", "   "], ["lel_pct", -1], ["h2s_ppm", -0.1], ["co_ppm", false], ["o2_pct", Infinity], ["o2_pct", -Infinity]]) {
+    const p = validPermit();
+    p.gas_test[k] = val;
+    const r = V.validatePermit(p, AS_OF);
+    assert.equal(r.passed, false, "Expected fail for " + k + "=" + val);
+  }
+});
+
+check("redteam_array_object_hex_coercion_rejected", () => {
+  for (const bad of [[], [0], [20.9], {}, "0x14", "0b10100", "0o24", "2_0.9"]) {
+    const p = validPermit();
+    p.gas_test.lel_pct = bad;
+    const r = V.validatePermit(p, AS_OF);
+    assert.equal(r.passed, false, "Expected fail for lel_pct=" + JSON.stringify(bad));
+    assert.ok(r.violations.some((x) => x.code === "GAS-LEL"));
+  }
+});
+
+check("redteam_impossible_calendar_dates_and_trailing_garbage_rejected", () => {
+  for (const badDate of ["2027-02-31", "2027-99-99", "2027-04-01GARBAGE", "0", "12/18/2027"]) {
+    const p = validPermit();
+    p.gas_test.detector_calibration_due = badDate;
+    const r = V.validatePermit(p, AS_OF);
+    assert.equal(r.passed, false, "Expected fail for cal=" + badDate);
+    assert.ok(r.violations.some((x) => x.code === "CAL-003"));
+  }
+});
+
+check("redteam_exact_gas_boundaries", () => {
+  const cases = [
+    ["o2_pct", 19.5, true],
+    ["o2_pct", 19.49, false],
+    ["o2_pct", 23.5, true],
+    ["o2_pct", 23.51, false],
+    ["lel_pct", 0.0, true],
+    ["lel_pct", 0.01, false],
+    ["h2s_ppm", 9.99, true],
+    ["h2s_ppm", 10.0, false],
+    ["co_ppm", 24.99, true],
+    ["co_ppm", 25.0, false]
+  ];
+  for (const [k, val, ok] of cases) {
+    const p = validPermit();
+    p.gas_test[k] = val;
+    const r = V.validatePermit(p, AS_OF);
+    assert.equal(r.passed, ok, "Boundary " + k + "=" + val);
+  }
+});
+
+check("redteam_arabic_indic_numerals_normalized", () => {
   const p = validPermit();
-  p.permit_type = pt;
-  p.gas_test.required = false;
+  p.gas_test.o2_pct = "٢٠٫٩";
+  p.gas_test.lel_pct = "٠";
+  p.gas_test.h2s_ppm = "٠٫٠";
+  p.gas_test.co_ppm = "۰";
+  const r = V.validatePermit(p, AS_OF);
+  assert.equal(r.passed, true, "Safe Arabic-Indic readings should pass");
+
+  const p2 = validPermit();
+  p2.gas_test.h2s_ppm = "١٥";
+  const r2 = V.validatePermit(p2, AS_OF);
+  assert.equal(r2.passed, false);
+  assert.ok(r2.violations.some((x) => x.code === "GAS-H2S"));
+});
+
+check("redteam_wpr_agt_cert_expiry", () => {
+  const p = validPermit();
+  p.wpr_cert_expiry = "2026-10-01";
+  p.agt_cert_expiry = "2026-11-15";
   const r = V.validatePermit(p, AS_OF);
   assert.equal(r.passed, false);
-  assert.ok(r.violations.some((x) => x.code === "GAS-BYPASS"), "Missing GAS-BYPASS for " + pt);
-}
+  assert.ok(r.violations.some((x) => x.code === "CERT-WPR-EXP"));
+  assert.ok(r.violations.some((x) => x.code === "CERT-AGT-EXP"));
 
-// 3. Bug 2: NaN, negative, blank, bool gas readings fail closed
-for (const [k, val] of [["o2_pct", NaN], ["o2_pct", ""], ["lel_pct", -1], ["h2s_ppm", -0.1], ["co_ppm", false]]) {
-  const p = validPermit();
-  p.gas_test[k] = val;
-  const r = V.validatePermit(p, AS_OF);
-  assert.equal(r.passed, false, "Expected fail for " + k + "=" + val);
-}
+  const pOk = validPermit();
+  pOk.wpr_cert_expiry = "2027-12-31";
+  pOk.agt_cert_expiry = "2027-12-31";
+  assert.equal(V.validatePermit(pOk, AS_OF).passed, true);
+});
 
-// 4. Bug 3: Confined Space rejects LEL > 0, Hot Work requires Fire Watch, LOTO required
-{
+check("redteam_gas_required_null_parity", () => {
   const p = validPermit();
-  p.permit_type = "confined_space";
-  p.gas_test.lel_pct = 1.0;
-  const r = V.validatePermit(p, AS_OF);
-  assert.equal(r.passed, false);
-  assert.ok(r.violations.some((x) => x.code === "GAS-LEL-ZERO"));
-}
-{
-  const p = validPermit();
-  p.fire_watch_assigned = false;
-  const r = V.validatePermit(p, AS_OF);
-  assert.ok(r.violations.some((x) => x.code === "HW-FIREWATCH-001"));
-}
-{
-  const p = validPermit();
-  p.loto_verified = false;
-  const r = V.validatePermit(p, AS_OF);
-  assert.ok(r.violations.some((x) => x.code === "LOTO-001"));
-}
+  p.gas_test.required = null;
+  assert.equal(V.validatePermit(p, AS_OF).passed, true);
+});
 
-// 5. Bug 4: "false" string is falsy, not-yet-active fails, stale gas test fails
-{
-  const p = validPermit();
-  p.signatures.wpr_receiver = "false";
-  p.gas_test.tested_at = "2026-12-18T05:00:00+03:00";
-  const r = V.validatePermit(p, AS_OF);
-  assert.ok(r.violations.some((x) => x.code === "SIG-002"));
-  assert.ok(r.violations.some((x) => x.code === "GAS-TIME-STALE"));
-}
+check("cse_firewatch_loto_and_stale_checks", () => {
+  const p1 = validPermit();
+  p1.permit_type = "confined_space";
+  p1.gas_test.lel_pct = 1.0;
+  assert.ok(V.validatePermit(p1, AS_OF).violations.some((x) => x.code === "GAS-LEL-ZERO"));
 
-// 6. Heat stress helper
-{
-  const h = V.assessHeatStress(45, 50);
-  assert.equal(h.level, "EXTREME");
-  const bad = V.assessHeatStress("abc", 50);
-  assert.equal(bad.level, "INVALID");
-}
+  const p2 = validPermit();
+  p2.fire_watch_assigned = false;
+  assert.ok(V.validatePermit(p2, AS_OF).violations.some((x) => x.code === "HW-FIREWATCH-001"));
 
-console.log("ALL JS VALIDATOR TESTS PASSED (100%)");
+  const p3 = validPermit();
+  p3.loto_verified = false;
+  assert.ok(V.validatePermit(p3, AS_OF).violations.some((x) => x.code === "LOTO-001"));
+
+  const p4 = validPermit();
+  p4.signatures.wpr_receiver = "false";
+  p4.gas_test.tested_at = "2026-12-18T05:00:00+03:00";
+  const r4 = V.validatePermit(p4, AS_OF);
+  assert.ok(r4.violations.some((x) => x.code === "SIG-002"));
+  assert.ok(r4.violations.some((x) => x.code === "GAS-TIME-STALE"));
+});
+
+check("heat_stress_helper", () => {
+  assert.equal(V.assessHeatStress(45, 50).level, "EXTREME");
+  assert.equal(V.assessHeatStress("abc", 50).level, "INVALID");
+  assert.equal(V.assessHeatStress("٤٥", "٥٠").level, "EXTREME");
+});
+
+console.log("ALL JS VALIDATOR TESTS PASSED (" + passedCount + "/" + passedCount + " = 100%)");

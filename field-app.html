@@ -6,6 +6,10 @@
   <title>WPR NEXORA — Offline Field Readiness App v1.1</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 38 38'%3E%3Cpath d='M19 3L33 8.5V19.2C33 27.1 26.9 33.1 19 35.5C11.1 33.1 5 27.1 5 19.2V8.5L19 3Z' fill='%23070B12' stroke='%23C6A15B' stroke-width='2'/%3E%3Cpath d='M19 13L24 18L19 23L14 18Z' fill='%23C6A15B'/%3E%3C/svg%3E">
   <meta name="description" content="Zero-install offline mobile Permit-to-Work (PTW) pre-check wizard, gas-test threshold sanity checker, and heat-stress worker relief tool by WPR NEXORA.">
+  <link rel="canonical" href="https://saedalqhtani.github.io/wpr-readypack/field-app.html">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WPR NEXORA — Offline Field Readiness App v1.1">
+  <meta property="og:description" content="Zero-install offline mobile Permit-to-Work (PTW) pre-check wizard, fail-closed gas-test threshold checker, and heat-stress worker relief tool.">
   <style>
     :root {
       color-scheme: dark;
@@ -321,6 +325,55 @@
       body { background: #ffffff; color: #000000; }
       .panel, .result-box, .log-entry, .disclaimer { background: #ffffff; color: #000000; border-color: #333333; }
     }
+
+    .demo-bar {
+      margin: 1rem 0 1.15rem;
+      padding: 0.9rem 1rem;
+      border-radius: 10px;
+      background: linear-gradient(135deg, rgba(198, 161, 91, 0.12), rgba(13, 20, 34, 0.95));
+      border: 1px solid var(--gold-border);
+    }
+    .demo-bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-bottom: 0.7rem;
+    }
+    .demo-bar-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.02em;
+    }
+    .demo-bar-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+    .btn-demo-hazard {
+      background: rgba(220, 38, 38, 0.18);
+      border-color: rgba(239, 68, 68, 0.65);
+      color: #fecaca;
+      font-weight: 700;
+    }
+    .btn-demo-hazard:hover {
+      background: rgba(220, 38, 38, 0.32);
+    }
+    .btn-demo-safe {
+      background: rgba(16, 185, 129, 0.18);
+      border-color: rgba(16, 185, 129, 0.65);
+      color: #a7f3d0;
+      font-weight: 700;
+    }
+    .btn-demo-safe:hover {
+      background: rgba(16, 185, 129, 0.32);
+    }
   </style>
 </head>
 <body>
@@ -348,6 +401,18 @@
     <div class="disclaimer" role="alert" data-i18n="safety_disclaimer">
       تنبيه حوكمة وسلامة إلزامي: هذه الأداة للمساعدة الإدارية في الجاهزية قبل التصريح فقط. لا تمنح اعتماد WPR/AGT الرسمي، ولا تغني أبداً عن أجهزة كشف الغاز المعايرة، أو الفحص الميداني الفعلي، أو إجراءات تصاريح العمل المعتمدة في موقع العميل. ممولة 100% من المنشأة — بدون أي تكلفة على العامل أو مراقبة عقابية.
     </div>
+
+    <section class="demo-bar" aria-label="60-Second Executive Live Demo">
+      <div class="demo-bar-head">
+        <span class="demo-bar-title" data-i18n="demo_title">وضع العرض التنفيذي الفوري (60-Second Live Demo — بدون إنترنت)</span>
+        <span class="demo-bar-sub" data-i18n="demo_sub">اختبر محرك السلامة Fail-Closed بضغطة واحدة أمام لجان الفحص</span>
+      </div>
+      <div class="demo-actions">
+        <button id="demoHazardBtn" class="btn btn-demo-hazard" type="button" data-i18n="btn_demo_hazard">تجربة سيناريو خطر H2S (إيقاف فوري)</button>
+        <button id="demoSafeBtn" class="btn btn-demo-safe" type="button" data-i18n="btn_demo_safe">تجربة سيناريو آمن جاهز للتقديم</button>
+        <button id="demoResetBtn" class="btn" type="button" data-i18n="btn_demo_reset">مسح النموذج</button>
+      </div>
+    </section>
 
     <nav class="tabs" aria-label="Field App Modules">
       <button class="tab-btn active" type="button" data-tab="wizard" data-i18n="tab_wizard">1. معالج التصريح</button>
@@ -501,6 +566,11 @@
           app_sub: "تطبيق جاهزية ميداني بدون إنترنت (محلي 100%)",
           back_home: "المتجر الرئيسي",
           safety_disclaimer: "تنبيه حوكمة وسلامة إلزامي: هذه الأداة للمساعدة الإدارية في الجاهزية قبل التصريح فقط. لا تمنح اعتماد WPR/AGT الرسمي، ولا تغني أبداً عن أجهزة كشف الغاز المعايرة، أو الفحص الميداني الفعلي، أو إجراءات تصاريح العمل المعتمدة في موقع العميل. ممولة 100% من المنشأة — بدون أي تكلفة على العامل أو مراقبة عقابية.",
+          demo_title: "وضع العرض التنفيذي الفوري (60-Second Live Demo — بدون إنترنت)",
+          demo_sub: "اختبر محرك السلامة Fail-Closed بضغطة واحدة أمام لجان الفحص",
+          btn_demo_hazard: "تجربة سيناريو خطر H2S (إيقاف فوري)",
+          btn_demo_safe: "تجربة سيناريو آمن جاهز للتقديم",
+          btn_demo_reset: "مسح النموذج",
           tab_wizard: "1. معالج التصريح",
           tab_gas: "2. فحص الغازات",
           tab_heat: "3. الإجهاد الحراري",
@@ -510,6 +580,23 @@
           heat_title: "فحص الإجهاد الحراري وراحة العمال (ممولة 100% من المنشأة)",
           sum_title: "سجل جاهزية الوردية المحلي (محفوظ على جهازك فقط — بدون خادم)",
           sum_privacy: "لا يتم إرسال أي بيانات لأي خادم خارجي. السجل محفوظ محلياً في المتصفح فقط دون أي تتبع أو مراقبة للعمال.",
+          lbl_pid: "رقم التصريح / Permit ID",
+          lbl_ptype: "نوع التصريح / Permit Type",
+          lbl_issue: "وقت الإصدار / Issue Time",
+          lbl_expiry: "وقت الانتهاء (حد أقصى 12 ساعة) / Expiry",
+          chk_issuer: "توقيع مُصدر التصريح (Permit Issuer / Area Authority)",
+          chk_wpr: "توقيع مستلم التصريح (WPR Receiver)",
+          chk_agt: "توقيع فاحص الغاز المعتمد (AGT Signature)",
+          chk_fw: "تعيين مراقب حريق متفرغ (Dedicated Fire Watch — Hot Work)",
+          chk_isoreq: "يتطلب عزل طاقة (Energy Isolation / LOTO Required)",
+          chk_lotover: "تم التحقق الصفري من الطاقة (LOTO Zero-Energy Verified)",
+          chk_simops: "يوجد تداخل أعمال مجاورة (SIMOPS Conflict Flagged)",
+          chk_simops_app: "خطة تنسيق SIMOPS معتمدة وموقعة (SIMOPS Plan Approved)",
+          chk_rescue: "جاهزية فريق الإنقاذ والمراقب الخارجي (Confined Space Rescue Standby)",
+          lbl_cal: "تاريخ انتهاء معايرة الجهاز / Calibration Due",
+          chk_bump: "تم اجتياز اختبار الصدمة اليومي (Daily Bump Test Passed)",
+          lbl_temp: "درجة الحرارة المحيطة (°C) / Ambient Temp",
+          lbl_rh: "الرطوبة النسبية (%) / Relative Humidity",
           btn_run_wiz: "فحص الجاهزية الآن",
           btn_run_gas: "تحقق من قراءات الغاز",
           btn_run_heat: "احسب مؤشر الحرارة ودورة الراحة",
@@ -524,6 +611,11 @@
           app_sub: "Zero-Install Offline Mobile Readiness App (100% On-Device)",
           back_home: "Main Storefront",
           safety_disclaimer: "MANDATORY SAFETY & GOVERNANCE NOTICE: Pre-permit administrative readiness aid ONLY. Does NOT grant official WPR/AGT certification and NEVER replaces calibrated gas detectors, physical field inspection, or official client site PTW procedures. 100% employer-funded — zero worker cost, zero punitive surveillance.",
+          demo_title: "60-Second Executive Live Demo (100% Offline)",
+          demo_sub: "Test the fail-closed life-safety engine in one click during committee review",
+          btn_demo_hazard: "Demo: H2S Hazard (STOP WORK)",
+          btn_demo_safe: "Demo: Compliant Pre-Permit",
+          btn_demo_reset: "Reset Form",
           tab_wizard: "1. Permit Wizard",
           tab_gas: "2. Gas Checker",
           tab_heat: "3. Heat Relief",
@@ -533,6 +625,23 @@
           heat_title: "Heat-Stress & Worker Relief Check (100% Employer-Funded)",
           sum_title: "Local Shift Readiness Log (On-Device Only — Zero Server)",
           sum_privacy: "Zero data leaves this device. Entries are stored locally in your browser only, with zero worker tracking or surveillance.",
+          lbl_pid: "Permit ID",
+          lbl_ptype: "Permit Type",
+          lbl_issue: "Issue Time",
+          lbl_expiry: "Expiry Time (Max 12h Shift)",
+          chk_issuer: "Permit Issuer (Area Authority) Signature",
+          chk_wpr: "Work Permit Receiver (WPR) Signature",
+          chk_agt: "Authorized Gas Tester (AGT) Signature",
+          chk_fw: "Dedicated Fire Watch Assigned (Hot Work)",
+          chk_isoreq: "Energy Isolation / LOTO Required",
+          chk_lotover: "LOTO Zero-Energy Verification Completed",
+          chk_simops: "Adjacent Work Overlap (SIMOPS Conflict Flagged)",
+          chk_simops_app: "Approved & Signed SIMOPS Coordination Plan",
+          chk_rescue: "Confined Space Rescue Team & Hole Watch Standby Ready",
+          lbl_cal: "Gas Detector Calibration Due Date",
+          chk_bump: "Daily Gas Detector Bump Test Passed",
+          lbl_temp: "Ambient Temperature (°C)",
+          lbl_rh: "Relative Humidity (%)",
           btn_run_wiz: "Run Readiness Check",
           btn_run_gas: "Check Gas Thresholds",
           btn_run_heat: "Calculate Heat Index & Rest Cycle",
@@ -545,6 +654,10 @@
         }
       };
 
+      function clearChildren(node) {
+        while (node.firstChild) node.removeChild(node.firstChild);
+      }
+
       function setDefaultTimes() {
         const now = new Date();
         const pad = (n) => String(n).padStart(2, "0");
@@ -554,6 +667,8 @@
         const end = new Date(start.getTime() + 10 * 3600000);
         document.getElementById("wizIssue").value = toLocal(start);
         document.getElementById("wizExpiry").value = toLocal(end);
+        const futureCal = new Date(now.getTime() + 180 * 86400000);
+        document.getElementById("gasCalDue").value = futureCal.toISOString().slice(0, 10);
       }
 
       function applyLang(next) {
@@ -585,17 +700,43 @@
       function renderResult(boxId, res) {
         const box = document.getElementById(boxId);
         box.className = "result-box " + (res.passed ? "pass" : "stop");
-        let html = '<p class="result-title">' + (res.passed ? "PRE-CHECK PASS — جاهزية أولية مقبولة" : "STOP WORK / HOLD — إيقاف فوري") + "</p>";
+        clearChildren(box);
+
+        const title = document.createElement("p");
+        title.className = "result-title";
+        title.textContent = res.passed
+          ? "READY FOR SITE REVIEW — جاهز للمراجعة الميدانية (PRE-CHECK PASS)"
+          : "STOP WORK - EVACUATE / HOLD — إيقاف فوري للعمل";
+        box.appendChild(title);
+
         if (res.violations.length > 0) {
-          html += '<ul class="vio-list">';
+          const ul = document.createElement("ul");
+          ul.className = "vio-list";
           for (const v of res.violations) {
-            html += "<li><strong>[" + v.code + "]</strong> " + v.message + "</li>";
+            const li = document.createElement("li");
+            const strong = document.createElement("strong");
+            strong.textContent = "[" + v.code + "] ";
+            li.appendChild(strong);
+            li.appendChild(document.createTextNode(String(v.message || "")));
+            ul.appendChild(li);
           }
-          html += "</ul>";
+          box.appendChild(ul);
         } else {
-          html += "<p>All deterministic pre-check rules satisfied. Proceed ONLY after physical field inspection and official site PTW sign-off.</p>";
+          const okP = document.createElement("p");
+          okP.textContent = "All deterministic pre-check rules satisfied. Proceed ONLY after physical field inspection and official site PTW sign-off.";
+          box.appendChild(okP);
         }
-        box.innerHTML = html;
+      }
+
+      function renderWaiting(boxId) {
+        const box = document.getElementById(boxId);
+        box.className = "result-box";
+        clearChildren(box);
+        const p = document.createElement("p");
+        p.className = "result-title";
+        p.setAttribute("data-i18n", "res_waiting");
+        p.textContent = I18N[lang].res_waiting;
+        box.appendChild(p);
       }
 
       function collectGasPayload() {
@@ -652,11 +793,26 @@
         const box = document.getElementById("heatResult");
         const cls = h.level === "LOW" ? "pass" : (h.level === "EXTREME" || h.level === "INVALID" ? "stop" : "warn");
         box.className = "result-box " + cls;
-        box.innerHTML =
-          '<p class="result-title">Heat Risk: ' + h.level + (h.heatIndexC !== null ? " (Est. Heat Index: " + h.heatIndexC + " °C)" : "") + "</p>" +
-          "<p><strong>Work / Rest Cycle:</strong> " + h.workRest + "</p>" +
-          "<p><strong>Employer-Funded Relief:</strong> " + h.hydration + "</p>" +
-          "<p><strong>Stop-Work Authority:</strong> Any worker experiencing dizziness, cramps, or fatigue has unconditional right to stop and rest in shade without penalty.</p>";
+        clearChildren(box);
+
+        const pTitle = document.createElement("p");
+        pTitle.className = "result-title";
+        pTitle.textContent = "Heat Risk: " + h.level + (h.heatIndexC !== null ? " (Est. Heat Index: " + h.heatIndexC + " °C)" : "");
+        box.appendChild(pTitle);
+
+        const rows = [
+          ["Work / Rest Cycle: ", h.workRest],
+          ["Employer-Funded Relief: ", h.hydration],
+          ["Stop-Work Authority: ", "Any worker experiencing dizziness, cramps, or fatigue has unconditional right to stop and rest in shade without penalty."]
+        ];
+        for (const [lbl, val] of rows) {
+          const p = document.createElement("p");
+          const st = document.createElement("strong");
+          st.textContent = lbl;
+          p.appendChild(st);
+          p.appendChild(document.createTextNode(String(val)));
+          box.appendChild(p);
+        }
       }
 
       function loadLog() {
@@ -674,14 +830,97 @@
       function renderSummary() {
         const list = loadLog();
         const el = document.getElementById("summaryList");
+        clearChildren(el);
         if (!list.length) {
-          el.innerHTML = "<p>No local shift entries saved yet. / لا توجد سجلات محلية بعد.</p>";
+          const p = document.createElement("p");
+          p.textContent = "No local shift entries saved yet. / لا توجد سجلات محلية بعد.";
+          el.appendChild(p);
           return;
         }
-        el.innerHTML = list.map((item) =>
-          '<div class="log-entry"><strong>[' + item.type + "] " + item.status + "</strong> — " + item.timestamp + "<br>" + item.summary + "</div>"
-        ).join("");
+        for (const item of list) {
+          const div = document.createElement("div");
+          div.className = "log-entry";
+          const strong = document.createElement("strong");
+          strong.textContent = "[" + String(item.type || "") + "] " + String(item.status || "");
+          div.appendChild(strong);
+          div.appendChild(document.createTextNode(" — " + String(item.timestamp || "")));
+          div.appendChild(document.createElement("br"));
+          div.appendChild(document.createTextNode(String(item.summary || "")));
+          el.appendChild(div);
+        }
       }
+
+      // 60-Second Executive Live Demo Presets
+      document.getElementById("demoHazardBtn").addEventListener("click", () => {
+        setDefaultTimes();
+        document.getElementById("wizPermitId").value = "PTW-CSE-DEMO-H2S-TK104";
+        document.getElementById("wizPermitType").value = "confined_space";
+        document.getElementById("gasPermitType").value = "confined_space";
+        document.getElementById("wizSigIssuer").checked = true;
+        document.getElementById("wizSigWpr").checked = true;
+        document.getElementById("wizSigAgt").checked = true;
+        document.getElementById("wizFireWatch").checked = false;
+        document.getElementById("wizIsoReq").checked = true;
+        document.getElementById("wizLotoVer").checked = true;
+        document.getElementById("wizSimops").checked = false;
+        document.getElementById("wizSimopsApp").checked = false;
+        document.getElementById("wizRescue").checked = false;
+        document.getElementById("gasBump").checked = true;
+        document.getElementById("gasO2").value = "18.9";
+        document.getElementById("gasLel").value = "1.4";
+        document.getElementById("gasH2s").value = "18.5";
+        document.getElementById("gasCo").value = "4.0";
+        runWizard();
+        runGas();
+        document.getElementById("wizResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      document.getElementById("demoSafeBtn").addEventListener("click", () => {
+        setDefaultTimes();
+        document.getElementById("wizPermitId").value = "PTW-HW-DEMO-SAFE-001";
+        document.getElementById("wizPermitType").value = "hot_work";
+        document.getElementById("gasPermitType").value = "hot_work";
+        document.getElementById("wizSigIssuer").checked = true;
+        document.getElementById("wizSigWpr").checked = true;
+        document.getElementById("wizSigAgt").checked = true;
+        document.getElementById("wizFireWatch").checked = true;
+        document.getElementById("wizIsoReq").checked = true;
+        document.getElementById("wizLotoVer").checked = true;
+        document.getElementById("wizSimops").checked = false;
+        document.getElementById("wizSimopsApp").checked = false;
+        document.getElementById("wizRescue").checked = true;
+        document.getElementById("gasBump").checked = true;
+        document.getElementById("gasO2").value = "20.9";
+        document.getElementById("gasLel").value = "0.0";
+        document.getElementById("gasH2s").value = "0.0";
+        document.getElementById("gasCo").value = "0.0";
+        runWizard();
+        runGas();
+        document.getElementById("wizResult").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      document.getElementById("demoResetBtn").addEventListener("click", () => {
+        setDefaultTimes();
+        document.getElementById("wizPermitId").value = "PTW-HW-2026-0001";
+        document.getElementById("wizPermitType").value = "hot_work";
+        document.getElementById("gasPermitType").value = "hot_work";
+        document.getElementById("wizSigIssuer").checked = true;
+        document.getElementById("wizSigWpr").checked = true;
+        document.getElementById("wizSigAgt").checked = true;
+        document.getElementById("wizFireWatch").checked = true;
+        document.getElementById("wizIsoReq").checked = false;
+        document.getElementById("wizLotoVer").checked = false;
+        document.getElementById("wizSimops").checked = false;
+        document.getElementById("wizSimopsApp").checked = false;
+        document.getElementById("wizRescue").checked = false;
+        document.getElementById("gasBump").checked = true;
+        document.getElementById("gasO2").value = "20.9";
+        document.getElementById("gasLel").value = "0.0";
+        document.getElementById("gasH2s").value = "0.0";
+        document.getElementById("gasCo").value = "0.0";
+        renderWaiting("wizResult");
+        renderWaiting("gasResult");
+      });
 
       document.getElementById("runWizardBtn").addEventListener("click", runWizard);
       document.getElementById("saveWizardBtn").addEventListener("click", () => {

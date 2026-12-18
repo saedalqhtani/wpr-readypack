@@ -357,7 +357,7 @@ def generate_gas_test_checklist() -> Path:
             f'NOT(ISNUMBER(E{r})),NOT(ISNUMBER(F{r})),NOT(ISNUMBER(G{r})),NOT(ISNUMBER(H{r})),'
             f'E{r}<19.5,E{r}>23.5,'
             f'F{r}<0,G{r}<0,H{r}<0,'
-            f'AND(OR(D{r}="",ISNUMBER(SEARCH("Hot",D{r})),ISNUMBER(SEARCH("Confined",D{r})),ISNUMBER(SEARCH("CSE",D{r}))),F{r}>0),'
+            f'AND(OR(D{r}="",ISNUMBER(SEARCH("Hot",D{r})),ISNUMBER(SEARCH("Confined",D{r})),ISNUMBER(SEARCH("CSE",D{r})),ISNUMBER(SEARCH("ساخن",D{r})),ISNUMBER(SEARCH("محصور",D{r})),ISNUMBER(SEARCH("مغلق",D{r}))),F{r}>0),'
             f'F{r}>=10,G{r}>=10,H{r}>=25,'
             f'UPPER(TRIM(I{r}))<>"PASS"'
             f'),"STOP WORK - EVACUATE","SAFE TO PROCEED"))'

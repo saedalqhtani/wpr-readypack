@@ -1,6 +1,8 @@
 /**
  * WPR NEXORA — WPR ReadyPack v1.1 Fail-Closed PTW & Gas-Test Validator (JS)
  * Shared by field-app.html (browser) and Node.js automated test suite.
+ * Red-Team Hardened: strict type checks (no array/hex coercion), strict real
+ * calendar date checks, Arabic-Indic numeral normalization, and WPR/AGT cert expiry.
  *
  * GOVERNANCE: Pre-permit readiness aid only. NEVER replaces calibrated gas
  * detectors, official site PTW authorization, physical inspection, or client
@@ -26,6 +28,14 @@
   const STRICT_ZERO_LEL_TYPES = new Set(["hot_work", "confined_space"]);
   const MAX_GAS_AGE_MS = 120 * 60 * 1000;
 
+  function normalizeNumericString(raw) {
+    return String(raw)
+      .trim()
+      .replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660))
+      .replace(/[\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) - 0x06F0))
+      .replace(/\u066B/g, ".");
+  }
+
   function parseStrictBool(val) {
     if (typeof val === "boolean") return val;
     if (typeof val === "number") return val === 1;
@@ -38,31 +48,69 @@
   }
 
   function parseStrictNumber(val) {
-    if (val === null || val === undefined || typeof val === "boolean") return null;
-    if (typeof val === "string" && val.trim() === "") return null;
-    const n = Number(val);
-    return Number.isFinite(n) ? n : null;
+    if (typeof val === "number") {
+      return Number.isFinite(val) ? val : null;
+    }
+    if (typeof val === "string") {
+      const s = normalizeNumericString(val);
+      if (!s) return null;
+      // Reject hex/octal/binary/underscores or non-standard numeric forms
+      if (!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) return null;
+      const n = Number(s);
+      return Number.isFinite(n) ? n : null;
+    }
+    return null;
+  }
+
+  function isValidYmd(y, m, d) {
+    if (m < 1 || m > 12 || d < 1 || d > 31) return false;
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    return dt.getUTCFullYear() === y && dt.getUTCMonth() === m - 1 && dt.getUTCDate() === d;
   }
 
   function parseDateIso(val) {
-    if (typeof val !== "string" || !val.trim()) return null;
-    const d = new Date(val.trim());
-    return Number.isNaN(d.getTime()) ? null : d;
+    if (typeof val !== "string") return null;
+    const s = normalizeNumericString(val);
+    if (!s) return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})[Tt ](\d{2}):(\d{2})(?::(\d{2})(?:\.\d+)?)?(?:([Zz])|([+-])(\d{2}):?(\d{2}))?$/.exec(s);
+    if (!m) return null;
+    const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+    const hh = Number(m[4]), mm = Number(m[5]), ss = Number(m[6] || "0");
+    if (!isValidYmd(y, mo, d) || hh > 23 || mm > 59 || ss > 59) return null;
+    const isoNorm = s.replace(" ", "T") + (m[7] || m[8] ? "" : "Z");
+    const parsed = new Date(isoNorm);
+    return Number.isNaN(parsed.getTime()) ? null : parsed;
+  }
+
+  function parseStrictDateYmd(val) {
+    if (typeof val !== "string") return null;
+    const s = normalizeNumericString(val);
+    if (!s) return null;
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+    if (m) {
+      const y = Number(m[1]), mo = Number(m[2]), d = Number(m[3]);
+      return isValidYmd(y, mo, d) ? s : null;
+    }
+    const dt = parseDateIso(s);
+    return dt ? dt.toISOString().slice(0, 10) : null;
   }
 
   function validateGasReading(gas, permitType, asOfDate) {
     const violations = [];
     const now = asOfDate instanceof Date && !Number.isNaN(asOfDate.getTime()) ? asOfDate : new Date();
+    const todayIso = now.toISOString().slice(0, 10);
     const pType = String(permitType || "").trim().toLowerCase();
     const g = gas && typeof gas === "object" ? gas : {};
 
-    const calStr = typeof g.detector_calibration_due === "string" ? g.detector_calibration_due.trim() : "";
-    if (!calStr || !/^\d{4}-\d{2}-\d{2}$/.test(calStr.slice(0, 10))) {
-      violations.push({ code: "CAL-001", severity: "CRITICAL", message: "Missing or malformed gas detector calibration due date (YYYY-MM-DD)." });
+    const rawCal = g.detector_calibration_due;
+    if (typeof rawCal !== "string" || !rawCal.trim()) {
+      violations.push({ code: "CAL-001", severity: "CRITICAL", message: "Missing gas detector calibration due date (YYYY-MM-DD)." });
     } else {
-      const todayIso = now.toISOString().slice(0, 10);
-      if (calStr.slice(0, 10) < todayIso) {
-        violations.push({ code: "CAL-002", severity: "CRITICAL", message: "Gas detector calibration EXPIRED on " + calStr.slice(0, 10) + "." });
+      const calYmd = parseStrictDateYmd(rawCal);
+      if (!calYmd) {
+        violations.push({ code: "CAL-003", severity: "CRITICAL", message: "Malformed or invalid calendar date for detector_calibration_due." });
+      } else if (calYmd < todayIso) {
+        violations.push({ code: "CAL-002", severity: "CRITICAL", message: "Gas detector calibration EXPIRED on " + calYmd + "." });
       }
     }
 
@@ -117,7 +165,7 @@
 
   function validatePermit(permit, asOfDate) {
     const violations = [];
-    if (!permit || typeof permit !== "object") {
+    if (!permit || typeof permit !== "object" || Array.isArray(permit)) {
       return {
         passed: false,
         status: "STOP WORK / HOLD",
@@ -126,6 +174,7 @@
     }
 
     const now = asOfDate instanceof Date && !Number.isNaN(asOfDate.getTime()) ? asOfDate : new Date();
+    const todayIso = now.toISOString().slice(0, 10);
     const permitId = String(permit.permit_id || "").trim();
     if (!permitId) {
       violations.push({ code: "PTW-001", severity: "HIGH", message: "Missing permit_id." });
@@ -133,7 +182,7 @@
 
     const permitType = String(permit.permit_type || "").trim().toLowerCase();
     if (!VALID_PERMIT_TYPES.has(permitType)) {
-      violations.push({ code: "PTW-002", severity: "CRITICAL", message: "Invalid permit_type: " + permitType });
+      violations.push({ code: "PTW-002", severity: "CRITICAL", message: "Invalid permit_type." });
     }
 
     const issueDt = parseDateIso(permit.issue_time);
@@ -165,7 +214,7 @@
 
     const gas = permit.gas_test && typeof permit.gas_test === "object" ? permit.gas_test : {};
     const mandatoryGas = MANDATORY_GAS_TYPES.has(permitType);
-    if (mandatoryGas && gas.required !== undefined && !parseStrictBool(gas.required)) {
+    if (mandatoryGas && gas.required !== undefined && gas.required !== null && !parseStrictBool(gas.required)) {
       violations.push({ code: "GAS-BYPASS", severity: "CRITICAL", message: "Gas testing is mandatory for " + permitType + " and cannot be bypassed." });
     }
     const gasRequired = mandatoryGas || parseStrictBool(gas.required);
@@ -196,6 +245,25 @@
       violations.push({ code: "CSE-RESCUE-001", severity: "CRITICAL", message: "Confined Space Entry requires verified Rescue Team & Hole Watch standby." });
     }
 
+    // Optional WPR & AGT certificate expiry checks (fail-closed whenever provided)
+    if (permit.wpr_cert_expiry !== undefined && permit.wpr_cert_expiry !== null && String(permit.wpr_cert_expiry).trim() !== "") {
+      const wprYmd = parseStrictDateYmd(permit.wpr_cert_expiry);
+      if (!wprYmd) {
+        violations.push({ code: "CERT-WPR-BAD", severity: "CRITICAL", message: "Malformed wpr_cert_expiry date." });
+      } else if (wprYmd < todayIso) {
+        violations.push({ code: "CERT-WPR-EXP", severity: "CRITICAL", message: "WPR certificate EXPIRED on " + wprYmd + "." });
+      }
+    }
+
+    if (permit.agt_cert_expiry !== undefined && permit.agt_cert_expiry !== null && String(permit.agt_cert_expiry).trim() !== "") {
+      const agtYmd = parseStrictDateYmd(permit.agt_cert_expiry);
+      if (!agtYmd) {
+        violations.push({ code: "CERT-AGT-BAD", severity: "CRITICAL", message: "Malformed agt_cert_expiry date." });
+      } else if (agtYmd < todayIso) {
+        violations.push({ code: "CERT-AGT-EXP", severity: "CRITICAL", message: "AGT certificate EXPIRED on " + agtYmd + "." });
+      }
+    }
+
     return {
       passed: violations.length === 0,
       status: violations.length === 0 ? "PRE-CHECK PASS" : "STOP WORK / HOLD",
@@ -214,7 +282,6 @@
         hydration: "Ensure employer-provided cool water at all times."
       };
     }
-    // Rothfusz approximation (converted via Fahrenheit for t >= 27C, else simple Steadman)
     let hiC = t;
     if (t >= 27 && rh >= 20) {
       const tf = (t * 9) / 5 + 32;
@@ -269,6 +336,8 @@
     validatePermit,
     assessHeatStress,
     parseStrictBool,
-    parseStrictNumber
+    parseStrictNumber,
+    parseDateIso,
+    parseStrictDateYmd
   };
 });

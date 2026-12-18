@@ -171,7 +171,10 @@ def test_p0_excel_gas_test_formula_live_recalc(tmp_path: Path):
         (18, ["Cold Work",      20.9, 0.0,  0.0,  25.0, "PASS"], "STOP WORK - EVACUATE", "co_at_limit"),
         (19, ["Hot Work",       20.9, 0.0,  0.0,  0.0,  "FAIL"], "STOP WORK - EVACUATE", "failed_bump_test"),
         (20, ["",               20.9, 0.5,  0.0,  0.0,  "PASS"], "STOP WORK - EVACUATE", "blank_type_nonzero_lel"),
-        (21, [None,             None, None, None, None, None],   None,                   "empty_unused_row"),
+        (21, ["عمل ساخن",       20.9, 2.0,  0.0,  0.0,  "PASS"], "STOP WORK - EVACUATE", "redteam_arabic_hot_work_nonzero_lel"),
+        (22, ["حيز محصور",      20.9, 0.5,  0.0,  0.0,  "PASS"], "STOP WORK - EVACUATE", "redteam_arabic_cse_nonzero_lel"),
+        (23, ["مكان مغلق",      20.9, 1.0,  0.0,  0.0,  "PASS"], "STOP WORK - EVACUATE", "redteam_arabic_enclosed_nonzero_lel"),
+        (24, [None,             None, None, None, None, None],   None,                   "empty_unused_row"),
     ]
     for row, vals, _, _ in cases:
         for idx, val in enumerate(vals, start=4):  # D=4 .. I=9
@@ -216,3 +219,93 @@ def test_p0_excel_gas_test_formula_live_recalc(tmp_path: Path):
     ews = recalc_exp["Gas Test Log (Fail-Closed)"]
     assert ews["E5"].value == "STOP - CALIBRATION EXPIRED"
     assert ews.cell(8, 10).value == "STOP WORK - EVACUATE"
+
+
+# --- RED-TEAM HARDENING REGRESSION SUITE ---
+
+@pytest.mark.parametrize(
+    "field,val,should_pass",
+    [
+        ("o2_pct", 19.5, True),
+        ("o2_pct", 19.49, False),
+        ("o2_pct", 23.5, True),
+        ("o2_pct", 23.51, False),
+        ("lel_pct", 0.0, True),
+        ("lel_pct", 0.01, False),
+        ("h2s_ppm", 9.99, True),
+        ("h2s_ppm", 10.0, False),
+        ("co_ppm", 24.99, True),
+        ("co_ppm", 25.0, False),
+    ],
+)
+def test_redteam_exact_gas_boundaries(field, val, should_pass):
+    p = _valid_hot_work()
+    p["gas_test"][field] = val
+    passed, _ = v.validate_permit(p, as_of=AS_OF)
+    assert passed is should_pass
+
+
+@pytest.mark.parametrize(
+    "bad_val",
+    [[], [20.9], {}, "0x14", "0b10100", "2_0.9", "   ", float("inf"), float("-inf")],
+)
+def test_redteam_adversarial_type_coercion_rejected(bad_val):
+    p = _valid_hot_work()
+    p["gas_test"]["o2_pct"] = bad_val
+    passed, violations = v.validate_permit(p, as_of=AS_OF)
+    assert not passed
+    assert any(v["code"] == "GAS-O2" for v in violations)
+
+
+def test_redteam_arabic_indic_numerals_normalized_safely():
+    # Safe readings in Arabic-Indic digits & Arabic decimal separator
+    p = _valid_hot_work()
+    p["gas_test"]["o2_pct"] = "٢٠٫٩"
+    p["gas_test"]["lel_pct"] = "٠"
+    p["gas_test"]["h2s_ppm"] = "٠٫٠"
+    p["gas_test"]["co_ppm"] = "۰"
+    passed, violations = v.validate_permit(p, as_of=AS_OF)
+    assert passed, f"Arabic-Indic valid gas readings failed: {violations}"
+
+    # Hazardous H2S in Arabic-Indic digits MUST fail closed
+    p2 = _valid_hot_work()
+    p2["gas_test"]["h2s_ppm"] = "١٥"
+    passed2, v2 = v.validate_permit(p2, as_of=AS_OF)
+    assert not passed2
+    assert any(v["code"] == "GAS-H2S" for v in v2)
+
+
+@pytest.mark.parametrize(
+    "bad_date",
+    ["2027-02-31", "2027-99-99", "2027-04-01GARBAGE", "not-a-date"],
+)
+def test_redteam_impossible_or_trailing_garbage_calibration_dates_rejected(bad_date):
+    p = _valid_hot_work()
+    p["gas_test"]["detector_calibration_due"] = bad_date
+    passed, violations = v.validate_permit(p, as_of=AS_OF)
+    assert not passed
+    assert any(v["code"] == "CAL-003" for v in violations)
+
+
+def test_redteam_wpr_and_agt_certificate_expiry_enforced():
+    p = _valid_hot_work()
+    p["wpr_cert_expiry"] = "2026-10-01"
+    p["agt_cert_expiry"] = "2026-11-15"
+    passed, violations = v.validate_permit(p, as_of=AS_OF)
+    assert not passed
+    codes = {v["code"] for v in violations}
+    assert "CERT-WPR-EXP" in codes
+    assert "CERT-AGT-EXP" in codes
+
+    p_ok = _valid_hot_work()
+    p_ok["wpr_cert_expiry"] = "2027-12-31"
+    p_ok["agt_cert_expiry"] = "2027-12-31"
+    passed_ok, v_ok = v.validate_permit(p_ok, as_of=AS_OF)
+    assert passed_ok, f"Valid cert expiry failed: {v_ok}"
+
+
+def test_redteam_gas_required_null_parity():
+    p = _valid_hot_work()
+    p["gas_test"]["required"] = None
+    passed, violations = v.validate_permit(p, as_of=AS_OF)
+    assert passed, f"gas_test.required=None should stay valid when gas test passes: {violations}"

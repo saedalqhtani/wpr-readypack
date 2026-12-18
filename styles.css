@@ -1187,6 +1187,67 @@ pre {
   }
 }
 
+
+/* Red-Team Hardening: Zero internal horizontal scroll on narrow mobile (360px / 390px) */
+@media (max-width: 720px) {
+  pre {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    overflow-x: visible;
+  }
+
+  .dossier-table-wrap {
+    overflow-x: visible;
+  }
+
+  .dossier-table {
+    min-width: 0;
+    display: block;
+    width: 100%;
+  }
+
+  .dossier-table thead {
+    display: none;
+  }
+
+  .dossier-table tbody {
+    display: block;
+    width: 100%;
+  }
+
+  .dossier-table tbody tr {
+    display: block;
+    width: 100%;
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--line-light);
+  }
+
+  .dossier-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .dossier-table tbody td {
+    display: block;
+    width: 100%;
+    padding: 0.25rem 0;
+    border-bottom: none;
+    overflow-wrap: anywhere;
+  }
+
+  .dossier-table tbody td:first-child {
+    font-weight: 700;
+    color: var(--ink-950);
+    padding-bottom: 0.35rem;
+    margin-bottom: 0.25rem;
+    border-bottom: 1px dashed var(--line-light);
+  }
+
+  .dossier-num {
+    white-space: normal;
+  }
+}
+
 @media print {
   .topbar, .hero-ctas, .modal-backdrop, .btn-primary, .btn-secondary, .btn-paypal, .btn-ghost {
     display: none !important;
