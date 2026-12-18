@@ -857,7 +857,7 @@
             endpoint: "POST /api/v1/pre-ptw/validate",
             target_platform: "Aramco Digital Industrial AI Platform (IAP) -> e-PTW / SAP PM-WCM",
             idempotency_key: (permit.permit_id || "PTW") + "-" + new Date().toISOString().slice(0, 10),
-            decision: res.status === "PASS" ? "READY_FOR_ISSUER_REVIEW" : res.status,
+            decision: res.violations.length === 0 ? "READY_FOR_ISSUER_REVIEW" : res.status,
             human_in_the_loop_required: true,
             autonomous_eptw_write: false,
             sovereignty_posture: { pdpl_in_kingdom: true, foreign_llm_egress: false, worker_pii_collected: false },
