@@ -425,3 +425,15 @@ html[lang="en"] body {
     grid-template-columns: 1fr;
   }
 }
+
+/* PayPal USD checkout buttons (Phase 4) */
+.btn-paypal { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.btn-paypal-primary {
+  background: #ffc439;
+  color: #003087;
+  border: 1px solid #f0b429;
+  font-weight: 700;
+}
+.btn-paypal-primary:hover { background: #f2b92e; color: #001f5c; }
+.tier-actions { display: flex; flex-direction: column; gap: 0.6rem; margin-top: auto; }
+.billing-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.9rem; }
